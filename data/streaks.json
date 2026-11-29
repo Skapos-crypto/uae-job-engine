@@ -1,221 +1,222 @@
 {
  "oracle:Emaar": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:Dubai Airports": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:HP": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "oracle:Oracle": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Shell": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Pfizer": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "oracle:du": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:AD Ports Group": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:First Abu Dhabi Bank": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Cleveland Clinic Abu Dhabi": {
-  "fails": 29,
+  "fails": 30,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "oracle:Emirates NBD": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:KPMG Lower Gulf": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:e&": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "ran": "2026-11-29",
+  "error": "SourceError: requisitions CX_1: HTTP 401, "
  },
  "workday:Salesforce": {
-  "fails": 31,
+  "fails": 32,
   "last_ok": "2026-11-15",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:AstraZeneca": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "greenhouse:careem": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Baker Hughes": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "teamtailor:propertyfinder": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Mastercard": {
-  "fails": 29,
+  "fails": 30,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
-  "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
+  "ran": "2026-11-29",
+  "error": "SourceError: workday mastercard: HTTP 429, too many requests"
  },
  "teamtailor:careers.chalhoubgroup.com": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Rolls-Royce": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "jibe:M42": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:GSK": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Novartis": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "pinpoint:tabby": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Coca-Cola": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "greenhouse:tamara": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "lever:aldar": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:Emirates Islamic": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:ziina": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workable:bayutdubizzle": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:NMC Healthcare": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:ADIB": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "teamtailor:dubizzle": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:cobblestoneenergy": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:checkout.com": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "successfactors:EY": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workable:smartcrowd": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Philips": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "successfactors:PwC Middle East": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "teamtailor:mumzworld": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "teamtailor:tappayments": {
   "fails": 0,
@@ -224,181 +225,181 @@
  },
  "greenhouse:cobblestoneenergy1": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "lever:Yassir": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:qlub": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workable:foodics": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "phenom:ADCB": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:cobblestoneenergy4": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:mexdigital": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "amazon": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:PureHealth": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:Mashreq": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:dmgevents": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:leantech": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "deriv": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "lever:weride": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:infotrust": {
-  "fails": 13,
+  "fails": 14,
   "last_ok": "2026-11-22",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "greenhouse infotrust: 404"
  },
  "phenom:G42": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:SEHA": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:openai": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Thomson Reuters": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "lever:binance": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:scaleai": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:cohere": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:Dell": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:SSMC": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:databricks": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:elevenlabs": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "lever:palantir": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:datadog": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "oracle:Aster DM Healthcare": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:KBR": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "greenhouse:mongodb": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "successfactors:Al-Futtaim": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "attrax:talabat": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:okx": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:bybit": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:ripple": {
   "fails": 0,
@@ -407,18 +408,18 @@
  },
  "oracle:DP World": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "phenom:Majid Al Futtaim": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "avature:Dubai Holding": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "jobspy:indeed": {
   "fails": 0,
@@ -431,116 +432,116 @@
   "ran": "2026-11-28"
  },
  "workday:GE HealthCare": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:DXC Technology": {
-  "fails": 29,
+  "fails": 30,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "jibe:Schneider Electric": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "workday:Snap": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Cigna": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:GE Vernova": {
-  "fails": 29,
+  "fails": 30,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:NVIDIA": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Medtronic": {
-  "fails": 30,
+  "fails": 31,
   "last_ok": "2026-11-16",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Accenture": {
-  "fails": 31,
+  "fails": 32,
   "last_ok": "2026-11-15",
-  "ran": "2026-11-28",
+  "ran": "2026-11-29",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workable:fuseenergy": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "teamtailor:qashio": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:kraken.com": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:brainco": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "emirates_group": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:easygenerator": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "phenom:ADNOC": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:esri": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:deliveroo": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "lever:crypto": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "greenhouse:elastic": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  },
  "ashby:snowflake": {
   "fails": 0,
-  "last_ok": "2026-11-28",
-  "ran": "2026-11-28"
+  "last_ok": "2026-11-29",
+  "ran": "2026-11-29"
  }
 }
