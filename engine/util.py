@@ -318,6 +318,7 @@ WIDE_EXCLUDE_RE = re.compile(
     r"maternity cover|\bremote\b|work from home|\bwfh\b|"
     r"promoter|hostess|\bspa\b|salon|\bgym\b|fitness|office boy|tea boy|\bhelper\b|cleaner|messenger|"
     r"care assistant|caregiver|site coordinator|construction|clinical|nursing|academic|school|admissions?|"
+    r"\b([1-9]|1[0-2]) ?-?months?\b|"  # a contract of a few months ("Data Entry (6months contract)")
     r"(?<!customer )service advis[eo]r|\bdesign\b|project specialist|company secretary|corporate secretary",
     re.I,
 )
@@ -635,6 +636,14 @@ NO_SPONSOR_RE = re.compile(
 )
 # Softer: the employer would rather not sponsor. Kept, but ranked lower.
 OWN_VISA_RE = re.compile(r"own (residence |work )?visa|on (your )?own visa|valid uae (residence|residency) visa", re.I)
+# A title that asks for the candidate's own visa ("Data Entry - Mandatory: Own Visa", "Admin Assistant
+# (Family Visa Holders)") sponsors none: dropped. A Bayt card has no description, so its title is
+# all there is to read.
+TITLE_NO_VISA_RE = re.compile(
+    r"\bown\s*visa\b|\b(family|spouse'?s?|husband'?s?|dependent|residence)\s*visa\b|"
+    r"\b(valid|existing)\s*(uae\s*)?(residence|employment|work)?\s*visa\b",
+    re.I,
+)
 
 
 # Words that welcome a newcomer: "fresh graduates are welcome", "freshers can apply", "no prior

@@ -630,6 +630,7 @@ def main():
             ("HR Assistant", "Palm Group", "Fresh graduates welcome."),  # HR asks for HR experience
             ("Logistics Coordinator", "Jebel Ali Freight", "1-2 years of experience with shipping documents."),
             ("Operations Assistant", "Jebel Ali Freight", "Training is provided."),
+            ("Customer Service Agent - Own Visa Only", "Gulf Mall Services", "Join our team."),
             ("Call Centre Team Leader", "Desert Telecom", "Lead a team of agents."),
             ("Customer Service Agent (3 Years UAE Experience)", "Gulf Mall Services", ""),
             ("Collection Officer - Bank Experience Must", "Gulf Recovery", ""),
@@ -650,7 +651,7 @@ def main():
         # "1+ years": the wider net keeps no role that asks for years: 4 in a description, 3 in a title,
         # 1-2 in a description (a data role asking for 2 would stay)
         for reason, more in (("reposting-site", 1), ("sales", 4), ("experienced-role", 1), ("other-language", 1),
-                             ("1+ years", 3), ("3+ years", 0), ("senior", 1), ("hr", 1)):
+                             ("1+ years", 3), ("3+ years", 0), ("senior", 1), ("hr", 1), ("no-sponsorship", 1)):
             assert after.get(reason, 0) - before.get(reason, 0) == more, (reason, before, after)
         md8 = open(os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
         core_at = md8.index("## Data, AI, software, IT and graduate programmes (%d, " % len(titles7))

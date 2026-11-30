@@ -19,6 +19,7 @@ import yaml
 from engine import sources
 from engine.http import Http
 from engine.util import (DUBAI, FACTS_VERSION, GRAD_TITLE_RE, NO_SPONSOR_RE, OWN_VISA_RE, REPOSTER_RE, SOURCE_RANK,
+                         TITLE_NO_VISA_RE,
                          city_of, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
                          nationals, score, seniority, today_dubai, track_of)
 
@@ -242,6 +243,8 @@ def prefilter(job):
         return None, "title-elsewhere", None
     if REPOSTER_RE.search(job.get("employer") or ""):
         return None, "reposting-site", None
+    if TITLE_NO_VISA_RE.search(job["title"]):  # "Mandatory: Own Visa": no sponsorship
+        return None, "no-sponsorship", None
     family, cv = classify(job["title"])
     if family is None:
         return None, cv, None

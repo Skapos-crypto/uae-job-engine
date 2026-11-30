@@ -1,7 +1,7 @@
 """Filter checks against real titles seen in UAE job alerts and boards. Run: python -m tests.test_filters"""
 from datetime import date
 
-from engine.util import (REPOSTER_RE, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
+from engine.util import (REPOSTER_RE, TITLE_NO_VISA_RE, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
                          nationals, norm_company, other_language, parse_date, seniority, track_of)
 
 KEEP = [
@@ -258,6 +258,8 @@ DROP = [
     "People Operations Associate",
     "Training Coordinator",
     "EHS Coordinator - Emirati Talent",  # environment, health and safety, like HSE
+    "Admin Assistant (6 months)",  # a contract of a few months: no visa comes with it
+    "Data Entry Clerk - 12-month contract",
     "Consultant Content Collector",
     "Security Operations Coordinator",
     # another language than English or Arabic
@@ -481,6 +483,13 @@ def main():
         assert REPOSTER_RE.search(name), name
     for name in ("HireAlpha", "KILONEWTONS", "Tech Spectrum AI Solutions"):
         assert is_agency(name), name
+    # a title that asks for the candidate's own visa sponsors none (run.prefilter drops it)
+    for title in ("Jr Associate Data Entry - Mandatory: Own Visa - Dubai Production City (6months contract)",
+                  "Admin Assistant (Family Visa Holders)", "Data Analyst (Own Visa)"):
+        assert TITLE_NO_VISA_RE.search(title), title
+    for title in ("Customer Service Agent - Visit Visa Holders Can Apply", "Visa Processing Assistant"):
+        assert not TITLE_NO_VISA_RE.search(title), title
+    assert classify("Data Scientist AI - 36 Months")[0] == "data_science"  # a data role's contract stays
     for name in ("Careem", "Stylo Fashion LLC"):
         assert not REPOSTER_RE.search(name), name
     print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121))
