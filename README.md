@@ -2,7 +2,7 @@
 
 **A tiny robot that job-hunts in the UAE while you sleep.**
 
-Twice a day, a free GitHub Actions run visits about 100 employer career sites and job boards, collects every opening it can find, keeps the junior roles in data, BI, AI/ML, software and IT plus a wider net of customer-service, operations, HR, admin and collections roles, and writes a tidy list of what's left. No servers, no accounts, no logins, no cost.
+Twice a day, a free GitHub Actions run visits about 100 employer career sites and job boards, collects every opening it can find, keeps the junior roles in data, BI, AI/ML, software and IT plus a wider net of customer-service, operations, admin and collections roles, and writes a tidy list of what's left. No servers, no accounts, no logins, no cost.
 
 On a typical day it reads **~10,000 postings** and keeps **a few hundred roles** worth looking at, in two lists.
 
@@ -29,7 +29,7 @@ Everything lands in [`data/`](data), refreshed after every run:
 | `streaks.json` | 📈 Failed runs in a row per source, so a source that keeps failing stands out from a one-off |
 | [`rejected_sample.json`](data/rejected_sample.json) | 🗑️ Up to 60 dropped UAE roles per reason, for tuning the filters. A role dropped for its description carries the sentence that decided it (`why`) |
 | `history/<date>.json` | 📅 Roles first seen on that day |
-| `latest_workday.md` | 🏠 Workday's roles, read from the owner's PC while Workday refuses GitHub's servers (see "Where it looks"). A file of its own: the run above doesn't write it |
+| `latest_workday.md`, `latest_bayt.md` | 🏠 Workday's and Bayt's roles, read from the owner's PC because both refuse GitHub's servers (see "Where it looks"). Files of their own: the run above doesn't write them |
 | `seen.json`, `detail_cache.json` | 🧠 Memory between runs: what's been seen, and what each job page said |
 
 `latest.md` opens with a status panel:
@@ -90,9 +90,11 @@ A full run takes up to a quarter of an hour (most of it the slow LinkedIn page r
 | **Attrax** | talabat |
 | **Own feeds** | Emirates Group (Emirates, dnata), Amazon (UAE only), Deriv |
 | **Startup boards** | Careem, Tamara, Tabby, Chalhoub, Property Finder, Ziina, Checkout.com, qlub, dubizzle, Aldar, Yassir, Kraken, Fuse Energy, Brain Co., Easygenerator, Esri, Deliveroo, Bybit, OKX, Cohere, OpenAI, ElevenLabs and more |
-| **JobSpy** (no login) | LinkedIn and Indeed: 30 searches a day in total, plus up to 20 LinkedIn job pages. Bayt is switched off: it refused every query |
+| **JobSpy** (no login) | Indeed (20 searches a day) and LinkedIn (6, 20 to 40 seconds apart), plus up to 20 LinkedIn job pages; Bayt (4) from the owner's PC. 30 searches a day in total |
 
-**Workday from a PC.** Since 16 November 2026 Workday answers "too many requests" to the servers GitHub runs this collector on, at the first request of every run, while it answers a home connection. The collector records the refusal and doesn't route around it: no proxy, no other network, no changed headers. Instead, [`tools/workday_from_pc.py`](tools/workday_from_pc.py) lets the repository's owner read Workday from their own PC, with the same client, the same User-Agent, one request every 2 seconds and the same filters. With `--publish` it commits one file, `data/latest_workday.md`, and pushes it (that push doesn't start a run). The main run never merges that file; while Workday refuses it, the status panel links to it. On a day when the collector's own run did read Workday, the script asks Workday nothing. It runs only on days that PC is on, so the file can be a day or two old: its first lines say when it was read.
+**Workday and Bayt from a PC.** Since 16 November 2026 Workday answers "too many requests" to the servers GitHub runs this collector on, at the first request of every run, while it answers a home connection; Bayt answered 403 to every search from those servers (10-13 November) and answers a home connection too. The collector records the refusal and doesn't route around it: no proxy, no other network, no changed headers. Instead, [`tools/workday_from_pc.py`](tools/workday_from_pc.py) lets the repository's owner read both from their own PC with the same filters: Workday with the same client, the same User-Agent and one request every 2 seconds, and the four Bayt searches listed under `pc_bayt` in [`config/search.yaml`](config/search.yaml), 8 to 15 seconds apart, without the date filter that Bayt's robots.txt disallows. Bayt's result cards state the years of experience and the career level, and the filters use those. With `--publish` it commits two files, `data/latest_workday.md` and `data/latest_bayt.md`, and pushes them (that push doesn't start a run); a git step that fails is tried again. The main run never merges those files; the status panel links to them. On a day when the collector's own run did read Workday, the script asks Workday nothing. It runs only on days that PC is on, so a file can be a day or two old: its first lines say when it was read.
+
+**Other job boards, checked 30 November 2026.** GulfTalent (Cloudflare) and Dubizzle (Imperva) answer a plain request with a bot check, and Naukrigulf doesn't answer one at all: the collector doesn't get past a bot check, so they aren't read. Talent.com and Careerjet disallow their search pages in robots.txt, SmartRecruiters disallows its API, and JobSpy's Glassdoor reader doesn't cover the UAE.
 
 Some big names aren't covered, and [`config/employers.yaml`](config/employers.yaml) says why for each one. Usually it's because their robots.txt says no, their jobs sit behind a login, or they only post on LinkedIn. Those still show up through the JobSpy searches.
 
@@ -111,9 +113,10 @@ Out of ~10,000 postings, a role survives only if:
   - Roles open only to UAE nationals are dropped. "Nationals preferred" roles are kept, flagged and ranked lower.
   - Roles asking for 3 or more years of experience are dropped (`MAX_YEARS` in [`run.py`](run.py)); roles asking for up to 2, or naming no number, stay. The number is the first requirement the posting states: in "6-8 years of experience, including at least 2 years in ..." it is 6, not 2. "Up to 7 years" is a ceiling, not a requirement, and doesn't count.
   - Roles that say they won't sponsor a visa are dropped.
-- 🧺 **The wider net** is a second list for someone who needs a job soon: customer service and call centre (airport passenger services included), operations and logistics (shipping, customs, procurement, inventory, planning, e-commerce operations, onboarding, trust and safety), HR and recruitment administration, admin and back-office work, and collections with accounts receivable, payable and billing. It has rules of its own (`wider_net` in [`engine/util.py`](engine/util.py)):
+- 🧺 **The wider net** is a second list for someone who needs a job soon: customer service and call centre (airport passenger services included), operations and logistics (shipping, customs, procurement, inventory, planning, e-commerce operations, onboarding, trust and safety), admin and back-office work, and collections with accounts receivable, payable and billing. It has rules of its own (`wider_net` in [`engine/util.py`](engine/util.py)):
   - Out: every selling role (`SALES_RE`): any title that says sales, and the jobs that sell under other names, such as account managers, business development, telesales and lead generation, a bank's relationship officers, personal-banking and finance-product advisers, property, insurance and travel consultants, and retention desks. A data role about sales stays in the data and tech list ("Sales Analyst").
-  - Out: roles for experienced people: a rank ("Team Leader", "Supervisor") and a title that itself asks for experience ("Collection Officer - Bank Experience Must").
+  - Out: roles for experienced people: a rank ("Team Leader", "Supervisor"), a title that itself asks for experience ("Collection Officer - Bank Experience Must"), and any posting that asks for a number of years, even one (`WIDE_MAX_YEARS` in [`run.py`](run.py)). A posting that names no number stays.
+  - Out: HR and recruitment work of any kind (`HR_RE`), which asks for HR experience. A data role about HR stays in the data and tech list ("HR Data Analyst").
   - Out: the shop floor, field and commission-only work, part-time, temporary and remote roles (no work visa comes with those), errand jobs, receptionists, and coordinators of a specialist field ("Radiology Coordinator").
   - Kept: walk-in interviews, which is how call centres hire. For a data or tech role a walk-in day is a general hiring event and stays out.
   - An analyst, an engineer or a support desk stays in the data and tech list, whatever else its title says.
@@ -137,7 +140,7 @@ Want this for Riyadh, London, or for marketing roles instead of data? Here's the
 4. **Pick your searches** in [`config/search.yaml`](config/search.yaml). Keep the daily total low (30 here: to add a search, take one out). An Indeed search is one request for up to 100 results, descriptions included; a LinkedIn search is three requests for 25 results without descriptions. `linkedin_pages` caps the LinkedIn pages read a day; 0 switches the reading off.
 5. **Teach it your lanes** in [`engine/util.py`](engine/util.py):
    - `UAE_RE` and `CITY_RE`: where you want to work
-   - `FAMILIES`: which job titles you want. The five lanes listed in `WIDE_FAMILIES` are the wider net: delete them if you only want your own field
+   - `FAMILIES`: which job titles you want. The four lanes listed in `WIDE_FAMILIES` are the wider net: delete them if you only want your own field
    - `EXCLUDE_RE`, `SENIOR_HARD_RE` and friends: what to throw away
    - The nationals-only rules are UAE-specific (Emiratisation); swap them for your country's equivalent, or remove them
 
@@ -194,7 +197,7 @@ This project reads public listings that the sites' own job searches use, and it 
 - 🤖 **robots.txt is respected.** Sites that say no (some do) are listed as not collected, never worked around.
 - 🔐 **No accounts, logins, cookies or proxies.** Ever.
 - 📉 **Low volume:** two runs a day, 30 JobSpy searches a day in total, and at most 20 LinkedIn job pages, 20 to 40 seconds apart. The spare wake-ups contact no site at all.
-- 🚫 **When a site blocks it,** that's recorded in `health.json`, and nothing tries to get around it: no proxies, no other networks, no disguised headers. (Workday, which refuses GitHub's servers, can be read from your own PC instead: see "Workday from a PC".) After two blocked searches in a row, the site is left alone for the rest of the run, and so is any host that answers "too many requests" three times in a row. The first refused LinkedIn page ends the page reading for the day, and no pages are read at all if LinkedIn refused the searches.
+- 🚫 **When a site blocks it,** that's recorded in `health.json`, and nothing tries to get around it: no proxies, no other networks, no disguised headers. (Workday and Bayt, which refuse GitHub's servers, can be read from your own PC instead: see "Workday and Bayt from a PC".) After two blocked searches in a row, the site is left alone for the rest of the run, and so is any host that answers "too many requests" three times in a row. The first refused LinkedIn page ends the page reading for the day, and no pages are read at all if LinkedIn refused the searches.
 
 LinkedIn and Indeed (and Bayt, when it is switched on) don't allow automated access in their terms. JobSpy usage here is deliberately tiny, and you can switch any site off by removing its list from `config/search.yaml` (and the LinkedIn page reading with `linkedin_pages: 0`). JobSpy sends its own browser-style headers, not the User-Agent above, for its searches and the LinkedIn pages alike.
 

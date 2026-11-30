@@ -34,6 +34,11 @@ oracle:
   - {name: KPMG Lower Gulf, sector: consulting, host: elzw.fa.em8.oraclecloud.com, sites: [CX_1001], verified: true}
   # asterdmhealthcare.com/about-us/careers links to CX, the host's only (active) site
   - {name: Aster DM Healthcare, sector: healthcare, host: hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com, sites: [CX], verified: true}
+  # Added 2026-11-30: employers whose own job systems were behind Indeed's apply links
+  # (data/direct_links.json). Wood and Hilton list 1,000+ jobs worldwide: location_id is the UAE.
+  - {name: Wood, sector: engineering, host: ehif.fa.em2.oraclecloud.com, sites: [CX_1], location_id: "300000000273649", verified: true}
+  - {name: Hilton, sector: hospitality, host: efet.fa.us2.oraclecloud.com, sites: [CX_1], location_id: "300000000228480", verified: true}
+  - {name: Al Tayer Group, sector: retail, host: hchx.fa.em2.oraclecloud.com, sites: [CX_1], verified: true}
 
 # Phenom career sites: each search-results page carries its jobs as JSON (phApp.ddo).
 # robots.txt disallows apply, chatbot and tracking paths, not search or job pages.
@@ -141,7 +146,6 @@ boards:
   - {ats: greenhouse, token: cobblestoneenergy1, name: Cobblestone Energy, sector: trading}
   - {ats: greenhouse, token: cobblestoneenergy4, name: Cobblestone Energy, sector: trading}
   - {ats: greenhouse, token: dmgevents, name: dmg events, sector: events}
-  - {ats: greenhouse, token: infotrust, name: InfoTrust, sector: analytics}
   - {ats: lever, token: aldar, name: Aldar Properties, sector: real estate}
   - {ats: lever, token: Yassir, name: Yassir, sector: tech}
   - {ats: lever, token: weride, name: WeRide, sector: autonomous vehicles}
@@ -156,6 +160,12 @@ boards:
   - {ats: ashby, token: brainco, name: Brain Co., sector: AI}
   - {ats: ashby, token: easygenerator, name: Easygenerator, sector: edtech}
   - {ats: workable, token: fuseenergy, name: Fuse Energy, sector: energy}
+  # Added 2026-11-30 from data/direct_links.json (InfoTrust's Greenhouse board went 404 on 2026-11-22
+  # and was removed)
+  - {ats: workable, token: beond, name: BEOND, sector: aviation}
+  - {ats: workable, token: blackstoneeit, name: BlackStone eIT, sector: IT services}
+  - {ats: workable, token: dataone, name: DataOne, sector: IT services}
+  - {ats: workable, token: rotana-hotels, name: Rotana Hotels, sector: hospitality}
   - {ats: greenhouse, token: esri, name: Esri, sector: GIS software}
   - {ats: greenhouse, token: deliveroo, name: Deliveroo, sector: tech}
   - {ats: greenhouse, token: elastic, name: Elastic, sector: big tech}

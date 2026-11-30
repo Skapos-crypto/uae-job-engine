@@ -37,7 +37,9 @@ REJECTED_PER_REASON = 60
 STUCK_AFTER = 3          # failed runs in a row before a source is called out in the status panel
 MAX_YEARS = 2            # roles asking for more years of experience than this are dropped; unspecified stays
 TOO_MANY_YEARS = "%d+ years" % (MAX_YEARS + 1)
-DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, "no-sponsorship"}  # rejections only a description can give
+WIDE_MAX_YEARS = 0       # the wider net: a role that asks for any years of experience is dropped (30 Nov 2026)
+WIDE_TOO_MANY_YEARS = "%d+ years" % (WIDE_MAX_YEARS + 1)
+DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, "no-sponsorship"}  # only a description gives these
 LINKS_KEEP_DAYS = 30     # how long an employer's job-system link seen on Indeed stays in direct_links.json
 SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google"}
 
@@ -246,9 +248,19 @@ def prefilter(job):
     level = seniority(job["title"])
     if level == "senior":
         return None, "senior", None
-    if (min_years(job["title"]) or 0) > MAX_YEARS:  # "Sales Executive (5 Years UAE Experience)"
-        return None, TOO_MANY_YEARS, None
+    if years_too_many(family, min_years(job["title"])):  # "Customer Service Agent (3 Years UAE Experience)"
+        return None, years_too_many(family, min_years(job["title"])), None
     return family, cv, level
+
+
+def years_too_many(family, years):
+    """The rejection reason when a role asks for more years than its list allows, else None: up to
+    MAX_YEARS for data and tech roles, none at all in the wider net."""
+    if years is None:
+        return None
+    if track_of(family) == "wide":
+        return WIDE_TOO_MANY_YEARS if years > WIDE_MAX_YEARS else None
+    return TOO_MANY_YEARS if years > MAX_YEARS else None
 
 
 def detail_key(job):
@@ -403,8 +415,8 @@ def final_checks(job, today, cache):
     if level == "internship" or level in ("director", "executive"):
         job["_why"] = "LinkedIn lists its seniority level as: %s" % level
         return "internship" if level == "internship" else "senior"
-    if yrs is not None and yrs > MAX_YEARS:
-        return TOO_MANY_YEARS
+    if years_too_many(job["family"], yrs):
+        return years_too_many(job["family"], yrs)
     if facts.get("ns"):
         return "no-sponsorship"
     posted = job.get("posted")
@@ -433,7 +445,7 @@ def recheck(r, today):
     False when the row no longer passes; otherwise its lane, level, age, flags and score are
     refreshed. What only a description can say (years, visa, nationals in the text) is kept."""
     family, cv, level = prefilter(r)
-    if family is None or nationals(r["title"], "") == "only" or (r.get("min_years") or 0) > MAX_YEARS:
+    if family is None or nationals(r["title"], "") == "only" or years_too_many(family, r.get("min_years")):
         return False
     posted = datetime.strptime(r["posted"], "%Y-%m-%d").date() if r.get("posted") else None
     age = (today - posted).days if posted else None
@@ -536,6 +548,8 @@ def run_status(health, streaks, records, today):
             "wanted", "tried", "read", "empty", "failed", "blocked", "skipped", "over_limit", "dropped", "error")}
     if any(k.startswith("workday:") for k in failing) and workday_from_pc():
         status["workday_from_pc"] = workday_from_pc()
+    if read_from_pc("latest_bayt.md"):  # Bayt refuses these servers, so this run never searches it
+        status["bayt_from_pc"] = read_from_pc("latest_bayt.md")
     return status
 
 
@@ -543,8 +557,13 @@ def workday_from_pc():
     """When data/latest_workday.md was last read ("2026-11-17 12:15"), or None when there is no such
     file. tools/workday_from_pc.py writes it from a PC while Workday refuses the servers this run is on;
     this run only points to it."""
+    return read_from_pc("latest_workday.md")
+
+
+def read_from_pc(name):
+    """When a file that tools/workday_from_pc.py writes from a PC was last read, from its first lines."""
     try:
-        with open(os.path.join(DATA, "latest_workday.md"), encoding="utf-8") as fh:
+        with open(os.path.join(DATA, name), encoding="utf-8") as fh:
             head = fh.read(300)
     except OSError:
         return None
@@ -592,7 +611,7 @@ FAMILY_LABEL = {
     "ai_ml": "AI / ML", "data_eng": "Data engineering", "product": "Product", "business": "Business analysis",
     "software": "Software / backend", "it": "IT", "analyst": "Analyst (other)", "graduate": "Graduate programme",
     "customer": "Customer service / call centre", "collections": "Collections / AR / AP",
-    "operations": "Operations / logistics", "hr": "HR / recruitment", "admin": "Admin / coordination",
+    "operations": "Operations / logistics", "admin": "Admin / coordination",
 }
 
 
@@ -628,6 +647,9 @@ def status_lines(status, full):
     if st.get("workday_from_pc"):
         lines.append("- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into "
                      "[latest_workday.md](latest_workday.md), last on %s" % st["workday_from_pc"])
+    if st.get("bayt_from_pc"):
+        lines.append("- **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into "
+                     "[latest_bayt.md](latest_bayt.md), last on %s" % st["bayt_from_pc"])
     if st["blocked"]:
         lines.append("- **Blocked:** " + "; ".join("%s, %s" % kv for kv in sorted(st["blocked"].items())))
     if st["failing_in_a_row"]:
@@ -698,9 +720,10 @@ def write_markdown(records, summary, health_rows, status, full):
         "Updated %s Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data "
         "engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new "
         "first, then by fit; then a wider net (customer service and call centre, operations and logistics, "
-        "HR and recruitment, admin, collections and accounts), sorted by posting date, newest first. Sales "
-        "roles, senior and second-level titles, internships, nationals-only, %s and frontend/mobile roles "
-        "are filtered out. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
+        "admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior "
+        "and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and "
+        "so are roles asking for %s, or for any years at all in the wider net. A role stays for %d days "
+        "after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
         "",
     ] + status_lines(status, full)
     today = today_dubai()
@@ -710,7 +733,7 @@ def write_markdown(records, summary, health_rows, status, full):
     wide = sorted((r for r in records if r.get("track") == "wide"),
                   key=lambda r: (r.get("posted") or r["first_seen"], r["score"]), reverse=True)
     for heading, rows in (("Data, AI, software, IT and graduate programmes", core),
-                          ("Wider net: customer service, operations, HR, admin, collections", wide)):
+                          ("Wider net: customer service, operations, admin, collections", wide)):
         lines += ["## %s (%d, %d new today)" % (heading, len(rows), sum(1 for r in rows if r["is_new"])), "",
                   "| # | New | Role | Employer | City | Lane | Posted | Found on | Notes |",
                   "|---|---|---|---|---|---|---|---|---|"]

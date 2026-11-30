@@ -53,8 +53,8 @@ KEEP = [
     ("International Data Analyst", "data_analyst"),  # "intern" inside another word
     ("Claims Data Analyst", "data_analyst"),  # insurance, but a data role
     # 16 November 2026, the wider net: customer service and call centre, collections, admin; on
-    # 18 November without sales, and with HR, operations and logistics, and accounts receivable and
-    # payable. Real titles from the UAE's employer sites and from Indeed.
+    # 18 November without sales, and with operations and logistics, and accounts receivable and
+    # payable; on 30 November without HR. Real titles from the UAE's employer sites and from Indeed.
     ("Customer Service Agent", "customer"),
     ("Call Center Agent – Arabic Speaker", "customer"),
     ("Contact Centre Agent - Tamooha", "customer"),
@@ -77,11 +77,6 @@ KEEP = [
     ("Accounts Payable Clerk", "collections"),
     ("Billing Executive", "collections"),
     ("Retail Finance/Reconciliation Officer", "collections"),
-    ("HR Assistant", "hr"),
-    ("Admin cum HR Assistant", "hr"),
-    ("Recruitment Coordinator", "hr"),  # recruitment, which EXCLUDE_RE drops elsewhere, is this lane's work
-    ("Talent Acquisition Coordinator", "hr"),
-    ("People Operations Associate", "hr"),
     ("Logistics Coordinator", "operations"),
     ("Logistics/ Procurement Coordinator", "operations"),
     ("Procurement Assistant", "operations"),
@@ -253,6 +248,16 @@ DROP = [
     "Junior Sales Analyst - Inside Sales",
     "Recruitment Consultant",  # an agency's: it sells candidates
     "Payroll Assistant",
+    # 30 November 2026: HR work asks for HR experience, whatever the level
+    "HR Assistant",
+    "Admin cum HR Assistant",
+    "HR Coordinator",
+    "Human Resources Officer",
+    "Recruitment Coordinator",
+    "Talent Acquisition Coordinator",
+    "People Operations Associate",
+    "Training Coordinator",
+    "EHS Coordinator - Emirati Talent",  # environment, health and safety, like HSE
     "Consultant Content Collector",
     "Security Operations Coordinator",
     # another language than English or Arabic
@@ -466,12 +471,16 @@ def main():
     assert other_language("Agent - Arabic and Russian speaker") and other_language("Fluent in Mandarin - Sales Executive")
     assert not other_language("Call Center Agent - Arabic Speaker") and not other_language("Polish Team Lead")
     assert seniority("Lead Data Engineer") == "senior" and seniority("Customer Success Manager") == "senior"
-    for lane in ("customer", "collections", "hr", "operations", "admin"):
+    for lane in ("customer", "collections", "operations", "admin"):
         assert track_of(lane) == "wide", lane
-    assert track_of("sales") == "core"  # no such lane any more
+    assert track_of("sales") == track_of("hr") == "core"  # no such lanes any more
+    assert classify("HR Assistant") == (None, "hr") and classify("HR Coordinator") == (None, "hr")
+    assert classify("HR Data Analyst")[0] == "data_analyst"  # a data role about HR stays
     assert track_of("data_analyst") == track_of("graduate") == track_of("it") == "core"
-    for name in ("Joblet-AI", "Jobgether", "Stylo"):
+    for name in ("Joblet-AI", "Jobgether", "Stylo", "TALENTMATE", "PulseMediaNL"):
         assert REPOSTER_RE.search(name), name
+    for name in ("HireAlpha", "KILONEWTONS", "Tech Spectrum AI Solutions"):
+        assert is_agency(name), name
     for name in ("Careem", "Stylo Fashion LLC"):
         assert not REPOSTER_RE.search(name), name
     print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121))

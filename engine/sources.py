@@ -679,6 +679,9 @@ class _LogCapture(logging.Handler):
 
 
 STOP_AFTER_BLOCKS = 2  # blocked queries in a row before a site is left alone for the rest of the run
+# Seconds between one site's queries. LinkedIn refused 2 to 5 of 10 searches a day at 4 to 8 s
+# (19-30 Nov 2026), while its job pages, read 20 to 40 s apart, were seldom refused.
+QUERY_PAUSE = {"linkedin": (20, 40)}
 
 
 def jobspy_site(site, queries, log):
@@ -707,7 +710,8 @@ def jobspy_site(site, queries, log):
             kw.update(google_search_term="%s jobs in United Arab Emirates since yesterday" % q,
                       results_wanted=20)
         elif site == "bayt":
-            kw.update(location="UAE", hours_old=72, results_wanted=25)
+            # no hours_old: Bayt's robots.txt disallows the date filter and sort parameters it adds
+            kw.update(location="UAE", results_wanted=25)
         del capture.messages[:]
         try:
             rows = scrape_jobs(**kw).to_dict("records")
@@ -743,7 +747,7 @@ def jobspy_site(site, queries, log):
             was_blocked = bool(BLOCKED_RE.search(str(e)))
             blocked += was_blocked
             in_a_row = in_a_row + 1 if was_blocked else 0
-        time.sleep(random.uniform(4, 8))
+        time.sleep(random.uniform(*QUERY_PAUSE.get(site, (4, 8))))
     logger.removeHandler(capture)
     return jobs, {"queries": len(queries), "queries_ok": ok, "blocked": blocked, "skipped": skipped,
                   "errors": errors[:5]}

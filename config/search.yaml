@@ -15,42 +15,53 @@
 #
 # Google is off: on 2026-11-02 every Google query returned "no job data returned", both on GitHub
 # Actions and from a home connection. Its six queries moved to Indeed and Bayt.
+# 30 Nov 2026, from two weeks of by_query: Indeed's three weakest searches (data scientist, trainee,
+# machine learning engineer: under 0.5 new roles a run) became technical support, data entry and
+# accounts assistant; "hr assistant" became "operations executive" (HR roles are out). LinkedIn went
+# from 10 searches to 6, best first, 20 to 40 s apart (engine/sources.py QUERY_PAUSE): it refused 2
+# to 5 a day and the later ones seldom ran. Bayt is searched from a PC (pc_bayt below).
 jobspy:
   indeed:
     - data analyst
-    - data scientist
     - data engineer
     - business intelligence
     - business analyst
     - software engineer
     - python developer
-    - machine learning engineer
     - ai engineer
     - graduate
     - it support
-    - trainee
+    - technical support
     - junior
     - product analyst
-    # the wider net: customer service and call centre, collections and accounts, admin (2026-11-16),
-    # HR and operations/logistics (2026-11-18, in place of "account manager" and "sales executive":
-    # sales roles are out). Indeed has most of these and sends the description with each result.
+    # the wider net: customer service and call centre, collections and accounts, admin, operations
+    # and logistics. Indeed has most of these and sends the description with each result.
     - customer service
     - call center
     - collection
+    - accounts assistant
     - admin assistant
-    - hr assistant
+    - data entry
+    - operations executive
     - logistics coordinator
   linkedin:
-    - data analyst
-    - data scientist
-    - data engineer
-    - business analyst
-    - software engineer
-    - machine learning engineer
-    - graduate
-    - product owner
     - customer service
-    - collection officer
+    - data analyst
+    - machine learning engineer
+    - data engineer
+    - graduate
+    - business analyst
+
+# Bayt refuses the servers the collector runs on (403 to every query, 10-13 Nov 2026) but answers
+# a home connection, so tools/workday_from_pc.py searches it from the owner's PC, on days the PC is
+# on, and writes data/latest_bayt.md. These count towards the 30 searches a day (Indeed 20 and
+# LinkedIn 6 above, these 4). Bayt's robots.txt disallows its date filter, so results come by
+# relevance and the stale rule drops old ones.
+pc_bayt:
+  - data analyst
+  - fresh graduate
+  - customer service
+  - data entry
 
 # LinkedIn search results carry no description, so the nationals-only, years and visa checks
 # cannot run on them. The full run opens the public page of each NEW LinkedIn role that passed

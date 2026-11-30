@@ -619,7 +619,7 @@ def main():
         # meets the years rule
         WIDE_ROWS.extend([
             ("Call Center Agent - Arabic Speaker", "Desert Telecom", "No prior experience required; training is provided."),
-            ("Collection Officer", "Gulf Recovery", "1 year of experience in collections.", 16),  # posted 25 October
+            ("Collection Officer", "Gulf Recovery", "Fresh graduates are welcome.", 16),  # posted 25 October
             ("Customer Service Officer", "Harbour Bank", "Minimum 4 years of experience in a bank branch."),
             ("Account Manager", "Joblet-AI", "A remote role."),
             ("Enterprise Account Executive", "BigSoft", "Sell to the largest accounts."),
@@ -627,8 +627,9 @@ def main():
             ("Customer Service Agent - Russian Speaker", "Volga Travel", "Russian is a must."),
             ("Relationship Manager", "Harbour Bank", "Manage a portfolio of clients."),
             ("Telesales Executive", "Sand Telecom", "Call new customers."),
-            ("HR Assistant", "Palm Group", "Fresh graduates welcome."),
+            ("HR Assistant", "Palm Group", "Fresh graduates welcome."),  # HR asks for HR experience
             ("Logistics Coordinator", "Jebel Ali Freight", "1-2 years of experience with shipping documents."),
+            ("Operations Assistant", "Jebel Ali Freight", "Training is provided."),
             ("Call Centre Team Leader", "Desert Telecom", "Lead a team of agents."),
             ("Customer Service Agent (3 Years UAE Experience)", "Gulf Mall Services", ""),
             ("Collection Officer - Bank Experience Must", "Gulf Recovery", ""),
@@ -638,27 +639,28 @@ def main():
         latest8 = json.load(open(os.path.join(run.DATA, "latest.json")))
         titles8 = {j["title"]: j for j in latest8["jobs"]}
         assert set(titles8) == set(titles7) | {"Call Center Agent - Arabic Speaker", "Collection Officer",
-                                               "HR Assistant", "Logistics Coordinator"}, set(titles8) ^ set(titles7)
+                                               "Operations Assistant"}, set(titles8) ^ set(titles7)
         agent, officer = titles8["Call Center Agent - Arabic Speaker"], titles8["Collection Officer"]
         assert agent["family"] == "customer" and agent["track"] == "wide" and "entry_level" in agent["flags"], agent
-        assert officer["family"] == "collections" and officer["track"] == "wide" and officer["min_years"] == 1, officer
+        assert officer["family"] == "collections" and officer["track"] == "wide" and officer["min_years"] is None, officer
         assert all(j["track"] == "core" for j in latest8["jobs"] if j["title"] in titles7)
         assert agent["score"] == 1.7 + 1.0 + 0.5 + 1.0, agent["score"]  # lane, new, this week, entry level
-        hr, logistics = titles8["HR Assistant"], titles8["Logistics Coordinator"]
-        assert hr["family"] == "hr" and hr["track"] == "wide" and "entry_level" in hr["flags"], hr
-        assert logistics["family"] == "operations" and logistics["min_years"] == 1, logistics
+        assert titles8["Operations Assistant"]["family"] == "operations", titles8["Operations Assistant"]
         after = latest8["summary"]["rejected"]
+        # "1+ years": the wider net keeps no role that asks for years: 4 in a description, 3 in a title,
+        # 1-2 in a description (a data role asking for 2 would stay)
         for reason, more in (("reposting-site", 1), ("sales", 4), ("experienced-role", 1), ("other-language", 1),
-                             ("3+ years", 2), ("senior", 1)):
+                             ("1+ years", 3), ("3+ years", 0), ("senior", 1), ("hr", 1)):
             assert after.get(reason, 0) - before.get(reason, 0) == more, (reason, before, after)
         md8 = open(os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
         core_at = md8.index("## Data, AI, software, IT and graduate programmes (%d, " % len(titles7))
-        wide_at = md8.index("## Wider net: customer service, operations, HR, admin, collections (4, 4 new today)")
+        wide_at = md8.index("## Wider net: customer service, operations, admin, collections (3, 3 new today)")
         assert core_at < md8.index("Junior Data Scientist") < wide_at < md8.index("Call Center Agent - Arabic Speaker")
         assert md8.count("| 1 | ") == 2, md8  # each list is numbered from 1
         assert officer["posted"] == "2026-10-25" and officer["is_new"], officer
         assert "Customer service / call centre" in md8 and "| Collections / AR / AP |" in md8
-        assert "| HR / recruitment |" in md8 and "| Operations / logistics |" in md8 and "Sales roles," in md8
+        assert "| Operations / logistics |" in md8 and "Sales and HR roles," in md8
+        assert "or for any years at all in the wider net" in md8
 
         # a role stays 7 days after it was last seen. Rows planted as if earlier runs had kept them:
         latest_path = os.path.join(run.DATA, "latest.json")
@@ -693,6 +695,8 @@ def main():
                     track="core"),
             # a job-site role that came without a posting date, first seen two days ago
             earlier("Admin Assistant", "Palm Logistics", "2026-11-09", posted=None, first_seen="2026-11-08"),
+            # kept by an earlier run, but it asks for 2 years: the wider net no longer keeps it
+            earlier("Office Administrator", "Palm Logistics", "2026-11-09", min_years=2),
         ]
         with open(latest_path, "w") as fh:
             json.dump(planted, fh)
@@ -709,7 +713,7 @@ def main():
         assert tele["family"] == "customer" and coord["last_seen"] == "2026-11-04" and coord["track"] == "wide", coord
         assert titles9["Backend Developer"]["source"] == "jobspy:bayt" and titles9["Backend Developer"]["track"] == "core"
         assert latest9["summary"]["carried_over"] == 5, latest9["summary"]  # those four and Careem's row of today
-        assert latest9["summary"]["by_track"] == {"core": len(titles7) + 1, "wide": 7}, latest9["summary"]["by_track"]
+        assert latest9["summary"]["by_track"] == {"core": len(titles7) + 1, "wide": 6}, latest9["summary"]["by_track"]
         md9 = open(os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
         row = [line for line in md9.splitlines() if "Customer Service Representative" in line][0]
         assert row.endswith("last seen 5 days ago |"), row
@@ -720,10 +724,10 @@ def main():
         # role posted on 25 October is new and still comes last. A role without a posting date takes the
         # day it was first seen. The data and tech list keeps its order: new first, then by fit
         assert "sorted by posting date, newest first" in md9
-        table = md9[md9.index("## Wider net: customer service, operations, HR, admin, collections (7, 4 new today)"):
+        table = md9[md9.index("## Wider net: customer service, operations, admin, collections (6, 3 new today)"):
                     md9.index("## Sources this run")]
         wide9 = [line.split("[")[1].split("]")[0] for line in table.splitlines() if line.startswith("| ") and "[" in line]
-        assert wide9 == ["Call Center Agent - Arabic Speaker", "Logistics Coordinator", "HR Assistant", "Admin Assistant",
+        assert wide9 == ["Call Center Agent - Arabic Speaker", "Operations Assistant", "Admin Assistant",
                          "Customer Service Representative", "Operations Coordinator", "Collection Officer"], wide9
         core9 = md9[md9.index("## Data, AI, software"):md9.index("## Wider net")].splitlines()
         news = ["🆕" in line for line in core9 if line.startswith("| ") and "[" in line]
@@ -754,6 +758,36 @@ def main():
         assert "workday_from_pc" not in run.run_status({"amazon": {"ok": True}}, {}, latest9["jobs"], TODAY)
         idle = workday_from_pc.render_idle(23, 23, "2026-11-10 12:15")
         assert "reads Workday again (23 of 23" in idle and "<!-- read: 2026-11-10 12:15 -->" in idle
+
+        def card(title, company, years, level):
+            return types.SimpleNamespace(title=title, company=company, experience_range=years, job_level=level,
+                                         date_posted=TODAY, job_url="https://www.bayt.com/en/uae/jobs/%s/" % title,
+                                         location=types.SimpleNamespace(display_location=lambda: "Dubai, UAE"))
+
+        cards = [card("Customer Service Executive", "Desert Telecom", "0-1 Years", "entry level"),
+                 card("Customer Service Officer", "Harbour Bank", "2-5 Years", "mid career"),  # wider net: no years
+                 card("Data Analyst", "Gulf Data", "1-3 Years", "mid career"),  # data and tech: up to 2 years
+                 card("Data Analyst", "Old Co", "1-2 Years", "management"),  # a management role
+                 card("HR Assistant", "Palm Group", "", "")]
+        bayt = workday_from_pc.bayt_jobs(cards, "customer service")
+        assert bayt[0]["desc"] == "Experience: 0-1 Years." and bayt[1]["_level"] == "mid-senior level"
+        assert bayt[0]["source"] == "jobspy:bayt" and bayt[0]["employer"] == "Desert Telecom", bayt[0]
+        state = os.path.join(tmp, "pc-state")
+        os.makedirs(state)
+        kept = {r["title"]: r for r in workday_from_pc.check(bayt, state, TODAY)}
+        assert set(kept) == {"Customer Service Executive", "Data Analyst"}, sorted(kept)
+        assert kept["Data Analyst"]["employer"] == "Gulf Data" and kept["Data Analyst"]["min_years"] == 1
+        assert "entry_level" in kept["Customer Service Executive"]["flags"]
+        page = workday_from_pc.render_bayt(list(kept.values()), set(), ["customer service"], 4,
+                                           {"data entry": "response status code 502"}, "2026-11-10 12:20", TODAY)
+        assert "<!-- read: 2026-11-10 12:20 -->" in page and "1 of 4 searches answered (customer service)" in page
+        assert "## Not in latest.md (2)" in page and "**Not answered:** data entry (response status code 502)" in page
+        with open(os.path.join(run.DATA, "latest_bayt.md"), "w", encoding="utf-8") as fh:
+            fh.write(page)
+        status = run.run_status({"amazon": {"ok": True}}, {}, latest9["jobs"], TODAY)
+        assert status["bayt_from_pc"] == "2026-11-10 12:20", status
+        assert any(x.endswith("[latest_bayt.md](latest_bayt.md), last on 2026-11-10 12:20")
+                   for x in run.status_lines(status, True)), run.status_lines(status, True)
         print("offline end-to-end run passes")
     finally:
         shutil.rmtree(tmp)

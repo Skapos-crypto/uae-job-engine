@@ -121,16 +121,13 @@ def city_of(location):
 
 # ---------------------------------------------------------------- classification
 
-# Entry-level HR and recruitment administration (a wider-net lane). Its titles pass EXCLUDE_RE, which
-# keeps recruitment, talent acquisition and people operations out of every other lane; an agency's
-# "Recruitment Consultant" is a sales job and stays out.
-HR_ROLE = (
-    r"\b(hr|human resources?|people) (assistant|coordinator|administrator|executive|officer|associate|generalist|"
-    r"admin|clerk|specialist|support|operations (assistant|coordinator|associate))\b|"
-    r"recruitment (coordinator|assistant|administrator|officer|associate|specialist)|"
-    r"talent acquisition (coordinator|assistant|administrator|associate|specialist)|"
-    r"onboarding (coordinator|administrator)|personnel (assistant|officer|clerk)|"
-    r"learning (and|&) development (coordinator|assistant|administrator)|training coordinator"
+# HR work of any kind, which asks for HR experience: out of the wider net (decided 30 November 2026,
+# after a week with an HR lane). A data role about HR stays in its data lane ("HR Data Analyst").
+HR_RE = re.compile(
+    r"\bhr\b|human resources?|\bpeople (operations|partner|coordinator|assistant|administrator|support|team)\b|"
+    r"talent acquisition|recruit|payroll|personnel|onboarding (coordinator|administrator)|"
+    r"learning (and|&) development|training coordinator",
+    re.I,
 )
 
 # Order matters: the first family whose pattern matches the title wins.
@@ -205,7 +202,6 @@ FAMILIES = [
      r"tele ?(banking|operator)|live chat|\bteller\b|service (officer|associate|executive|ambassador)|"
      r"passenger (service|services) (agent|officer|assistant)|check[- ]?in (agent|officer)|"
      r"airport services? (agent|officer)"),
-    ("hr", "General", HR_ROLE),
     ("operations", "General",
      r"operations? (executive|officer|assistant|coordinator|support|specialist|associate|administrator|clerk)|"
      r"\b(officer|executive|associate|assistant|specialist)[\s,.–-]+(\w+ )?operations\b|"
@@ -241,8 +237,7 @@ FAMILIES = [
      r"graduate|trainee|fresh(er)? grad|entry[- ]level|early (careers?|talent)|rotational|campus|apprentice"),
 ]
 FAMILIES = [(f, cv, re.compile(rx, re.I)) for f, cv, rx in FAMILIES]
-WIDE_FAMILIES = {"collections", "customer", "hr", "operations", "admin"}
-HR_ROLE_RE = re.compile(HR_ROLE, re.I)
+WIDE_FAMILIES = {"collections", "customer", "operations", "admin"}
 
 
 def track_of(family):
@@ -262,7 +257,7 @@ EXCLUDE_RE = re.compile(
     r"penetration|information security|infosec|\bgrc\b|\biam\b|identity (and|&) access|legal|paralegal|"
     r"people operations|talent acquisition|recruit(er|ment|ing)|payroll|workplace (operations|experience)|"
     r"facilit(y|ies)|\bpermits?\b|embedded|firmware|fpga|"
-    r"surveyor|inspector|\bhse\b|(?<!trust and )(?<!trust & )safety|mechanical|maintenance|civil engineer|electrical engineer|chemical engineer|"
+    r"surveyor|inspector|\bhse\b|\behs\b|\bqhse\b|\bhseq\b|(?<!trust and )(?<!trust & )safety|mechanical|maintenance|civil engineer|electrical engineer|chemical engineer|"
     r"petroleum|drilling|reservoir|geolog|quantity|estimator|merchandis|buyer\b|store manager|"
     r"cabin crew|pilot\b|aircraft|chef|culinary|housekeep|waiter|barista|"
     r"data recovery|quality control|distillates|gasoil|"
@@ -374,7 +369,13 @@ def other_language(title):
 # Not employers: sites that repost other companies' vacancies under their own name, most of them
 # remote roles nobody in the UAE stands behind, and a poster whose generic ads (five in one sample
 # of 181 Indeed results) lead to a third-party site instead of an employer's.
-REPOSTER_RE = re.compile(r"\bjoblet\b|\bjobgether\b|^stylo$", re.I)
+REPOSTER_RE = re.compile(
+    r"\bjoblet\b|\bjobgether\b|^stylo$|"
+    # 30 November 2026: a job portal that reposts employers' vacancies (talentmate.com), and a poster
+    # whose generic remote roles appear across many countries' boards
+    r"\btalentmate\b|\bpulse ?media ?nl\b",
+    re.I,
+)
 
 # Finance, risk and control titles: dropped unless the title also names a technical role
 # ("Associate Support Engineer - Treasury & Risk", "AML Data Analyst" stay).
@@ -447,14 +448,13 @@ def classify(title):
     t = clean(title)
     if not t:
         return None, "no-title"
-    # an HR role's own words ("Recruitment Coordinator") are not what EXCLUDE_RE is there to catch
-    if EXCLUDE_RE.search(HR_ROLE_RE.sub(" ", t)):
+    if EXCLUDE_RE.search(t):
         return None, "excluded-title"
     if INTERN_RE.search(t):
         return None, "internship"
     if other_language(t):
         return None, "other-language"
-    named_wide = STRONG_WIDE_RE.search(t) or HR_ROLE_RE.search(t)
+    named_wide = STRONG_WIDE_RE.search(t)
     for family, cv, rx in FAMILIES:
         if named_wide and family not in WIDE_FAMILIES:
             continue
@@ -478,6 +478,8 @@ def classify(title):
             return family, cv
     if SALES_RE.search(t) or CORE_SALES_RE.search(t):
         return None, "sales"
+    if HR_RE.search(t):
+        return None, "hr"
     if (DOMAIN_EXCLUDE_RE.search(t) and not TECH_CORE_RE.search(t)) or WALK_IN_RE.search(t):
         return None, "excluded-title"
     return None, "no-family"
@@ -490,6 +492,8 @@ def wider_net(family, cv, t):
     """The wider net's own checks on a title one of its lanes matched: (family, cv) or (None, reason)."""
     if SALES_RE.search(t):
         return None, "sales"
+    if HR_RE.search(t):
+        return None, "hr"
     if WIDE_EXCLUDE_RE.search(t):
         return None, "excluded-title"
     if family in ("admin", "operations") and re.search(r"\bcoordinator\b", t, re.I) and FIELD_COORDINATOR_RE.search(t):
@@ -772,7 +776,7 @@ FAMILY_WEIGHT = {
     "data_analyst": 3.0, "bi": 3.0, "data_science": 3.0, "ai_ml": 3.0, "data_eng": 3.0,
     "graduate": 2.6, "software": 2.6, "product": 2.5, "business": 2.3, "analyst": 2.0, "it": 1.8,
     # the wider net ranks below the data and tech lanes
-    "customer": 1.7, "collections": 1.7, "operations": 1.7, "hr": 1.5, "admin": 1.5,
+    "customer": 1.7, "collections": 1.7, "operations": 1.7, "admin": 1.5,
 }
 OLD_AFTER_DAYS = 30  # an employer posting open longer than this is ranked lower; aggregator posts are dropped sooner
 
@@ -788,7 +792,10 @@ AGENCY_RE = re.compile(
     r"bac middle east|huxley|mackenzie jones|guildhall|parker connect|inspire selection|"
     # seen often in the second week of November 2026
     r"jobgether|tandem interim|durlston|kingston stanley|involved solutions|la fosse|hire ?right+|"
-    r"discovered mena|pyramid consulting|mcg asia|akkodis|^salt$",
+    r"discovered mena|pyramid consulting|mcg asia|akkodis|^salt$|"
+    # 30 November 2026: an IT staffing firm, and posters whose roles span unrelated fields through
+    # third-party boards
+    r"hire ?alpha|tech spectrum|kilonewtons",
     re.I,
 )
 
