@@ -782,6 +782,9 @@ def main():
                                            {"data entry": "response status code 502"}, "2026-11-10 12:20", TODAY)
         assert "<!-- read: 2026-11-10 12:20 -->" in page and "1 of 4 searches answered (customer service)" in page
         assert "## Not in latest.md (2)" in page and "**Not answered:** data entry (response status code 502)" in page
+        mid = workday_from_pc.check(workday_from_pc.bayt_jobs([card("IT Support Specialist", "Gulf IT", "", "mid career")],
+                                                              "it support"), state, TODAY)
+        assert "Bayt says mid career" in run.table_row(1, mid[0], TODAY), run.table_row(1, mid[0], TODAY)
         with open(os.path.join(run.DATA, "latest_bayt.md"), "w", encoding="utf-8") as fh:
             fh.write(page)
         status = run.run_status({"amazon": {"ok": True}}, {}, latest9["jobs"], TODAY)

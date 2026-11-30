@@ -766,7 +766,7 @@ def table_row(i, r, today):
     if "entry_level" in r["flags"] and (r.get("min_years") is None or r["min_years"] > 1):
         notes.append("entry level")
     if "mid_senior" in r["flags"]:
-        notes.append("LinkedIn says mid-senior")
+        notes.append("Bayt says mid career" if r.get("source_type") == "bayt" else "LinkedIn says mid-senior")
     if r.get("apply_url"):
         notes.append("[employer site](%s)" % md_url(r["apply_url"]))
     unseen = (today - datetime.strptime(r["last_seen"], "%Y-%m-%d").date()).days
