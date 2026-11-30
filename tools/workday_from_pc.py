@@ -57,7 +57,7 @@ TABLE = ["| # | New | Role | Employer | City | Lane | Posted | Found on | Notes 
 BAYT_LEVELS = {"entry level": "entry level", "mid career": "mid-senior level", "management": "director",
                "executive/director": "director", "senior executive": "director", "student/internship": "internship"}
 BAYT_PAUSE = (8, 15)  # seconds between two Bayt searches
-GIT_TRIES, GIT_WAIT = 3, 30  # a git step that fails is tried again; on 4 of 9 days in Nov it failed once
+GIT_TRIES, GIT_WAIT = 3, 30  # a git step that fails is tried again, its exit code logged
 
 
 def load(path, default):
@@ -230,7 +230,10 @@ def git(*args, check=True):
     apart, and its exit code is logged (a PC that has just woken up can fail one with no message)."""
     shown = " ".join(a for a in args if a != "-c" and not a.startswith("user."))[:60]
     for attempt in range(1, GIT_TRIES + 1):
-        p = subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True)
+        # No console window: started from the scheduled task's windowless Python, git got a console
+        # that was closed at once and exited 0xC000013A (as if by Ctrl+C), on 4 of 9 days in November.
+        p = subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         if not check or p.returncode == 0:
             return p
         reason = "exit %d (0x%08X): %s" % (p.returncode, p.returncode & 0xFFFFFFFF,
