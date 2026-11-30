@@ -729,21 +729,19 @@ def write_markdown(records, summary, health_rows, status, full):
     lines = [
         "# UAE junior roles: %d open, %d new today" % (summary["total"], summary["new_today"]),
         "",
-        "Updated %s Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data "
-        "engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new "
-        "first, then by fit; then a wider net (customer service and call centre, operations and logistics, "
-        "admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior "
+        "Updated %s Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a "
+        "posting without a date counts from the day it was first seen, shown as \"seen\"): data and tech "
+        "roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, "
+        "IT, graduate programmes), then a wider net (customer service and call centre, operations and "
+        "logistics, admin, collections and accounts). Sales and HR roles, senior "
         "and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and "
         "so are roles asking for %s; in the wider net, roles asking for any years at all or labelled "
         "mid-career by the site. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
         "",
     ] + status_lines(status, full)
     today = today_dubai()
-    core = [r for r in records if r.get("track", "core") == "core"]
-    # The wider net is read for what is fresh: the newest posting first, then by fit. A posting that
-    # carries no date takes the day it was first seen.
-    wide = sorted((r for r in records if r.get("track") == "wide"),
-                  key=lambda r: (r.get("posted") or r["first_seen"], r["score"]), reverse=True)
+    core = newest_first(r for r in records if r.get("track", "core") == "core")
+    wide = newest_first(r for r in records if r.get("track") == "wide")
     for heading, rows in (("Data, AI, software, IT and graduate programmes", core),
                           ("Wider net: customer service, operations, admin, collections", wide)):
         lines += ["## %s (%d, %d new today)" % (heading, len(rows), sum(1 for r in rows if r["is_new"])), "",
@@ -786,8 +784,15 @@ def table_row(i, r, today):
         notes.append("last seen %d days ago" % unseen)
     return "| %d | %s | [%s](%s) | %s | %s | %s | %s | %s | %s |" % (
         i, "🆕" if r["is_new"] else "", md_escape(r["title"]), r["url"], md_escape(r["employer"]),
-        r["city"], FAMILY_LABEL.get(r["family"], r["family"]), r["posted"] or "",
+        r["city"], FAMILY_LABEL.get(r["family"], r["family"]), r["posted"] or "seen %s" % r["first_seen"],
         found_on(r), "; ".join(notes))
+
+
+def newest_first(rows):
+    """latest.md's order (asked for 16 and 30 November 2026): the newest posting first, so a role posted
+    today is at the top whatever its rank, and the best fit first within a day. A posting without a
+    date counts from the day it was first seen."""
+    return sorted(rows, key=lambda r: (r.get("posted") or r["first_seen"], r["score"]), reverse=True)
 
 
 # ---------------------------------------------------------------- main

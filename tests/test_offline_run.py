@@ -723,16 +723,26 @@ def main():
         assert md9.count("last seen") == 3, md9  # the two rows and the sentence above; nothing seen today says it
         # the wider net is sorted by posting date, newest first, whether or not a role is new today: the
         # role posted on 25 October is new and still comes last. A role without a posting date takes the
-        # day it was first seen. The data and tech list keeps its order: new first, then by fit
-        assert "sorted by posting date, newest first" in md9
+        # day it was first seen, and its Posted cell says so
+        assert "each sorted by date, newest first, and by fit within a day" in md9
         table = md9[md9.index("## Wider net: customer service, operations, admin, collections (6, 3 new today)"):
                     md9.index("## Sources this run")]
         wide9 = [line.split("[")[1].split("]")[0] for line in table.splitlines() if line.startswith("| ") and "[" in line]
         assert wide9 == ["Call Center Agent - Arabic Speaker", "Operations Assistant", "Admin Assistant",
                          "Customer Service Representative", "Operations Coordinator", "Collection Officer"], wide9
+        assert "| seen 2026-11-08 |" in [line for line in table.splitlines() if "Admin Assistant" in line][0]
+        # the data and tech list too (30 November): the newest date first, whatever the rank, and the
+        # best fit first within a day
         core9 = md9[md9.index("## Data, AI, software"):md9.index("## Wider net")].splitlines()
-        news = ["🆕" in line for line in core9 if line.startswith("| ") and "[" in line]
-        assert news == sorted(news, reverse=True) and any(news) and not all(news), news  # new rows first
+        shown = [line.split("[")[1].split("]")[0] for line in core9 if line.startswith("| ") and "[" in line]
+        rows9 = {j["title"]: j for j in latest9["jobs"] if j["track"] == "core"}
+        days = [rows9[t]["posted"] or rows9[t]["first_seen"] for t in shown]
+        assert days == sorted(days, reverse=True) and len(set(days)) > 1, days
+        for a, b in zip(shown, shown[1:]):  # within a day, the higher score first
+            if (rows9[a]["posted"] or rows9[a]["first_seen"]) == (rows9[b]["posted"] or rows9[b]["first_seen"]):
+                assert rows9[a]["score"] >= rows9[b]["score"], (a, b)
+        old_top = max((j for j in rows9.values() if (j["posted"] or j["first_seen"]) < days[0]), key=lambda j: j["score"])
+        assert shown.index(old_top["title"]) > max(i for i, t in enumerate(shown) if days[i] == days[0])
 
         # Workday read from a PC (tools/workday_from_pc.py): a file of its own, never merged into the
         # list. The status panel points to it only while Workday refuses this run and the file exists

@@ -171,11 +171,10 @@ def read_bayt(queries, state_dir, today):
 
 
 def arrange(rows):
-    """Rows in latest.md's order: data and tech roles by fit, then the wider net, newest posting first."""
-    core = sorted((r for r in rows if r["track"] == "core"), key=lambda r: (not r["is_new"], -r["score"], r["title"]))
-    wide = sorted((r for r in rows if r["track"] == "wide"),
-                  key=lambda r: (r["posted"] or r["first_seen"], r["score"]), reverse=True)
-    return core + wide
+    """Rows in latest.md's order: data and tech roles, then the wider net, each newest first, best fit
+    first within a day."""
+    return (run.newest_first(r for r in rows if r["track"] == "core") +
+            run.newest_first(r for r in rows if r["track"] == "wide"))
 
 
 def tables(records, github_keys, today):
