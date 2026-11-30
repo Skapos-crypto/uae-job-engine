@@ -10,7 +10,7 @@
   "ran": "2026-11-30"
  },
  "workday:HP": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -21,13 +21,13 @@
   "ran": "2026-11-30"
  },
  "workday:Shell": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Pfizer": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -48,7 +48,7 @@
   "ran": "2026-11-30"
  },
  "workday:Cleveland Clinic Abu Dhabi": {
-  "fails": 36,
+  "fails": 37,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -64,19 +64,18 @@
   "ran": "2026-11-30"
  },
  "oracle:e&": {
-  "fails": 1,
+  "fails": 0,
   "last_ok": "2026-11-30",
-  "ran": "2026-11-30",
-  "error": "SourceError: requisitions CX_1: HTTP 401, "
+  "ran": "2026-11-30"
  },
  "workday:Salesforce": {
-  "fails": 38,
+  "fails": 39,
   "last_ok": "2026-11-15",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:AstraZeneca": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -87,7 +86,7 @@
   "ran": "2026-11-30"
  },
  "workday:Baker Hughes": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -98,7 +97,7 @@
   "ran": "2026-11-30"
  },
  "workday:Mastercard": {
-  "fails": 36,
+  "fails": 37,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -109,7 +108,7 @@
   "ran": "2026-11-30"
  },
  "workday:Rolls-Royce": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests"
@@ -120,13 +119,13 @@
   "ran": "2026-11-30"
  },
  "workday:GSK": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Novartis": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -137,7 +136,7 @@
   "ran": "2026-11-30"
  },
  "workday:Coca-Cola": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -203,7 +202,7 @@
   "ran": "2026-11-30"
  },
  "workday:Philips": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -315,7 +314,7 @@
   "ran": "2026-11-30"
  },
  "workday:Thomson Reuters": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -371,7 +370,7 @@
   "ran": "2026-11-30"
  },
  "workday:KBR": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -432,13 +431,13 @@
   "ran": "2026-11-30"
  },
  "workday:GE HealthCare": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:DXC Technology": {
-  "fails": 36,
+  "fails": 37,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
@@ -449,37 +448,37 @@
   "ran": "2026-11-30"
  },
  "workday:Snap": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Cigna": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:GE Vernova": {
-  "fails": 36,
+  "fails": 37,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:NVIDIA": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Medtronic": {
-  "fails": 37,
+  "fails": 38,
   "last_ok": "2026-11-16",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "workday:Accenture": {
-  "fails": 38,
+  "fails": 39,
   "last_ok": "2026-11-15",
   "ran": "2026-11-30",
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"

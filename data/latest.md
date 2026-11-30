@@ -1,14 +1,14 @@
 # UAE junior roles: 341 open, 41 new today
 
-Updated 30 Nov 2026 17:31 Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new first, then by fit; then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years, or for any years at all in the wider net. A role stays for 7 days after it was last seen.
+Updated 30 Nov 2026 17:36 Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new first, then by fit; then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all or labelled mid-career by the site. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 82 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
-- **Failing this run:** oracle:e& (SourceError: requisitions CX_1: HTTP 401,); 23 workday sources, Accenture, AstraZeneca, Baker Hughes and 20 more (left alone for the rest of this run)
+- **Sources:** 83 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
+- **Failing this run:** 23 workday sources, Accenture, AstraZeneca, Baker Hughes and 20 more (left alone for the rest of this run)
 - **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-11-30 17:26
 - **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into [latest_bayt.md](latest_bayt.md), last on 2026-11-30 17:27
-- **⚠️ Failing 3 or more runs in a row:** greenhouse:infotrust (17), 23 workday sources (38)
+- **⚠️ Failing 3 or more runs in a row:** greenhouse:infotrust (17), 23 workday sources (39)
 - **New roles in the last 7 days:** 315 from Indeed and LinkedIn; 25 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes (173, 9 new today)
@@ -366,7 +366,6 @@ Updated 30 Nov 2026 17:31 Dubai time. Two lists: data and tech roles (data, BI, 
 
 | Source | Status | Jobs fetched |
 |---|---|---|
-| oracle:e& | failed | 0 |
 | workday:Accenture | failed | 0 |
 | workday:AstraZeneca | failed | 0 |
 | workday:Baker Hughes | failed | 0 |
@@ -407,7 +406,7 @@ Updated 30 Nov 2026 17:31 Dubai time. Two lists: data and tech roles (data, BI, 
 | attrax:talabat | ok | 122 |
 | avature:Dubai Holding | ok | 128 |
 | deriv | ok | 40 |
-| emirates_group | ok | 136 |
+| emirates_group | ok | 137 |
 | greenhouse:bybit | ok | 165 |
 | greenhouse:careem | ok | 10 |
 | greenhouse:cobblestoneenergy | ok | 2 |
@@ -452,6 +451,7 @@ Updated 30 Nov 2026 17:31 Dubai time. Two lists: data and tech roles (data, BI, 
 | oracle:SSMC | ok | 195 |
 | oracle:Wood | ok | 103 |
 | oracle:du | ok | 13 |
+| oracle:e& | ok | 5 |
 | phenom:ADCB | ok | 30 |
 | phenom:ADNOC | ok | 73 |
 | phenom:G42 | ok | 42 |
