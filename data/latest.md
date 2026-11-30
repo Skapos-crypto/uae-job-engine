@@ -1,13 +1,14 @@
 # UAE junior roles: 341 open, 41 new today
 
-Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new first, then by fit; then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years, or for any years at all in the wider net. A role stays for 7 days after it was last seen.
+Updated 30 Nov 2026 17:31 Dubai time. Two lists: data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), sorted new first, then by fit; then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years, or for any years at all in the wider net. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 83 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
-- **Failing this run:** 23 workday sources, Accenture, AstraZeneca, Baker Hughes and 20 more (left alone for the rest of this run)
-- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-11-29 18:56
-- **⚠️ Failing 3 or more runs in a row:** greenhouse:infotrust (17), 23 workday sources (37)
+- **Sources:** 82 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
+- **Failing this run:** oracle:e& (SourceError: requisitions CX_1: HTTP 401,); 23 workday sources, Accenture, AstraZeneca, Baker Hughes and 20 more (left alone for the rest of this run)
+- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-11-30 17:26
+- **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into [latest_bayt.md](latest_bayt.md), last on 2026-11-30 17:27
+- **⚠️ Failing 3 or more runs in a row:** greenhouse:infotrust (17), 23 workday sources (38)
 - **New roles in the last 7 days:** 315 from Indeed and LinkedIn; 25 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes (173, 9 new today)
@@ -357,7 +358,7 @@ Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, 
 | 163 |  | [Customer Service Executive.Operations.Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36476) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-10-27 | oracle |  |
 | 164 | 🆕 | [Reservations Agent - Franchise](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/226057) | Hilton | Dubai | Customer service / call centre | 2026-10-05 | oracle |  |
 | 165 |  | [Executive.Call Center.Aster Retail HO](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/32119) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-09-01 | oracle |  |
-| 166 |  | [Customer Service Officer](https://careers.majidalfuttaim.com/global/en/job/22358) | Majid Al Futtaim | Dubai | Customer service / call centre | 2026-08-24 | phenom | asks 0 yrs |
+| 166 |  | [Customer Service Officer](https://careers.majidalfuttaim.com/global/en/job/22359) | Majid Al Futtaim | Dubai | Customer service / call centre | 2026-08-24 | phenom | asks 0 yrs |
 | 167 |  | [Customer Service Executive. Operations.Aster Pharmacy 145 - Br of Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36562) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-08-20 | oracle |  |
 | 168 |  | [Officer- Patient Experience](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/4842) | PureHealth | UAE | Customer service / call centre | 2026-08-07 | oracle |  |
 
@@ -365,6 +366,7 @@ Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, 
 
 | Source | Status | Jobs fetched |
 |---|---|---|
+| oracle:e& | failed | 0 |
 | workday:Accenture | failed | 0 |
 | workday:AstraZeneca | failed | 0 |
 | workday:Baker Hughes | failed | 0 |
@@ -391,16 +393,16 @@ Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, 
 | _details | ok | 0 |
 | amazon | ok | 84 |
 | ashby:brainco | ok | 47 |
-| ashby:checkout.com | ok | 158 |
-| ashby:cohere | ok | 122 |
+| ashby:checkout.com | ok | 157 |
+| ashby:cohere | ok | 123 |
 | ashby:easygenerator | ok | 13 |
 | ashby:elevenlabs | ok | 104 |
 | ashby:kraken.com | ok | 93 |
 | ashby:leantech | ok | 7 |
 | ashby:mexdigital | ok | 14 |
-| ashby:openai | ok | 875 |
+| ashby:openai | ok | 874 |
 | ashby:qlub | ok | 27 |
-| ashby:snowflake | ok | 383 |
+| ashby:snowflake | ok | 384 |
 | ashby:ziina | ok | 10 |
 | attrax:talabat | ok | 122 |
 | avature:Dubai Holding | ok | 128 |
@@ -440,7 +442,7 @@ Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, 
 | oracle:Emirates Islamic | ok | 20 |
 | oracle:Emirates NBD | ok | 29 |
 | oracle:First Abu Dhabi Bank | ok | 66 |
-| oracle:Hilton | ok | 165 |
+| oracle:Hilton | ok | 164 |
 | oracle:KPMG Lower Gulf | ok | 78 |
 | oracle:Mashreq | ok | 264 |
 | oracle:NMC Healthcare | ok | 136 |
@@ -450,7 +452,6 @@ Updated 30 Nov 2026 17:24 Dubai time. Two lists: data and tech roles (data, BI, 
 | oracle:SSMC | ok | 195 |
 | oracle:Wood | ok | 103 |
 | oracle:du | ok | 13 |
-| oracle:e& | ok | 5 |
 | phenom:ADCB | ok | 30 |
 | phenom:ADNOC | ok | 73 |
 | phenom:G42 | ok | 42 |
