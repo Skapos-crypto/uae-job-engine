@@ -1,9 +1,9 @@
 # Workday roles, read from a PC
 
-<!-- read: 2026-11-29 18:56 -->
-Workday answers "too many requests" to the servers this collector runs on, so its employers are read from the repository owner's PC instead: the same client, pace and filters as [latest.md](latest.md), on days that PC is on. Read 2026-11-29 18:56 Dubai time: 23 of 23 employers answered, 11 roles pass the filters. 🆕 marks a role read for the first time that day.
+<!-- read: 2026-11-30 17:26 -->
+Workday answers "too many requests" to the servers this collector runs on, so its employers are read from the repository owner's PC instead: the same client, pace and filters as [latest.md](latest.md), on days that PC is on. Read 2026-11-30 17:26 Dubai time: 23 of 23 employers answered, 7 roles pass the filters. 🆕 marks a role read for the first time that day.
 
-## Not in latest.md (9)
+## Not in latest.md (6)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -12,14 +12,10 @@ Workday answers "too many requests" to the servers this collector runs on, so it
 | 3 |  | [Change Analyst – Fresh Graduate](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Change-Analyst---Fresh-Graduate_51594676-1) | DXC Technology | Dubai | Analyst (other) | 2026-11-16 | workday | entry level |
 | 4 |  | [Microsoft Dynamics 365 CRM – Functional Specialist (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Microsoft-Dynamics-365-CRM---Functional-Specialist--Fresh-Graduate-_51594675) | DXC Technology | Dubai | Graduate programme | 2026-11-16 | workday | entry level |
 | 5 |  | [SAP Solutions Analyst](https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Abu-Dhabi-Sowwah-Square---Al-Sila-Tower/SAP-Solutions-Analyst_R00363432) | Accenture | UAE | Analyst (other) | 2026-11-29 | workday |  |
-| 6 |  | [Associate Product Specialist, Launch Program 2027 – Dubai, UAE (UAE National Preferred)](https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Dubai-United-Arab-Emirates/Associate-Product-Specialist--Launch-Program-2027---Dubai--UAE--UAE-National-Preferred-_R-287600-2) | Mastercard | Dubai | Product | 2026-11-09 | workday | UAE nationals preferred |
-| 7 |  | [Global Markets Launch Graduate Rotational Program 2027 - Associate Product Specialist & Associate Analyst, Account Management- Dubai, UAE (UAE Nationals Preferred)](https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Dubai-United-Arab-Emirates/Global-Markets-Launch-Graduate-Rotational-Program-2027---Associate-Product-Specialist---Associate-Analyst--Account-Management--Dubai--UAE--UAE-Nationals-Preferred-_R-292816-2) | Mastercard | Dubai | Product | 2026-11-09 | workday | UAE nationals preferred |
-| 8 |  | [Customer Care Officer](https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Customer-Care-Officer_26013608) | Cigna | Dubai | Customer service / call centre | 2026-11-16 | workday |  |
-| 9 |  | [Project Administrator](https://kbr.wd5.myworkdayjobs.com/en-US/KBR_Careers/job/Abu-Dhabi-United-Arab-Emirates/Project-Administrator_R2127644) | KBR | Abu Dhabi | Admin / coordination | 2026-10-30 | workday | asks 2 yrs |
+| 6 |  | [Customer Care Officer](https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Customer-Care-Officer_26013608) | Cigna | Dubai | Customer service / call centre | 2026-11-16 | workday |  |
 
-## Also in latest.md (2)
+## Also in latest.md (1)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 🆕 | [Associate AI-Powered Data Analyst (Temporary)](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Dubai-Dubai-United-Arab-Emirates/Associate-AI-Powered-Data-Analyst--Temporary-_R82788-1) | Medtronic | Dubai | AI / ML | 2026-11-27 | workday |  |
-| 2 |  | [Associate Analyst, Business Administration- Launch Program 2027 - Dubai, UAE](https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Dubai-United-Arab-Emirates/Associate-Analyst--Business-Administration--Launch-Program-2027---Dubai--UAE_R-285263-2) | Mastercard | Dubai | Analyst (other) | 2026-11-09 | workday |  |
+| 1 |  | [Associate AI-Powered Data Analyst (Temporary)](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Dubai-Dubai-United-Arab-Emirates/Associate-AI-Powered-Data-Analyst--Temporary-_R82788-1) | Medtronic | Dubai | AI / ML | 2026-11-27 | workday |  |
