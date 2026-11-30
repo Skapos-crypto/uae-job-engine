@@ -40,7 +40,8 @@ MAX_YEARS = 2            # roles asking for more years of experience than this a
 TOO_MANY_YEARS = "%d+ years" % (MAX_YEARS + 1)
 WIDE_MAX_YEARS = 0       # the wider net: a role that asks for any years of experience is dropped (30 Nov 2026)
 WIDE_TOO_MANY_YEARS = "%d+ years" % (WIDE_MAX_YEARS + 1)
-DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, "no-sponsorship"}  # only a description gives these
+MID_CAREER = "mid-career"  # the wider net: a role the site itself labels mid-career or mid-senior
+DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, MID_CAREER, "no-sponsorship"}  # only a page gives these
 LINKS_KEEP_DAYS = 30     # how long an employer's job-system link seen on Indeed stays in direct_links.json
 SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google"}
 
@@ -415,9 +416,15 @@ def final_checks(job, today, cache):
     level = facts.get("lvl") or ""
     if level == "internship" and GRAD_TITLE_RE.search(job["title"]):
         level = ""  # LinkedIn files many graduate programmes under "Internship": the title decides
+    site = "Bayt" if job.get("source_type") == "bayt" else "LinkedIn"
     if level == "internship" or level in ("director", "executive"):
-        job["_why"] = "LinkedIn lists its seniority level as: %s" % level
+        job["_why"] = "%s lists its seniority level as: %s" % (site, level)
         return "internship" if level == "internship" else "senior"
+    if level == "mid-senior level" and track_of(job["family"]) == "wide":
+        # the wider net is for roles without experience: a site's own "Mid-Senior level" (LinkedIn) or
+        # "Mid Career" (Bayt) label says otherwise (decided 30 November 2026)
+        job["_why"] = "%s lists its seniority level as: %s" % (site, "mid career" if site == "Bayt" else level)
+        return MID_CAREER
     if years_too_many(job["family"], yrs):
         return years_too_many(job["family"], yrs)
     if facts.get("ns"):
@@ -455,6 +462,8 @@ def recheck(r, today):
     if age is not None and age > (STALE_DAYS if r["source_type"] in AGGREGATOR_TYPES else EMPLOYER_STALE_DAYS):
         return False
     flags = [f for f in r.get("flags", []) if f not in ("agency", "stretch_3y")]
+    if "mid_senior" in flags and track_of(family) == "wide":
+        return False  # the site labelled it mid-career, which the wider net no longer keeps
     flags += ["agency"] if is_agency(r["employer"]) else []
     if r.get("min_years") is not None and r["min_years"] <= 1 and "entry_level" not in flags:
         flags.append("entry_level")  # a row kept before this mark existed: its years are on record
@@ -725,8 +734,8 @@ def write_markdown(records, summary, health_rows, status, full):
         "first, then by fit; then a wider net (customer service and call centre, operations and logistics, "
         "admin, collections and accounts), sorted by posting date, newest first. Sales and HR roles, senior "
         "and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and "
-        "so are roles asking for %s, or for any years at all in the wider net. A role stays for %d days "
-        "after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
+        "so are roles asking for %s; in the wider net, roles asking for any years at all or labelled "
+        "mid-career by the site. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
         "",
     ] + status_lines(status, full)
     today = today_dubai()

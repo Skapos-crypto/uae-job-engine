@@ -661,7 +661,7 @@ def main():
         assert officer["posted"] == "2026-10-25" and officer["is_new"], officer
         assert "Customer service / call centre" in md8 and "| Collections / AR / AP |" in md8
         assert "| Operations / logistics |" in md8 and "Sales and HR roles," in md8
-        assert "or for any years at all in the wider net" in md8
+        assert "in the wider net, roles asking for any years at all or labelled mid-career" in md8
 
         # a role stays 7 days after it was last seen. Rows planted as if earlier runs had kept them:
         latest_path = os.path.join(run.DATA, "latest.json")
@@ -767,6 +767,7 @@ def main():
 
         cards = [card("Customer Service Executive", "Desert Telecom", "0-1 Years", "entry level"),
                  card("Customer Service Officer", "Harbour Bank", "2-5 Years", "mid career"),  # wider net: no years
+                 card("Customer Care Executive", "Gulf Telecom", "", "mid career"),  # wider net: not mid-career
                  card("Data Analyst", "Gulf Data", "1-3 Years", "mid career"),  # data and tech: up to 2 years
                  card("Data Analyst", "Old Co", "1-2 Years", "management"),  # a management role
                  card("HR Assistant", "Palm Group", "", "")]
@@ -777,6 +778,14 @@ def main():
         os.makedirs(state)
         kept = {r["title"]: r for r in workday_from_pc.check(bayt, state, TODAY)}
         assert set(kept) == {"Customer Service Executive", "Data Analyst"}, sorted(kept)
+        care = dict(bayt[2], family="customer", cv="General", seniority="unspecified")
+        assert run.final_checks(care, TODAY, {}) == "mid-career" and care["_why"].startswith("Bayt lists"), care
+        # a wider-net row kept before this rule, flagged mid-senior, leaves the list at the next run
+        carried = dict(latest9["jobs"][0], title="Customer Service Agent", employer="Gulf Telecom", flags=["mid_senior"])
+        assert not run.recheck(carried, TODAY)
+        carried_core = dict(latest9["jobs"][0], title="Data Analyst", employer="Gulf Data", flags=["mid_senior"])
+        kept_core = run.recheck(carried_core, TODAY)
+        assert kept_core and "mid_senior" in carried_core["flags"], (kept_core, carried_core)  # data and tech: flagged only
         assert kept["Data Analyst"]["employer"] == "Gulf Data" and kept["Data Analyst"]["min_years"] == 1
         assert "entry_level" in kept["Customer Service Executive"]["flags"]
         page = workday_from_pc.render_bayt(list(kept.values()), set(), ["customer service"], 4,
