@@ -1,6 +1,6 @@
 {
  "jobs.smartrecruiters.com": {
-  "roles": 28,
+  "roles": 32,
   "employers": [
    "AECOM",
    "Accor",
@@ -8,11 +8,11 @@
    "Arabian Ethicals Company",
    "Egis Group",
    "Etihad Airways",
-   "Mövenpick",
-   "Rixos"
+   "Inhabit",
+   "Mövenpick"
   ],
-  "last": "2026-11-30",
-  "sample": "https://jobs.smartrecruiters.com/AECOM2/744000164130768-document-controller",
+  "last": "2026-12-01",
+  "sample": "https://jobs.smartrecruiters.com/AccorHotel/744000164499604-talent-culture-coordinator",
   "jobs": {
    "f452198f85d25487": [
     "2026-11-14",
@@ -43,7 +43,7 @@
     "Turner & Townsend Pty Limited"
    ],
    "7032ebf4404eef9c": [
-    "2026-11-30",
+    "2026-12-01",
     "SGS"
    ],
    "6779c240a95fa397": [
@@ -51,7 +51,7 @@
     "Etihad Airways"
    ],
    "d88e422e861a4348": [
-    "2026-11-30",
+    "2026-12-01",
     "AECOM"
    ],
    "7549073e7d9063ed": [
@@ -123,18 +123,34 @@
     "Etihad Airways"
    ],
    "c743c71f0e295c51": [
-    "2026-11-30",
+    "2026-12-01",
     "SGS"
+   ],
+   "d0e89d117c042a1b": [
+    "2026-12-01",
+    "Egis Group"
+   ],
+   "514021dc4640a497": [
+    "2026-12-01",
+    "Inhabit"
+   ],
+   "536bbc68b6631ce3": [
+    "2026-12-01",
+    "Rixos"
+   ],
+   "4f54bf2d41d43d32": [
+    "2026-12-01",
+    "Accor"
    ]
   }
  },
  "dicetek.talentrecruit.com": {
-  "roles": 15,
+  "roles": 17,
   "employers": [
    "DICETEK LLC"
   ],
-  "last": "2026-11-30",
-  "sample": "https://dicetek.talentrecruit.com/career-page/apply/U2FsdGVkX18GSMIoOTEaJJuihNKlp7YD2LBR4dFqIXU%253D",
+  "last": "2026-12-01",
+  "sample": "https://dicetek.talentrecruit.com/career-page/apply/U2FsdGVkX18TKIGCfRWt11z4kRowwP0KTuFpxTfjvro%253D",
   "jobs": {
    "46a5529c4a04e906": [
     "2026-11-18",
@@ -195,11 +211,19 @@
    "8653dc3e2bd0c25c": [
     "2026-11-30",
     "DICETEK LLC"
+   ],
+   "6de49932aac88bec": [
+    "2026-12-01",
+    "DICETEK LLC"
+   ],
+   "15044538f872e695": [
+    "2026-12-01",
+    "DICETEK LLC"
    ]
   }
  },
  "apply.workable.com": {
-  "roles": 13,
+  "roles": 14,
   "employers": [
    "Beond",
    "BlackStone eIT",
@@ -208,10 +232,10 @@
    "Logifuture",
    "Pavago",
    "Rotana Hotels",
-   "THA by ARMONIA"
+   "SperaSoft"
   ],
-  "last": "2026-11-30",
-  "sample": "https://apply.workable.com/j/8A3E9EFBFF",
+  "last": "2026-12-01",
+  "sample": "https://apply.workable.com/j/52D1F91D6E",
   "jobs": {
    "9ea227a2c704414d": [
     "2026-11-18",
@@ -264,16 +288,20 @@
    "4edeab8163076fed": [
     "2026-11-30",
     "Rotana Hotels"
+   ],
+   "170bc74264b97d78": [
+    "2026-12-01",
+    "SperaSoft"
    ]
   }
  },
  "careers.marriott.com": {
-  "roles": 8,
+  "roles": 10,
   "employers": [
    "Marriott International"
   ],
-  "last": "2026-11-30",
-  "sample": "https://careers.marriott.com/it-specialist/job/PDX_MI_7B961871-4227-43B5-981A-AA10F6209BA4_22343302",
+  "last": "2026-12-01",
+  "sample": "https://careers.marriott.com/multi-property-accounts-receivable-clerk/job/PDX_MI_059591FB-F145-4595-997B-CAB66B3DDC1A_22322291",
   "jobs": {
    "e3ff3d0f748b3301": [
     "2026-11-18",
@@ -292,7 +320,7 @@
     "Marriott International"
    ],
    "ee5f6a112c11b46a": [
-    "2026-11-30",
+    "2026-12-01",
     "Marriott International"
    ],
    "b13e22cc996df2e1": [
@@ -300,11 +328,19 @@
     "Marriott International"
    ],
    "16997d3281ec1820": [
-    "2026-11-30",
+    "2026-12-01",
     "Marriott International"
    ],
    "228fe068cf5fcb43": [
     "2026-11-30",
+    "Marriott International"
+   ],
+   "944f7a3805d22aca": [
+    "2026-12-01",
+    "Marriott International"
+   ],
+   "06649191bdc33fd6": [
+    "2026-12-01",
     "Marriott International"
    ]
   }
@@ -347,6 +383,44 @@
    ]
   }
  },
+ "jobs.citi.com": {
+  "roles": 7,
+  "employers": [
+   "Citi"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://jobs.citi.com/job/dubai/services-program-analyst-dubai-uae-nationals-only/287/104025765024",
+  "jobs": {
+   "22c817203bd7f78b": [
+    "2026-11-18",
+    "Citi"
+   ],
+   "ba2d8219ad5e7487": [
+    "2026-11-17",
+    "Citi"
+   ],
+   "bc1160d8c6b858e4": [
+    "2026-11-25",
+    "Citi"
+   ],
+   "6617e55022d8ed84": [
+    "2026-11-23",
+    "Citi"
+   ],
+   "35c397f157036b66": [
+    "2026-11-25",
+    "Citi"
+   ],
+   "607bcf6d00eaf268": [
+    "2026-12-01",
+    "Citi"
+   ],
+   "af12e41426f7b545": [
+    "2026-12-01",
+    "Citi"
+   ]
+  }
+ },
  "www.afuturewithus.com": {
   "roles": 7,
   "employers": [
@@ -382,6 +456,44 @@
    "9ac37804f055b130": [
     "2026-11-29",
     "Al-Futtaim"
+   ]
+  }
+ },
+ "www.emiratesgroupcareers.com": {
+  "roles": 7,
+  "employers": [
+   "The Emirates Group"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://www.emiratesgroupcareers.com/search-and-apply/27299",
+  "jobs": {
+   "9c5b7f3879a23ac1": [
+    "2026-11-15",
+    "The Emirates Group"
+   ],
+   "fc672b74bf5e43e5": [
+    "2026-11-19",
+    "The Emirates Group"
+   ],
+   "26a816402e195612": [
+    "2026-11-20",
+    "The Emirates Group"
+   ],
+   "9480bca479c546f2": [
+    "2026-11-23",
+    "The Emirates Group"
+   ],
+   "6ae94a95073da16e": [
+    "2026-11-28",
+    "The Emirates Group"
+   ],
+   "09bcdbdc3d9ea46b": [
+    "2026-11-28",
+    "The Emirates Group"
+   ],
+   "9a1d88a5d429db1d": [
+    "2026-12-01",
+    "The Emirates Group"
    ]
   }
  },
@@ -491,67 +603,33 @@
    ]
   }
  },
- "www.emiratesgroupcareers.com": {
-  "roles": 6,
-  "employers": [
-   "The Emirates Group"
-  ],
-  "last": "2026-11-28",
-  "sample": "https://www.emiratesgroupcareers.com/search-and-apply/27005",
-  "jobs": {
-   "9c5b7f3879a23ac1": [
-    "2026-11-15",
-    "The Emirates Group"
-   ],
-   "fc672b74bf5e43e5": [
-    "2026-11-19",
-    "The Emirates Group"
-   ],
-   "26a816402e195612": [
-    "2026-11-20",
-    "The Emirates Group"
-   ],
-   "9480bca479c546f2": [
-    "2026-11-23",
-    "The Emirates Group"
-   ],
-   "6ae94a95073da16e": [
-    "2026-11-28",
-    "The Emirates Group"
-   ],
-   "09bcdbdc3d9ea46b": [
-    "2026-11-28",
-    "The Emirates Group"
-   ]
-  }
- },
- "jobs.citi.com": {
+ "apply.interfolio.com": {
   "roles": 5,
   "employers": [
-   "Citi"
+   "New York University"
   ],
-  "last": "2026-11-25",
-  "sample": "https://jobs.citi.com/job/dubai/corporate-banking-full-time-analyst-dubai-uae-2027/287/103676754192",
+  "last": "2026-12-01",
+  "sample": "https://apply.interfolio.com/198122",
   "jobs": {
-   "22c817203bd7f78b": [
-    "2026-11-18",
-    "Citi"
+   "e33c38ceb15aed18": [
+    "2026-11-16",
+    "New York University"
    ],
-   "ba2d8219ad5e7487": [
-    "2026-11-17",
-    "Citi"
+   "82ee508843380b17": [
+    "2026-11-22",
+    "New York University"
    ],
-   "bc1160d8c6b858e4": [
-    "2026-11-25",
-    "Citi"
+   "8160a169e02ece35": [
+    "2026-11-29",
+    "New York University"
    ],
-   "6617e55022d8ed84": [
-    "2026-11-23",
-    "Citi"
+   "009652e0405215df": [
+    "2026-12-01",
+    "New York University"
    ],
-   "35c397f157036b66": [
-    "2026-11-25",
-    "Citi"
+   "a9b7c95d64061caf": [
+    "2026-12-01",
+    "New York University"
    ]
   }
  },
@@ -641,13 +719,39 @@
    ]
   }
  },
+ "ehjd.fa.em2.oraclecloud.com": {
+  "roles": 4,
+  "employers": [
+   "bankfab"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions/preview/3284",
+  "jobs": {
+   "18db08513a0f9579": [
+    "2026-11-20",
+    "bankfab"
+   ],
+   "3ba4d1cb02199b5a": [
+    "2026-11-27",
+    "bankfab"
+   ],
+   "452b496a962d722b": [
+    "2026-11-30",
+    "bankfab"
+   ],
+   "1aac0dd7a9bc04b4": [
+    "2026-12-01",
+    "bankfab"
+   ]
+  }
+ },
  "hchx.fa.em2.oraclecloud.com": {
   "roles": 4,
   "employers": [
    "مجموعة الطاير"
   ],
-  "last": "2026-11-29",
-  "sample": "https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/4938",
+  "last": "2026-12-01",
+  "sample": "https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/4993",
   "jobs": {
    "9266fcb2a095ee0e": [
     "2026-11-19",
@@ -662,7 +766,7 @@
     "مجموعة الطاير"
    ],
    "783f6c56d0a67683": [
-    "2026-11-29",
+    "2026-12-01",
     "مجموعة الطاير"
    ]
   }
@@ -722,25 +826,55 @@
    ]
   }
  },
- "apply.interfolio.com": {
-  "roles": 3,
+ "www.amazon.jobs": {
+  "roles": 4,
   "employers": [
-   "New York University"
+   "Amazon.com"
   ],
-  "last": "2026-11-29",
-  "sample": "https://apply.interfolio.com/198121",
+  "last": "2026-12-01",
+  "sample": "https://www.amazon.jobs/jobs/10616111/bi-engineer-uae-national",
   "jobs": {
-   "e33c38ceb15aed18": [
-    "2026-11-16",
-    "New York University"
+   "b04acc9c9b1ec019": [
+    "2026-11-20",
+    "Amazon.com"
    ],
-   "82ee508843380b17": [
-    "2026-11-22",
-    "New York University"
+   "4ce9cf60faf071f2": [
+    "2026-11-26",
+    "Amazon.com"
    ],
-   "8160a169e02ece35": [
-    "2026-11-29",
-    "New York University"
+   "6e23a01b34187b32": [
+    "2026-11-30",
+    "Amazon.com"
+   ],
+   "b0b7855bd4275946": [
+    "2026-12-01",
+    "Amazon.com"
+   ]
+  }
+ },
+ "www.careers.kazamer.com": {
+  "roles": 4,
+  "employers": [
+   "Kazamer"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://www.careers.kazamer.com/job/document-controller-18/",
+  "jobs": {
+   "6d8c64a8ead618ae": [
+    "2026-11-20",
+    "Kazamer"
+   ],
+   "cffc0520bf2bc02a": [
+    "2026-11-20",
+    "Kazamer"
+   ],
+   "a47e16c3c5e9bf3a": [
+    "2026-11-30",
+    "Kazamer"
+   ],
+   "b5964ebd20606c13": [
+    "2026-12-01",
+    "Kazamer"
    ]
   }
  },
@@ -766,6 +900,28 @@
    ]
   }
  },
+ "careers.hyatt.com": {
+  "roles": 3,
+  "employers": [
+   "Hyatt"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://careers.hyatt.com/en-US/careers/details/10880/DUB007004",
+  "jobs": {
+   "e8fd2d4f276bcddd": [
+    "2026-11-30",
+    "Hyatt"
+   ],
+   "6c3510930b458435": [
+    "2026-12-01",
+    "Hyatt"
+   ],
+   "9ecce80a061ff9d8": [
+    "2026-12-01",
+    "Hyatt"
+   ]
+  }
+ },
  "careers.noorka.com": {
   "roles": 3,
   "employers": [
@@ -788,25 +944,25 @@
    ]
   }
  },
- "ehjd.fa.em2.oraclecloud.com": {
+ "careers.wynnalmarjanisland.com": {
   "roles": 3,
   "employers": [
-   "bankfab"
+   "Wynn Al Marjan Island"
   ],
-  "last": "2026-11-30",
-  "sample": "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions/preview/3244",
+  "last": "2026-12-01",
+  "sample": "https://careers.wynnalmarjanisland.com/en/sites/CX_2/job/863",
   "jobs": {
-   "18db08513a0f9579": [
-    "2026-11-20",
-    "bankfab"
+   "464f5dfd143e3cda": [
+    "2026-11-25",
+    "Wynn Al Marjan Island"
    ],
-   "3ba4d1cb02199b5a": [
-    "2026-11-27",
-    "bankfab"
+   "3c57e23b75dd8184": [
+    "2026-11-29",
+    "Wynn Al Marjan Island"
    ],
-   "452b496a962d722b": [
-    "2026-11-30",
-    "bankfab"
+   "556d5753145e49f1": [
+    "2026-12-01",
+    "Wynn Al Marjan Island"
    ]
   }
  },
@@ -899,50 +1055,6 @@
    ]
   }
  },
- "www.amazon.jobs": {
-  "roles": 3,
-  "employers": [
-   "Amazon.com"
-  ],
-  "last": "2026-11-30",
-  "sample": "https://www.amazon.jobs/jobs/10615825/-graduate-areashift-manager",
-  "jobs": {
-   "b04acc9c9b1ec019": [
-    "2026-11-20",
-    "Amazon.com"
-   ],
-   "4ce9cf60faf071f2": [
-    "2026-11-26",
-    "Amazon.com"
-   ],
-   "6e23a01b34187b32": [
-    "2026-11-30",
-    "Amazon.com"
-   ]
-  }
- },
- "www.careers.kazamer.com": {
-  "roles": 3,
-  "employers": [
-   "Kazamer"
-  ],
-  "last": "2026-11-30",
-  "sample": "https://www.careers.kazamer.com/job/hr-assistant-9/",
-  "jobs": {
-   "6d8c64a8ead618ae": [
-    "2026-11-20",
-    "Kazamer"
-   ],
-   "cffc0520bf2bc02a": [
-    "2026-11-20",
-    "Kazamer"
-   ],
-   "a47e16c3c5e9bf3a": [
-    "2026-11-30",
-    "Kazamer"
-   ]
-  }
- },
  "www.comeet.com": {
   "roles": 3,
   "employers": [
@@ -962,6 +1074,46 @@
    "a1e05d4533624eb2": [
     "2026-11-28",
     "Commercial Bank of Dubai"
+   ]
+  }
+ },
+ "www.hirewand.com": {
+  "roles": 3,
+  "employers": [
+   "HireWand Technologies"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://www.hirewand.com/apply/job/detail",
+  "jobs": {
+   "60f39227b0a31755": [
+    "2026-11-22",
+    "HireWand Technologies"
+   ],
+   "7a513c2b596b0dcf": [
+    "2026-11-27",
+    "HireWand Technologies"
+   ],
+   "641cd5fc248b92b0": [
+    "2026-12-01",
+    "HireWand Technologies"
+   ]
+  }
+ },
+ "careers-keo.icims.com": {
+  "roles": 2,
+  "employers": [
+   "KEO International Consultants"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://careers-keo.icims.com/jobs/12910/job",
+  "jobs": {
+   "367b683cb7b62a50": [
+    "2026-11-29",
+    "KEO International Consultants"
+   ],
+   "740378314c70a579": [
+    "2026-12-01",
+    "KEO International Consultants"
    ]
   }
  },
@@ -1091,38 +1243,20 @@
    ]
   }
  },
- "careers.wynnalmarjanisland.com": {
-  "roles": 2,
-  "employers": [
-   "Wynn Al Marjan Island"
-  ],
-  "last": "2026-11-29",
-  "sample": "https://careers.wynnalmarjanisland.com/en/sites/CX_2/job/2402",
-  "jobs": {
-   "464f5dfd143e3cda": [
-    "2026-11-25",
-    "Wynn Al Marjan Island"
-   ],
-   "3c57e23b75dd8184": [
-    "2026-11-29",
-    "Wynn Al Marjan Island"
-   ]
-  }
- },
  "careers.zahrfreighters.com": {
   "roles": 2,
   "employers": [
    "Zahr Freighters"
   ],
-  "last": "2026-11-30",
+  "last": "2026-12-01",
   "sample": "https://careers.zahrfreighters.com/job/logistics-executive-11/",
   "jobs": {
    "5617d1d802dfeb9f": [
-    "2026-11-30",
+    "2026-12-01",
     "Zahr Freighters"
    ],
    "64214ba4bde7d768": [
-    "2026-11-30",
+    "2026-12-01",
     "Zahr Freighters"
    ]
   }
@@ -1272,6 +1406,25 @@
    ]
   }
  },
+ "minor.wd102.myworkdayjobs.com": {
+  "roles": 2,
+  "employers": [
+   "Anantara downtown Dubai",
+   "Minor Hotels Europe & Americas"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Dubai-United-Arab-Emirates/Guest-Service-Agent_JR117296",
+  "jobs": {
+   "e1810d7e81366e62": [
+    "2026-11-21",
+    "Anantara downtown Dubai"
+   ],
+   "f227a75dc280b159": [
+    "2026-12-01",
+    "Minor Hotels Europe & Americas"
+   ]
+  }
+ },
  "paytova.com": {
   "roles": 2,
   "employers": [
@@ -1287,6 +1440,24 @@
    "41dc5a160b3a30ea": [
     "2026-11-30",
     "Paytova"
+   ]
+  }
+ },
+ "recruitment.zapegg.com": {
+  "roles": 2,
+  "employers": [
+   "Zapegg Tax Consultant"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://recruitment.zapegg.com/job/customer-care-executive-12/",
+  "jobs": {
+   "2745df5184c626c2": [
+    "2026-11-26",
+    "Zapegg Tax Consultant"
+   ],
+   "2d9d4dea3f028d97": [
+    "2026-12-01",
+    "Zapegg Tax Consultant"
    ]
   }
  },
@@ -1341,24 +1512,6 @@
    "975007823f35b6ca": [
     "2026-11-25",
     "Al Haktur IT Solutions"
-   ]
-  }
- },
- "www.hirewand.com": {
-  "roles": 2,
-  "employers": [
-   "HireWand Technologies"
-  ],
-  "last": "2026-11-27",
-  "sample": "https://www.hirewand.com/apply/job/detail",
-  "jobs": {
-   "60f39227b0a31755": [
-    "2026-11-22",
-    "HireWand Technologies"
-   ],
-   "7a513c2b596b0dcf": [
-    "2026-11-27",
-    "HireWand Technologies"
    ]
   }
  },
@@ -1558,17 +1711,17 @@
    ]
   }
  },
- "careers-keo.icims.com": {
+ "careers.acquisit.io": {
   "roles": 1,
   "employers": [
-   "KEO International Consultants"
+   "ACQUISIT"
   ],
-  "last": "2026-11-29",
-  "sample": "https://careers-keo.icims.com/jobs/14783/job",
+  "last": "2026-12-01",
+  "sample": "https://careers.acquisit.io/jobs/8813706-digital-marketing-analyst-dubai-based",
   "jobs": {
-   "367b683cb7b62a50": [
-    "2026-11-29",
-    "KEO International Consultants"
+   "fd086f455c9a51a1": [
+    "2026-12-01",
+    "ACQUISIT"
    ]
   }
  },
@@ -1639,6 +1792,20 @@
    "b8e6bfd91028a162": [
     "2026-11-15",
     "The Estée Lauder Companies"
+   ]
+  }
+ },
+ "careers.fivehotelsandresorts.com": {
+  "roles": 1,
+  "employers": [
+   "Five Hotels and Resorts"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://careers.fivehotelsandresorts.com/jobs/Careers/613500000085297199/Full-Stack-Engineer",
+  "jobs": {
+   "b99c68d2551d5aed": [
+    "2026-12-01",
+    "Five Hotels and Resorts"
    ]
   }
  },
@@ -1751,20 +1918,6 @@
    "a53b83758d6ed670": [
     "2026-11-14",
     "Hostaway"
-   ]
-  }
- },
- "careers.hyatt.com": {
-  "roles": 1,
-  "employers": [
-   "Hyatt"
-  ],
-  "last": "2026-11-30",
-  "sample": "https://careers.hyatt.com/en-US/careers/details/10880/DUB007001",
-  "jobs": {
-   "e8fd2d4f276bcddd": [
-    "2026-11-30",
-    "Hyatt"
    ]
   }
  },
@@ -2230,6 +2383,20 @@
    ]
   }
  },
+ "hellochef.bamboohr.com": {
+  "roles": 1,
+  "employers": [
+   "Hello Chef"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://hellochef.bamboohr.com/careers/130",
+  "jobs": {
+   "d8146ee5eb29885e": [
+    "2026-12-01",
+    "Hello Chef"
+   ]
+  }
+ },
  "hitachi.wd1.myworkdayjobs.com": {
   "roles": 1,
   "employers": [
@@ -2384,6 +2551,20 @@
    ]
   }
  },
+ "join.com": {
+  "roles": 1,
+  "employers": [
+   "HR ME"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://join.com/companies/hrmeae/17000553-executive-assistant",
+  "jobs": {
+   "d74e029d1ab9087b": [
+    "2026-12-01",
+    "HR ME"
+   ]
+  }
+ },
  "joinbytedance.com": {
   "roles": 1,
   "employers": [
@@ -2426,17 +2607,17 @@
    ]
   }
  },
- "minor.wd102.myworkdayjobs.com": {
+ "marlink.com": {
   "roles": 1,
   "employers": [
-   "Anantara downtown Dubai"
+   "Marlink Inc"
   ],
-  "last": "2026-11-21",
-  "sample": "https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Anantara-Downtown-Dubai/Guest-Service-Agent_JR116934",
+  "last": "2026-12-01",
+  "sample": "https://marlink.com/job/389",
   "jobs": {
-   "e1810d7e81366e62": [
-    "2026-11-21",
-    "Anantara downtown Dubai"
+   "fe8c9b44bf8526c0": [
+    "2026-12-01",
+    "Marlink Inc"
    ]
   }
  },
@@ -2465,6 +2646,20 @@
    "8203446d883638bd": [
     "2026-11-19",
     "FrieslandCampina"
+   ]
+  }
+ },
+ "naffco.teamtailor.com": {
+  "roles": 1,
+  "employers": [
+   "Naffco"
+  ],
+  "last": "2026-12-01",
+  "sample": "https://naffco.teamtailor.com/jobs/8811101-design-engineer-data-center",
+  "jobs": {
+   "fb2aaa353945fc51": [
+    "2026-12-01",
+    "Naffco"
    ]
   }
  },
@@ -2535,20 +2730,6 @@
    "468124a13042eae0": [
     "2026-11-22",
     "HSBC"
-   ]
-  }
- },
- "recruitment.zapegg.com": {
-  "roles": 1,
-  "employers": [
-   "Zapegg Tax Consultant"
-  ],
-  "last": "2026-11-26",
-  "sample": "https://recruitment.zapegg.com/job/office-assistant-13/",
-  "jobs": {
-   "2745df5184c626c2": [
-    "2026-11-26",
-    "Zapegg Tax Consultant"
    ]
   }
  },
