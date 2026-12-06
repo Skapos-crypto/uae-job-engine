@@ -1,7 +1,7 @@
 # Bayt roles, read from a PC
 
-<!-- read: 2026-12-05 13:32 -->
-Bayt refuses the servers this collector runs on, so its searches are run from the repository owner's PC instead, on days that PC is on, with the filters of [latest.md](latest.md). Bayt's cards state the years of experience and the career level, which the filters use; the full descriptions are not read. Read 2026-12-05 13:32 Dubai time: 4 of 4 searches answered (data analyst, fresh graduate, customer service, data entry), 7 roles pass the filters. 🆕 marks a role read for the first time that day.
+<!-- read: 2026-12-06 12:31 -->
+Bayt refuses the servers this collector runs on, so its searches are run from the repository owner's PC instead, on days that PC is on, with the filters of [latest.md](latest.md). Bayt's cards state the years of experience and the career level, which the filters use; the full descriptions are not read. Read 2026-12-06 12:31 Dubai time: 4 of 4 searches answered (data analyst, fresh graduate, customer service, data entry), 6 roles pass the filters. 🆕 marks a role read for the first time that day.
 
 ## Not in latest.md (6)
 
@@ -14,8 +14,7 @@ Bayt refuses the servers this collector runs on, so its searches are run from th
 | 5 |  | [Customer Service Specialist](https://www.bayt.com/en/uae/jobs/customer-service-specialist-5514019/) | Ultrafilter | Dubai | Customer service / call centre | 2026-11-26 | bayt |  |
 | 6 |  | [Veterinary Wellness Advisor (Customer Support & CRM)](https://www.bayt.com/en/uae/jobs/veterinary-wellness-advisor-customer-support-crm-5510164/) | Paw Haven Trading LLC | Dubai | Customer service / call centre | 2026-11-17 | bayt | entry level |
 
-## Also in latest.md (1)
+## Also in latest.md (0)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 1 |  | [Associate AI-Powered Data Analyst (Temporary)](https://www.bayt.com/en/uae/jobs/associate-ai-powered-data-analyst-temporary-75519891/) | Medtronic | UAE | AI / ML | 2026-11-28 | bayt |  |
