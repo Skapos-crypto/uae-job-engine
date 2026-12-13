@@ -14,14 +14,15 @@ PC, at the same pace and with the same filters, and the results go into files of
                              towards the 30 job-site searches a day); Bayt's cards state the years
                              of experience and the career level, which the filters use
 
-The main run never merges these files; its status panel links to them.
+Both sets of roles also go into data/pc_roles.json as records, which the main run merges into
+data/latest.json and latest.md at its next start, as long as the read is at most three days old.
 
     python tools/workday_from_pc.py
         Read both and write the files in this checkout. No git.
 
     python tools/workday_from_pc.py --publish --author-name NAME --author-email EMAIL
         For a checkout kept only for this job (it refuses to run in one with other changes): bring
-        it up to date with origin/main, read, write the files, commit those two files and push them.
+        it up to date with origin/main, read, write the files, commit its three files and push them.
         A push of these files alone does not start the collector (see the workflow's paths).
 
     --state DIR   where the script remembers what each job page said and when it first saw a role
@@ -47,11 +48,12 @@ sys.path.insert(0, REPO)
 import run  # noqa: E402
 from engine import sources  # noqa: E402
 from engine.http import Http  # noqa: E402
-from engine.util import DUBAI, clean, job_key, score, today_dubai  # noqa: E402
+from engine.util import DUBAI, clean, job_key, today_dubai  # noqa: E402
 
 FILE = "latest_workday.md"
 BAYT_FILE = "latest_bayt.md"
-FILES = (FILE, BAYT_FILE)
+ROLES_FILE = run.PC_FILE  # the same roles as records, for the main run to merge into its list
+FILES = (FILE, BAYT_FILE, ROLES_FILE)
 TABLE = ["| # | New | Role | Employer | City | Lane | Posted | Found on | Notes |", "|---|---|---|---|---|---|---|---|---|"]
 # Bayt's career levels in the words the collector's level rule knows (LinkedIn's)
 BAYT_LEVELS = {"entry level": "entry level", "mid career": "mid-senior level", "management": "director",
@@ -99,7 +101,7 @@ def check(raw, state_dir, today, http=None, health=None):
     for key, j in kept.items():
         first = seen.setdefault(key, str(today))
         j.update(first_seen=first, last_seen=str(today), is_new=first == str(today))
-        j["score"] = score(j)
+        run.finish(j, cache)
         records.append(run.to_record(j))
     save(os.path.join(state_dir, "cache.json"), cache)
     save(os.path.join(state_dir, "seen.json"), seen)
@@ -311,6 +313,7 @@ def main(argv=None):
         github_keys = {r["key"] for r in load(os.path.join(run.DATA, "latest.json"), {}).get("jobs", [])}
         state_path = os.path.join(args.state, "state.json")
         state = load(state_path, {})
+        roles = load(os.path.join(run.DATA, ROLES_FILE), {})
 
         # Workday
         t0 = time.time()
@@ -320,6 +323,7 @@ def main(argv=None):
         if employers and on_github * 5 >= len(employers) * 4 and not args.force:
             print("the collector's own run read Workday (%d of %d): nothing asked from here" % (on_github, len(employers)))
             write(FILE, render_idle(on_github, len(employers), state.get("last_read")))
+            roles.pop("workday", None)
         elif employers:
             records, answered, refused = read(employers, args.state, today)
             print("%d of %d Workday employers answered in %.0fs" % (len(answered), len(employers), time.time() - t0))
@@ -330,6 +334,7 @@ def main(argv=None):
                 read_at = datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
                 write(FILE, render(records, github_keys, len(answered), len(employers), refused, read_at, today))
                 state["last_read"] = read_at
+                roles["workday"] = {"read": read_at, "jobs": records}
 
         # Bayt
         queries = run.load_yaml("search.yaml").get("pc_bayt") or []
@@ -342,10 +347,13 @@ def main(argv=None):
                 read_at = datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
                 write(BAYT_FILE, render_bayt(records, github_keys, answered, len(queries), refused, read_at, today))
                 state["bayt_read"] = read_at
+                roles["bayt"] = {"read": read_at, "jobs": records}
             else:
                 print("Bayt answered no search: %s is left as it was" % BAYT_FILE)
                 status = 1
         save(state_path, state)
+        run.save_json(ROLES_FILE, roles)
+        print("written: data/%s" % ROLES_FILE)
         if args.publish:
             publish(args.author_name, args.author_email, datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M"))
         return status

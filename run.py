@@ -17,11 +17,12 @@ from urllib.parse import urlparse
 import yaml
 
 from engine import sources
-from engine.http import Http
+from engine.http import Http, LeftAlone
 from engine.util import (DUBAI, FACTS_VERSION, GRAD_TITLE_RE, NO_SPONSOR_RE, OWN_VISA_RE, REPOSTER_RE, SOURCE_RANK,
                          TITLE_NO_VISA_RE,
-                         city_of, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
-                         nationals, score, seniority, today_dubai, track_of)
+                         city_of, classify, elsewhere, employer_names, evidence, fresh_ok, gender_restricted, is_agency,
+                         is_uae, job_key, min_years, named_employer, nationals, newcomer_years, other_discipline, score,
+                         selling_role, seniority, today_dubai, track_of, years_top)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -40,8 +41,15 @@ MAX_YEARS = 2            # roles asking for more years of experience than this a
 TOO_MANY_YEARS = "%d+ years" % (MAX_YEARS + 1)
 WIDE_MAX_YEARS = 0       # the wider net: a role that asks for any years of experience is dropped (30 Nov 2026)
 WIDE_TOO_MANY_YEARS = "%d+ years" % (WIDE_MAX_YEARS + 1)
+WIDE_NAMED_MAX_YEARS = 1  # ... except at a named employer (engine.util.named_employer), where a year is allowed
+WIDE_NAMED_TOO_MANY_YEARS = "%d+ years" % (WIDE_NAMED_MAX_YEARS + 1)
 MID_CAREER = "mid-career"  # the wider net: a role the site itself labels mid-career or mid-senior
-DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, MID_CAREER, "no-sponsorship"}  # only a page gives these
+GENDER = "gender-restricted"    # an ad open to one gender only (engine.util.gender_restricted)
+DISCIPLINE = "other-discipline"  # a data or tech title that belongs to another engineering trade
+DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, WIDE_NAMED_TOO_MANY_YEARS, MID_CAREER,
+                "no-sponsorship", GENDER, DISCIPLINE, "sales"}  # only a page gives these
+PC_FILE = "pc_roles.json"  # the roles tools/workday_from_pc.py read from a PC, merged into the list
+PC_FRESH_DAYS = 3        # a PC read older than this is no longer merged: its rows age out like any carried row
 LINKS_KEEP_DAYS = 30     # how long an employer's job-system link seen on Indeed stays in direct_links.json
 SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google"}
 
@@ -108,6 +116,9 @@ def run_tasks(tasks, health, workers=WORKERS):
                 raw.extend(jobs)
                 entry.update(ok=True, fetched=len(jobs), meta=meta)
                 log("ok    %-38s %4d jobs" % (sid, len(jobs)))
+            except LeftAlone as e:  # the host refused three times: this source was not asked at all
+                entry.update(error=str(e)[:240], not_run=True, ms=getattr(e, "ms", None))
+                log("skip  %-38s %s" % (sid, e))
             except sources.NotFound as e:
                 entry.update(error=str(e), not_found=True, ms=getattr(e, "ms", None))
                 log("404   %-38s %s" % (sid, e))
@@ -234,6 +245,17 @@ def run_jobspy(sites, health):
 
 # ---------------------------------------------------------------- filtering
 
+_KNOWN = None
+
+
+def known():
+    """The employer names config/employers.yaml knows (engine.util.employer_names), read once."""
+    global _KNOWN
+    if _KNOWN is None:
+        _KNOWN = employer_names(load_yaml("employers.yaml"))
+    return _KNOWN
+
+
 def prefilter(job):
     """Cheap checks on title and location. Returns (family, cv, seniority) or (None, reason, None)."""
     if not job.get("title"):
@@ -252,19 +274,59 @@ def prefilter(job):
     level = seniority(job["title"])
     if level == "senior":
         return None, "senior", None
-    if years_too_many(family, min_years(job["title"])):  # "Customer Service Agent (3 Years UAE Experience)"
-        return None, years_too_many(family, min_years(job["title"])), None
+    if gender_restricted(job["title"], ""):  # "Customer Service Executive (Female)"
+        return None, GENDER, None
+    if track_of(family) == "core" and other_discipline(job["title"]):  # "PLC/SCADA Automation Engineer"
+        return None, DISCIPLINE, None
+    too_many = years_too_many(family, min_years(job["title"]), named_employer(job, known()))
+    if too_many:  # "Customer Service Agent (3 Years UAE Experience)"
+        return None, too_many, None
     return family, cv, level
 
 
-def years_too_many(family, years):
+def years_too_many(family, years, named=False):
     """The rejection reason when a role asks for more years than its list allows, else None: up to
-    MAX_YEARS for data and tech roles, none at all in the wider net."""
+    MAX_YEARS for data and tech roles; in the wider net none at all, or one at a named employer."""
     if years is None:
         return None
     if track_of(family) == "wide":
+        if named:
+            return WIDE_NAMED_TOO_MANY_YEARS if years > WIDE_NAMED_MAX_YEARS else None
         return WIDE_TOO_MANY_YEARS if years > WIDE_MAX_YEARS else None
     return TOO_MANY_YEARS if years > MAX_YEARS else None
+
+
+def too_old(job, age):
+    """True for a posting past its source's age limit. A graduate programme or trainee role on an
+    employer's own site is exempt: one that is still listed is still open, however long ago it was posted."""
+    if age is None:
+        return False
+    if job["source_type"] in AGGREGATOR_TYPES:
+        return age > STALE_DAYS
+    return age > EMPLOYER_STALE_DAYS and not (job.get("family") == "graduate" or GRAD_TITLE_RE.search(job["title"]))
+
+
+def text_verdict(family, title, text):
+    """What a posting's own words say against it beyond years, nationals and visa: (gender, selling,
+    discipline) as a rejection reason, or None."""
+    if gender_restricted(title, text):
+        return GENDER
+    if track_of(family) == "wide" and selling_role(text):
+        return "sales"
+    if track_of(family) == "core" and other_discipline(title, text):
+        return DISCIPLINE
+    return None
+
+
+def finish(job, cache):
+    """The marks that need the whole record: whether the employer is a named one, whether anybody read
+    the posting's own words, and the score."""
+    job["named_employer"] = named_employer(job, known())
+    flags = [f for f in job.get("flags", []) if f != "unverified"]
+    if not has_description(job, cache):
+        flags.append("unverified")
+    job["flags"] = flags
+    job["score"] = score(job)
 
 
 def detail_key(job):
@@ -393,9 +455,9 @@ def final_checks(job, today, cache):
     complete = job.get("_fresh_detail") or not job.get("_detail")
     facts = None if complete else (cached_facts(cache, job) or older_facts(cache, job))
     if facts is None:
-        facts = {"nat": nationals(job["title"], desc), "yrs": min_years(desc),
+        facts = {"nat": nationals(job["title"], desc), "yrs": min_years(desc), "top": years_top(desc),
                  "ns": bool(NO_SPONSOR_RE.search(desc)), "ov": bool(OWN_VISA_RE.search(desc)),
-                 "fr": fresh_ok(desc)}
+                 "fr": fresh_ok(desc), "tx": text_verdict(job["family"], job["title"], desc)}
         if job.get("_level"):  # LinkedIn's own seniority label, read from the job page
             facts["lvl"] = job["_level"]
         if job.get("_detail_location"):
@@ -425,13 +487,16 @@ def final_checks(job, today, cache):
         # "Mid Career" (Bayt) label says otherwise (decided 30 November 2026)
         job["_why"] = "%s lists its seniority level as: %s" % (site, "mid career" if site == "Bayt" else level)
         return MID_CAREER
-    if years_too_many(job["family"], yrs):
-        return years_too_many(job["family"], yrs)
+    too_many = years_too_many(job["family"], yrs, named_employer(job, known()))
+    if too_many:
+        return too_many
     if facts.get("ns"):
         return "no-sponsorship"
+    if facts.get("tx"):
+        return facts["tx"]
     posted = job.get("posted")
     age = (today - posted).days if posted else None
-    if age is not None and age > (STALE_DAYS if job["source_type"] in AGGREGATOR_TYPES else EMPLOYER_STALE_DAYS):
+    if too_old(job, age):
         return "stale"
     flags = []
     if is_agency(job["employer"]):
@@ -441,36 +506,99 @@ def final_checks(job, today, cache):
     if facts.get("ov"):
         flags.append("own_visa_preferred")
     # what tells a junior-friendly role from one that only leaves the experience out
-    if (yrs is not None and yrs <= 1) or facts.get("fr") or level == "entry level":
+    if newcomer_years(yrs, facts.get("top")) or facts.get("fr") or level == "entry level":
         flags.append("entry_level")
     elif level == "mid-senior level" and job["seniority"] != "junior":
         flags.append("mid_senior")
-    job.update(flags=flags, age_days=age, min_years=yrs, nat=nat)
+    job.update(flags=flags, age_days=age, min_years=yrs, max_years=facts.get("top"), nat=nat)
     return None
 
 
-def recheck(r, today):
+def recheck(r, today, cache=None):
     """Today's title rules, applied to a record carried over from an earlier run, so that a rule
     change reaches the digest at once instead of waiting for the row's source to run again.
     False when the row no longer passes; otherwise its lane, level, age, flags and score are
     refreshed. What only a description can say (years, visa, nationals in the text) is kept."""
     family, cv, level = prefilter(r)
-    if family is None or nationals(r["title"], "") == "only" or years_too_many(family, r.get("min_years")):
+    named = named_employer(r, known())
+    if family is None or nationals(r["title"], "") == "only" or years_too_many(family, r.get("min_years"), named):
+        return False
+    words = r.get("snippet") or ""  # the opening of the description, all a record keeps of it
+    if text_verdict(family, r["title"], words):
         return False
     posted = datetime.strptime(r["posted"], "%Y-%m-%d").date() if r.get("posted") else None
     age = (today - posted).days if posted else None
-    if age is not None and age > (STALE_DAYS if r["source_type"] in AGGREGATOR_TYPES else EMPLOYER_STALE_DAYS):
+    if too_old(dict(r, family=family), age):
         return False
-    flags = [f for f in r.get("flags", []) if f not in ("agency", "stretch_3y")]
+    flags = [f for f in r.get("flags", []) if f not in ("agency", "stretch_3y", "unverified")]
     if "mid_senior" in flags and track_of(family) == "wide":
         return False  # the site labelled it mid-career, which the wider net no longer keeps
     flags += ["agency"] if is_agency(r["employer"]) else []
-    if r.get("min_years") is not None and r["min_years"] <= 1 and "entry_level" not in flags:
+    top = r.get("max_years") or years_top(words)
+    if newcomer_years(r.get("min_years"), top) and "entry_level" not in flags:
         flags.append("entry_level")  # a row kept before this mark existed: its years are on record
+    elif r.get("min_years") is not None and not newcomer_years(r["min_years"], top) and not fresh_ok(words):
+        flags = [f for f in flags if f != "entry_level"]  # "1 to 3 years": marked before ranges were read
+    if "unverified" in r.get("flags", []) or (not words.strip() and not (cache or {}).get(detail_key(r))):
+        flags.append("unverified")  # nobody read the posting's own words
     r.update(family=family, cv=cv, seniority=level, age_days=age, flags=flags, track=track_of(family),
-             is_new=r["first_seen"] == str(today))
+             is_new=r["first_seen"] == str(today), named_employer=named)
+    r.setdefault("max_years", None)
     r["score"] = score(r)
     return True
+
+
+def day_of(r):
+    """The date a row is ordered by: its posting date, or the day it was first seen when it has none."""
+    return r.get("posted") or r["first_seen"]
+
+
+def within_day(r):
+    """The order of rows that share a date: in the wider net a named employer before the others, then
+    the higher score. Never used across dates."""
+    return (r.get("track") == "wide" and not r.get("named_employer"), -r["score"], r["title"])
+
+
+def newest_first(rows):
+    """The order of latest.md's tables and of latest.json (asked for 16 and 30 November and 13 December
+    2026): the newest posting first, so a role posted today is at the top whatever its rank. Rank only
+    orders the rows of one date (within_day)."""
+    return sorted(sorted(rows, key=within_day), key=day_of, reverse=True)
+
+
+def merge_pc(records, seen, judged_out, cache, health, today):
+    """Adds the roles a PC read (data/pc_roles.json, written by tools/workday_from_pc.py) to the list,
+    as rows of their own sources. A read older than PC_FRESH_DAYS is not merged: its rows stay only as
+    long as any row whose source did not run (KEEP_DAYS after they were last seen). Returns how many
+    were added."""
+    have, added, today_s = {r["key"] for r in records}, 0, str(today)
+    for name, part in sorted(load_json(PC_FILE, {}).items()):
+        read = (part or {}).get("read") or ""
+        try:
+            read_day = datetime.strptime(read[:10], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        rows = part.get("jobs") or []
+        fresh = (today - read_day).days <= PC_FRESH_DAYS
+        entry = {"ok": fresh, "fetched": len(rows), "meta": {"read": read}}
+        if not fresh:
+            entry["error"] = "last read from the PC on %s" % read
+        health["pc:%s" % name] = entry
+        for r in rows if fresh else []:
+            r = dict(r, key=job_key(r["employer"], r["title"]))
+            if r["key"] in have or r["key"] in judged_out:
+                continue
+            r["first_seen"] = seen.get(r["key"], {}).get("first_seen", today_s)  # new the day it joins this list
+            r["last_seen"] = str(read_day)
+            if not recheck(r, today, cache):
+                continue
+            r.setdefault("apply_url", "")
+            seen[r["key"]] = {"first_seen": r["first_seen"], "last_seen": today_s, "title": r["title"],
+                              "employer": r["employer"]}
+            records.append(r)
+            have.add(r["key"])
+            added += 1
+    return added
 
 
 def query_yield(raw, candidates, accepted, merged, health):
@@ -519,7 +647,7 @@ def update_streaks(health, today):
     today_s = str(today)
     streaks = load_json("streaks.json", {})
     for sid, h in health.items():
-        if sid.startswith("_") or h.get("probe"):
+        if sid.startswith("_") or h.get("probe") or h.get("not_run"):
             continue
         s = streaks.setdefault(sid, {"fails": 0, "last_ok": None})
         s["ran"] = today_s
@@ -540,7 +668,9 @@ def run_status(health, streaks, records, today):
     blocked = {k: "%d of %d queries blocked%s" % (v["blocked"], v["meta"]["queries"], ", %d skipped" %
                                                    v["meta"]["skipped"] if v["meta"].get("skipped") else "")
                for k, v in srcs.items() if v.get("blocked")}
-    failing = {k: (v.get("error") or "")[:100] for k, v in srcs.items() if not v.get("ok") and k not in blocked}
+    failing = {k: (v.get("error") or "")[:100] for k, v in srcs.items()
+               if not v.get("ok") and k not in blocked and not v.get("not_run")}
+    not_run = sorted(k for k, v in srcs.items() if v.get("not_run"))
     week = {"jobspy": 0, "employer": 0}
     for back in range(1, 7):
         for r in load_json(os.path.join("history", "%s.json" % (today - timedelta(days=back))), []):
@@ -549,7 +679,7 @@ def run_status(health, streaks, records, today):
         if r["is_new"]:
             week["jobspy" if r["source"].startswith("jobspy") else "employer"] += 1
     status = {"sources": len(srcs), "ok": sum(1 for v in srcs.values() if v.get("ok")), "failing": failing,
-              "blocked": blocked,
+              "blocked": blocked, "not_run": not_run,
               # a source switched off in the config drops out of the panel after a few days
               "failing_in_a_row": {k: v["fails"] for k, v in streaks.items() if v.get("fails", 0) >= STUCK_AFTER
                                    and v.get("ran", "") >= str(today - timedelta(days=STREAK_SHOW_DAYS))},
@@ -608,6 +738,8 @@ def to_record(j):
         "min_years": j.get("min_years"), "flags": j.get("flags", []), "first_seen": j["first_seen"],
         "last_seen": j["last_seen"], "is_new": j["is_new"], "score": j["score"],
         "snippet": (j.get("desc") or "")[:280], "apply_url": apply_url(j), "track": track_of(j["family"]),
+        # added 13 December 2026, beside the fields above
+        "max_years": j.get("max_years"), "named_employer": bool(j.get("named_employer")),
     }
 
 
@@ -656,6 +788,9 @@ def status_lines(status, full):
                                                        % sites)]
     if st["failing"]:
         lines.append("- **Failing this run:** " + failing_line(st["failing"]))
+    if st.get("not_run"):
+        lines.append("- **Not asked this run:** %d sources whose host had refused three times in a row (%s)" % (
+            len(st["not_run"]), ", ".join(sorted({k.split(":")[0] for k in st["not_run"]}))))
     if st.get("workday_from_pc"):
         lines.append("- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into "
                      "[latest_workday.md](latest_workday.md), last on %s" % st["workday_from_pc"])
@@ -735,8 +870,10 @@ def write_markdown(records, summary, health_rows, status, full):
         "IT, graduate programmes), then a wider net (customer service and call centre, operations and "
         "logistics, admin, collections and accounts). Sales and HR roles, senior "
         "and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and "
-        "so are roles asking for %s; in the wider net, roles asking for any years at all or labelled "
-        "mid-career by the site. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
+        "so are roles asking for %s; in the wider net, roles asking for any years at all (more than one at a "
+        "named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a "
+        "day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists "
+        "too. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
         "",
     ] + status_lines(status, full)
     today = today_dubai()
@@ -775,6 +912,8 @@ def table_row(i, r, today):
         notes.append("asks %d yr%s" % (r["min_years"], "" if r["min_years"] == 1 else "s"))
     if "entry_level" in r["flags"] and (r.get("min_years") is None or r["min_years"] > 1):
         notes.append("entry level")
+    if "unverified" in r["flags"]:
+        notes.append("description not read")
     if "mid_senior" in r["flags"]:
         notes.append("Bayt says mid career" if r.get("source_type") == "bayt" else "LinkedIn says mid-senior")
     if r.get("apply_url"):
@@ -786,13 +925,6 @@ def table_row(i, r, today):
         i, "🆕" if r["is_new"] else "", md_escape(r["title"]), r["url"], md_escape(r["employer"]),
         r["city"], FAMILY_LABEL.get(r["family"], r["family"]), r["posted"] or "seen %s" % r["first_seen"],
         found_on(r), "; ".join(notes))
-
-
-def newest_first(rows):
-    """latest.md's order (asked for 16 and 30 November 2026): the newest posting first, so a role posted
-    today is at the top whatever its rank, and the best fit first within a day. A posting without a
-    date counts from the day it was first seen."""
-    return sorted(rows, key=lambda r: (r.get("posted") or r["first_seen"], r["score"]), reverse=True)
 
 
 # ---------------------------------------------------------------- main
@@ -892,7 +1024,7 @@ def main():
         j["last_seen"] = today_s
         j["is_new"] = j["first_seen"] == today_s
         j["age_days"] = (today - j["posted"]).days if j.get("posted") else None  # posted may come from a twin
-        j["score"] = score(j)
+        finish(j, cache)
         seen[k] = {"first_seen": j["first_seen"], "last_seen": today_s, "title": j["title"],
                    "employer": j["employer"]}
 
@@ -904,6 +1036,7 @@ def main():
     # today's searches no longer return, since those show only the newest postings of three days. Not
     # kept: a role its employer's own site stopped listing (it closed), one this run looked at and
     # rejected, and one that no longer passes today's rules.
+    from_pc = merge_pc(records, seen, judged_out, cache, health, today)
     last = load_json("latest.json", {})
     previous = last.get("jobs", [])
     have = {r["key"] for r in records}
@@ -914,13 +1047,13 @@ def main():
             continue
         src_ok = any(h.get("ok") for sid, h in health.items() if sid == r["source"])
         recent = (today - datetime.strptime(r["last_seen"], "%Y-%m-%d").date()).days <= KEEP_DAYS
-        if recent and (not src_ok or r["source_type"] in AGGREGATOR_TYPES) and recheck(r, today):
+        if recent and (not src_ok or r["source_type"] in AGGREGATOR_TYPES) and recheck(r, today, cache):
             r.setdefault("apply_url", "")
             records.append(r)
             have.add(r["key"])
             carried += 1
 
-    records.sort(key=lambda r: (not r["is_new"], -r["score"], r["title"]))
+    records = newest_first(records)
 
     cutoff = today - timedelta(days=FORGET_DAYS)
     seen = {k: v for k, v in seen.items()
@@ -935,7 +1068,7 @@ def main():
         by_track[r.get("track", "core")] += 1
     summary = {
         "total": len(records), "new_today": sum(1 for r in records if r["is_new"]),
-        "carried_over": carried, "raw_postings": len(raw), "by_family": by_family, "by_track": by_track,
+        "carried_over": carried, "from_pc": from_pc, "raw_postings": len(raw), "by_family": by_family, "by_track": by_track,
         "by_source": by_source, "http_calls": http.calls, "verdicts_shared": shared,
         "rejected": {},
     }

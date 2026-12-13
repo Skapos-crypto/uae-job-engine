@@ -175,6 +175,80 @@ boards:
 # Amazon's own job search, filtered to the UAE.
 amazon: true
 
+# Large UAE employers whose own job system is not collected above. A wider-net role posted on a job
+# site under one of these names, or under any employer named above, counts as a named employer's:
+# it may ask for one year of experience and is listed before other employers' roles of the same day.
+known_employers:
+  - Emirates NBD
+  - First Abu Dhabi Bank
+  - Abu Dhabi Commercial Bank
+  - ADCB
+  - Dubai Islamic Bank
+  - Commercial Bank of Dubai
+  - RAKBANK
+  - HSBC
+  - Standard Chartered
+  - Citi
+  - e&
+  - du
+  - Etihad Airways
+  - flydubai
+  - Air Arabia
+  - Emirates
+  - dnata
+  - DP World
+  - Aramex
+  - DHL
+  - FedEx
+  - Majid Al Futtaim
+  - Carrefour
+  - Landmark Group
+  - Apparel Group
+  - Chalhoub Group
+  - Al Tayer Group
+  - Noon
+  - Careem
+  - talabat
+  - Deliveroo
+  - Marriott International
+  - Accor
+  - Jumeirah
+  - IHG
+  - Hyatt
+  - Aster DM Healthcare
+  - Mediclinic
+  - Burjeel Holdings
+  - PureHealth
+  - SEHA
+  - Daman
+  - AXA
+  - Allianz
+  - MetLife
+  - Bupa
+  - Teleperformance
+  - Concentrix
+  - Transguard Group
+  - Emaar
+  - DAMAC
+  - Aldar
+  - ENOC
+  - DEWA
+  - Dubai Airports
+  - Dubai Holding
+  - Microsoft
+  - Oracle
+  - IBM
+  - SAP
+  - Cisco
+  - Dell
+  - Siemens
+  - Schneider Electric
+  - Honeywell
+  - Unilever
+  - Nestle
+  - PepsiCo
+  - Procter & Gamble
+
 # Company slugs tried on every startup board system every few days. Boards that answer and list
 # UAE jobs are then fetched daily (data/discovered.json). Wrong guesses just return 404.
 probe:

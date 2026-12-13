@@ -386,8 +386,8 @@ def main():
         # a 32-day-old posting is kept, ranked a point lower than the same posting would be fresh:
         # data analyst 3.0 + junior 1.2 + new 1.0 - older than 30 days 1.0 + employer 0.6
         assert titles["Graduate Data Analyst"]["age_days"] == 32
-        # ... + 1.0 because its page says "Fresh graduates welcome"
-        assert titles["Graduate Data Analyst"]["score"] == 5.8, titles["Graduate Data Analyst"]["score"]
+        # ... + 1.0 because its page says "Fresh graduates welcome", + 1.0 for a graduate title
+        assert titles["Graduate Data Analyst"]["score"] == 6.8, titles["Graduate Data Analyst"]["score"]
         # junior signals: a posting that asks for a year at most or welcomes fresh graduates is marked
         assert "entry_level" in titles["HR Data Analyst"]["flags"]  # "0-2 years of experience"
         assert "entry_level" in titles["AI Engineer - Graduate"]["flags"]  # "Fresh graduates welcome."
@@ -583,7 +583,8 @@ def main():
         titles6 = {j["title"]: j for j in latest6["jobs"]}
         pages = latest6["summary"]["status"]["linkedin_pages"]
         assert len(LI_ASKED) == 1 and LI_ASKED[0] in {"9006", "9007"}, LI_ASKED
-        assert pages["wanted"] == 6 and pages["read"] == 1 and pages["over_limit"] == 5, pages
+        # (the graduate role's page, 9013, was read in the run before: graduate titles are read first)
+        assert pages["wanted"] == 5 and pages["read"] == 1 and pages["over_limit"] == 4, pages
         assert "Graduate Data Analyst Programme" not in titles6 and "Junior Data Scientist" in titles6
         assert titles6["Junior Data Scientist"]["is_new"]  # still new today
         sample6 = json.load(open(os.path.join(run.DATA, "rejected_sample.json")))
@@ -597,7 +598,7 @@ def main():
         run.main()
         latest7 = json.load(open(os.path.join(run.DATA, "latest.json")))
         titles7 = {j["title"]: j for j in latest7["jobs"]}
-        assert {"9010", "9011", "9012", "9013"} <= set(LI_ASKED) and len(LI_ASKED) == 5, LI_ASKED
+        assert {"9010", "9011", "9012"} <= set(LI_ASKED) and len(LI_ASKED) == 4, LI_ASKED
         # "Internship" on LinkedIn does not drop a role whose title says graduate: graduate programmes stay
         assert "AI Agent Engineer Graduate" in titles7, sorted(titles7)
         assert "entry_level" in titles7["Reporting Analyst"]["flags"], titles7["Reporting Analyst"]
@@ -661,7 +662,7 @@ def main():
         assert officer["posted"] == "2026-10-25" and officer["is_new"], officer
         assert "Customer service / call centre" in md8 and "| Collections / AR / AP |" in md8
         assert "| Operations / logistics |" in md8 and "Sales and HR roles," in md8
-        assert "in the wider net, roles asking for any years at all or labelled mid-career" in md8
+        assert "in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career" in md8
 
         # a role stays 7 days after it was last seen. Rows planted as if earlier runs had kept them:
         latest_path = os.path.join(run.DATA, "latest.json")
@@ -811,6 +812,139 @@ def main():
         assert status["bayt_from_pc"] == "2026-11-10 12:20", status
         assert any(x.endswith("[latest_bayt.md](latest_bayt.md), last on 2026-11-10 12:20")
                    for x in run.status_lines(status, True)), run.status_lines(status, True)
+
+        # 13 December 2026. The wider net: an ad for one gender and a service title that sells are out; a
+        # named employer (config: known_employers, or any employer whose own system is collected) may ask
+        # for one year, other employers for none
+        cfg["known_employers"] = ["Marina Bank"]
+        run._KNOWN = None
+        WIDE_ROWS.extend([
+            ("Customer Service Executive (Female)", "Creek Trading", "Join our team."),
+            ("Office Administrator", "Creek Trading", "We are hiring a Female Office Administrator for our branch."),
+            ("Office Assistant", "Creek Trading", "Office Assistant (Male or Female) to support the office. Training is provided."),
+            ("Customer Service Representative", "Sand Realty", "Telesales Representative. You will call new leads."),
+            ("Customer Care Officer", "Marina Bank", "1 year of experience in a call centre."),
+            ("Customer Care Agent", "Creek Trading", "1 year of experience in a call centre."),
+            ("Reservations Agent", "Marina Bank", "3 years of experience in reservations."),
+            ("PLC Automation Engineer", "Creek Controls", "Fresh graduates welcome."),
+            ("Project Coordinator", "Creek Interiors", "Project Coordinator for fit-out works. Fresh graduates welcome."),
+            ("IT Support Engineer", "Creek Interiors", "We deliver interior fit-out projects. Fresh graduates welcome."),
+        ])
+        # the PC's roles (tools/workday_from_pc.py writes this file): merged as rows of their own sources
+        pc_row = dict(officer, title="ServiceNow Technical Consultant (Fresh Graduate)", employer="DXC Technology",
+                      source="workday:DXC Technology", source_type="employer", seen_on=["workday:DXC Technology"],
+                      family="software", cv="Backend_Engineer", track="core", posted="2026-11-08", flags=[],
+                      first_seen="2026-11-01", snippet="Fresh graduates welcome.", url="https://dxc.example/job/1")
+        pc_dupe = dict(pc_row, title="Call Center Agent - Arabic Speaker", employer="Desert Telecom")  # already listed
+        pc_gone = dict(pc_row, title="Customer Service Executive (Female)", employer="Cigna")  # today's rules drop it
+        with open(os.path.join(run.DATA, run.PC_FILE), "w") as fh:
+            json.dump({"workday": {"read": "2026-11-09 14:40", "jobs": [pc_row, pc_dupe, pc_gone]},
+                       "bayt": {"read": "2026-11-01 09:00", "jobs": [dict(pc_row, title="Junior Data Analyst", employer="Old Read Co")]}}, fh)
+        before = dict(latest9["summary"]["rejected"])
+        before_fields = set(latest9["jobs"][0])
+        run.main()
+        latest10 = json.load(open(os.path.join(run.DATA, "latest.json")))
+        titles10 = {j["title"]: j for j in latest10["jobs"]}
+        added = set(titles10) - set(titles9)
+        assert added == {"Office Assistant", "Customer Care Officer", "IT Support Engineer",
+                         "ServiceNow Technical Consultant (Fresh Graduate)"}, added
+        after = latest10["summary"]["rejected"]
+        for reason, more in (("gender-restricted", 2), ("sales", 1), ("1+ years", 1), ("2+ years", 1), ("other-discipline", 2)):
+            assert after.get(reason, 0) - before.get(reason, 0) == more, (reason, before, after)
+        sample10 = json.load(open(os.path.join(run.DATA, "rejected_sample.json")))
+        why = {x["title"]: x.get("why", "") for x in sample10}
+        assert "Female Office Administrator" in why["Office Administrator"], why["Office Administrator"]
+        assert "Telesales" in why["Customer Service Representative"] and "fit-out" in why["Project Coordinator"]
+        care = titles10["Customer Care Officer"]
+        assert care["named_employer"] and care["min_years"] == 1 and not titles10["Office Assistant"]["named_employer"]
+        # every field the list had before is still there; the new ones sit beside them
+        assert before_fields | {"max_years", "named_employer"} == set(care), set(care) ^ before_fields
+        for field in ("key", "title", "employer", "sector", "city", "location", "family", "cv", "seniority", "url",
+                      "source", "source_type", "posted", "age_days", "min_years", "flags", "first_seen", "last_seen",
+                      "is_new", "score", "snippet", "seen_on", "apply_url", "track"):
+            assert all(field in j for j in latest10["jobs"]), field
+        # the PC's row: new the day it joins the list, last seen the day the PC read it; a read older than
+        # three days is not merged and shows as a source that did not answer
+        dxc = titles10["ServiceNow Technical Consultant (Fresh Graduate)"]
+        assert dxc["is_new"] and dxc["first_seen"] == str(TODAY) and dxc["last_seen"] == "2026-11-09", dxc
+        assert dxc["source"] == "workday:DXC Technology" and dxc["named_employer"] and dxc["track"] == "core"
+        assert latest10["summary"]["from_pc"] == 1, latest10["summary"]
+        health10 = json.load(open(os.path.join(run.DATA, "health.json")))["sources"]
+        assert health10["pc:workday"]["ok"] and health10["pc:workday"]["fetched"] == 3, health10["pc:workday"]
+        assert not health10["pc:bayt"]["ok"] and "2026-11-01" in health10["pc:bayt"]["error"], health10["pc:bayt"]
+        assert "pc:bayt" in latest10["summary"]["status"]["failing"]
+        history10 = json.load(open(os.path.join(run.DATA, "history", "%s.json" % TODAY)))
+        assert dxc["key"] in {r["key"] for r in history10}
+        # the next run still has it (the PC's file is fresh), no longer new once the day has passed
+        run.main()
+        again = {j["title"]: j for j in json.load(open(os.path.join(run.DATA, "latest.json")))["jobs"]}
+        assert again["ServiceNow Technical Consultant (Fresh Graduate)"]["first_seen"] == str(TODAY)
+        # a row nobody read (LinkedIn without its page) is marked and ranked a point and a half lower
+        assert "unverified" in titles10["Data Engineer Trainee"]["flags"]  # LinkedIn never gave its page
+        assert "unverified" not in titles10["Junior BI Developer"]["flags"]  # its page was read on an earlier run
+        assert any("unverified" in j["flags"] for j in latest10["jobs"]) and "description not read" in open(
+            os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
+        assert "unverified" not in dxc["flags"] and "unverified" not in care["flags"]
+        # order (13 December): in latest.json as in latest.md, never an older row above a newer one;
+        # rank, the named employer and the unverified mark only order the rows of one date
+        days10 = [run.day_of(j) for j in latest10["jobs"]]
+        assert days10 == sorted(days10, reverse=True) and len(set(days10)) > 2, days10
+        md10 = open(os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
+        for part in (md10[md10.index("## Data, AI, software"):md10.index("## Wider net")],
+                     md10[md10.index("## Wider net"):md10.index("## Sources this run")]):
+            shown = [line.split("[")[1].split("]")[0] for line in part.splitlines() if line.startswith("| ") and "[" in line]
+            dates = [run.day_of(titles10[t]) for t in shown]
+            assert dates == sorted(dates, reverse=True), dates
+        wide_today = [j["title"] for j in latest10["jobs"] if j["track"] == "wide" and run.day_of(j) == str(TODAY)]
+        assert wide_today[0] == "Customer Care Officer", wide_today  # the named employer first within the day
+        graded = [dict(officer, title=t, employer=e, posted=p, first_seen=p, score=sc, track=tr, named_employer=n)
+                  for t, e, p, sc, tr, n in (
+                      ("Old Graduate Programme", "Big Co", "2026-11-01", 9.0, "core", True),
+                      ("Small Shop Admin", "Shop", "2026-11-09", 1.0, "wide", False),
+                      ("Bank Admin", "Bank", "2026-11-09", 0.5, "wide", True),
+                      ("Unread Analyst", "X", "2026-11-09", 2.0, "core", False),
+                      ("Read Analyst", "Y", "2026-11-09", 3.5, "core", False))]
+        assert [r["title"] for r in run.newest_first(graded)] == [
+            "Read Analyst", "Unread Analyst", "Bank Admin", "Small Shop Admin", "Old Graduate Programme"]
+        # graduate programmes: one still listed on its employer's own board is not stale, however old
+        # (a "Commercial Graduate Scheme - Junior Data Scientist" first published six months before);
+        # any other role that old is, and so is an old graduate ad on a job site
+        def old_ad(title, family, source_type="ats", days=180, desc="Join the team in Dubai."):
+            return {"title": title, "employer": "Cobble Energy", "family": family, "seniority": "junior",
+                    "location": "Dubai, UAE", "source": "greenhouse:cobble", "source_type": source_type,
+                    "posted": TODAY - timedelta(days=days), "desc": desc, "url": "https://x.example/" + title}
+        scheme = old_ad("Commercial Graduate Scheme - Junior Data Scientist", "data_science")
+        assert run.final_checks(scheme, TODAY, {}) is None and scheme["age_days"] == 180, scheme
+        assert run.final_checks(old_ad("Graduate Programme 2027", "graduate"), TODAY, {}) is None
+        assert run.final_checks(old_ad("Junior Data Scientist", "data_science"), TODAY, {}) == "stale"
+        assert run.final_checks(old_ad("Graduate Programme 2027", "graduate", "indeed", 30), TODAY, {}) == "stale"
+        # "a General Manager role within 5 to 8 years of programme completion" is not experience asked
+        elevator = old_ad("2027 Elevator Graduate Programme", "graduate", days=10, desc="Our Elevator programme "
+                          "prepares graduates for a General Manager role within 5 to 8 years of programme completion.")
+        assert run.final_checks(elevator, TODAY, {}) is None and elevator["min_years"] is None, elevator
+        # ranking: a graduate lane row above the same day's data role; "1 to 3 years" is not entry level
+        ranged = old_ad("Project Analyst", "analyst", days=1, desc="1 to 3 years of UAE experience as an analyst.")
+        assert run.final_checks(ranged, TODAY, {}) is None and ranged["flags"] == [] and ranged["max_years"] == 3, ranged
+        senior_ba = old_ad("BA - Product Owner", "product", days=1, desc="A Business Analyst / Product Owner with up "
+                           "to 10 years of experience bridging strategy and delivery.")
+        assert run.final_checks(senior_ba, TODAY, {}) == "3+ years"
+        # a carried row takes today's rules from the words its record kept
+        carried_f = dict(officer, title="Office Admin", employer="Creek Trading", snippet="WE ARE HIRING - FEMALE OFFICE ASSISTANT")
+        assert not run.recheck(carried_f, TODAY)
+        carried_r = dict(officer, title="Project Coordinator", employer="Creek Co", family="business", track="core",
+                         min_years=1, flags=["entry_level"], snippet="1 to 3 years of UAE experience as a Site Coordinator.")
+        assert run.recheck(carried_r, TODAY) and "entry_level" not in carried_r["flags"], carried_r
+        # a host that refused three times: the sources not asked are "not run", not failures, and keep
+        # their streak as it was
+        def left_alone():
+            raise http_mod.LeftAlone("x.example answered 429 3 times in a row: left alone for the rest of this run")
+        h = {}
+        run.run_tasks([("workday:Skipped", left_alone)], h)
+        assert h["workday:Skipped"]["not_run"] and not h["workday:Skipped"]["ok"], h
+        st = run.run_status(h, {}, [], TODAY)
+        assert st["failing"] == {} and st["not_run"] == ["workday:Skipped"], st
+        assert any("Not asked this run:** 1 sources" in x for x in run.status_lines(dict(st, job_sites=["Indeed"]), True))
+        assert "workday:Skipped" not in run.update_streaks(h, TODAY)
         print("offline end-to-end run passes")
     finally:
         shutil.rmtree(tmp)

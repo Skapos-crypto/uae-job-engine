@@ -1,6 +1,8 @@
 """Filter checks against real titles seen in UAE job alerts and boards. Run: python -m tests.test_filters"""
 from datetime import date
 
+from engine.util import (employer_names, gender_restricted, named_employer, newcomer_years, other_discipline, score,
+                         selling_role, years_top)
 from engine.util import (REPOSTER_RE, TITLE_NO_VISA_RE, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
                          nationals, norm_company, other_language, parse_date, seniority, track_of)
 
@@ -492,7 +494,73 @@ def main():
     assert classify("Data Scientist AI - 36 Months")[0] == "data_science"  # a data role's contract stays
     for name in ("Careem", "Stylo Fashion LLC"):
         assert not REPOSTER_RE.search(name), name
-    print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121))
+    # 13 December 2026: ads for one gender, selling under a service title, other engineering trades
+    for title, desc in (("Customer Service Executive (Female)", ""), ("FEMALE OFFICE ADMINISTRATOR/COORDINATOR", ""),
+                        ("Administration/ Document Controller-Female", ""), ("Receptionist - Ladies Only", ""),
+                        ("Office Admin", "**WE ARE HIRING – FEMALE OFFICE ASSISTANT** **Location:** Jebel Ali"),
+                        ("Treatment Coordinator", "We are hiring a Female Treatment Coordinator to join our clinic."),
+                        ("Admin Assistant", "x" * 900 + " **Gender:** Female **Visa:** provided"),
+                        ("Admin Assistant", "x" * 900 + " Female candidates preferred.")):
+        assert gender_restricted(title, desc), (title, desc[-60:])
+    for title, desc in (("Office Assistant", "Office Assistant **(Male or Female)** to support daily office work"),
+                        ("Admin Assistant (Male)", "Responsibilities as an Admin Assistant"),
+                        ("Customer Service Agent", "Join our team. Training is provided."),
+                        ("Data Analyst", "x" * 900 + " We encourage female engineers to apply."),
+                        ("Admin Assistant", "Gender: Male or Female. Join us.")):
+        assert not gender_restricted(title, desc), (title, desc[-60:])
+    for desc in ("Telesales Representative – Job Description", "handle both inbound and outbound sales calls",
+                 "a confident Customer Service & Telesales Executive", "support the sales and business development of our ERP",
+                 "You will make cold calls to new leads", "meet monthly sales targets"):
+        assert selling_role(desc), desc
+    for desc in ("Answer customers' calls and emails. Training is provided.", "x" * 700 + " telesales",
+                 "Support our Business Development Manager with diaries and travel",
+                 "Handle after-sales service requests from customers"):
+        assert not selling_role(desc), desc[-60:]
+    for title, desc in (("PLC/SCADA Automation Engineer", ""), ("Junior ELV / Home Automation Engineer", ""),
+                        ("MEP Project Coordinator", ""), ("Project Coordinator (Civil)", ""),
+                        ("Interior Fit-Out Project Coordinator & EA", ""), ("QS cum project coordinator for Interior Fitout", ""),
+                        ("Inspection Reporting Engineer", "turn findings from our inspection teams into finished facade reports"),
+                        ("Automation Engineer", "Assist in PLC programming, SCADA configuration and smart metering"),
+                        ("System Engineer", "a leading global provider of industrial automation and test solutions"),
+                        ("Project Coordinator", "Project Coordinator – Fit-Out / Acoustic Works")):
+        assert other_discipline(title, desc), (title, desc)
+    for title, desc in (("IT Support Engineer", "We deliver interior fit-out projects and annual maintenance"),
+                        ("IT Technician", "on-site IT infrastructure, ELV installations, structured cabling"),
+                        ("Automation Engineer", "Build RPA workflows in UiPath and Python"),
+                        ("Data Analyst", "dashboards for our MEP division"), ("Project Coordinator", "Coordinate software releases"),
+                        ("Business Analyst", "x" * 700 + " civil works")):
+        assert not other_discipline(title, desc), (title, desc[-60:])
+    # years: counted from a programme, an "up to" that is no ceiling, and the top of a range
+    assert min_years("progress to a General Manager role within 5 to 8 years of programme completion.") is None
+    assert min_years("Complete the rotation; 2 years after graduation you lead a team. No experience needed.") is None
+    assert min_years("Business Analyst / Product Owner with up to 10 years of experience bridging strategy") == 10
+    assert min_years("up to 2 years of experience") is None and min_years("within 3 years of experience in sales") is None
+    assert years_top("1 to 3 years of UAE experience as a Site Engineer") == 3 and years_top("1 year of experience") is None
+    assert years_top("0-2 years of experience") == 2 and years_top("no number here") is None
+    assert newcomer_years(1, None) and newcomer_years(0, 2) and newcomer_years(1, 2)
+    assert not newcomer_years(1, 3) and not newcomer_years(2, None) and not newcomer_years(None, None)
+    # named employers: the config's own, and never an agency
+    cfg = {"oracle": [{"name": "ADIB"}], "boards": [{"ats": "greenhouse", "token": "careem", "name": "Careem"}],
+           "known_employers": ["Emirates NBD", "Majid Al Futtaim"], "amazon": True}
+    known = employer_names(cfg)
+    for name, source_type in (("ADIB - Abu Dhabi Islamic Bank", "indeed"), ("Emirates NBD Bank PJSC", "indeed"),
+                              ("Amazon.com", "linkedin"), ("Majid Al Futtaim", "indeed"), ("Tiny Co", "employer"),
+                              ("Tiny Startup", "ats")):
+        assert named_employer({"employer": name, "source_type": source_type}, known), name
+    for name, source_type in (("Creek Trading LLC", "indeed"), ("Emirates Trading Est", "indeed"),
+                              ("Careem Recruitment Services", "indeed"), ("", "linkedin")):
+        assert not named_employer({"employer": name, "source_type": source_type}, known), name
+    # ranking: a graduate programme above an ordinary data role, a graduate title above the same lane
+    # without one, a named employer above another in the wider net, an unread row below a read one
+    def rank(title, family, seniority_="unspecified", **kw):
+        return score(dict({"title": title, "family": family, "seniority": seniority_, "flags": []}, **kw))
+    assert rank("Graduate Programme 2027", "graduate", "junior") > rank("Junior Data Analyst", "data_analyst", "junior")
+    assert rank("Graduate Data Analyst", "data_analyst", "junior") > rank("Junior Data Analyst", "data_analyst", "junior")
+    assert rank("Junior Data Analyst", "data_analyst", "junior") > rank("Data Analyst", "data_analyst")
+    assert rank("Customer Service Agent", "customer", named_employer=True) == rank("Customer Service Agent", "customer") + 1.0
+    assert rank("Data Analyst", "data_analyst", named_employer=True) == rank("Data Analyst", "data_analyst")
+    assert rank("Data Analyst", "data_analyst", flags=["unverified"]) == rank("Data Analyst", "data_analyst") - 1.5
+    print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121 + 65))
 
 
 if __name__ == "__main__":

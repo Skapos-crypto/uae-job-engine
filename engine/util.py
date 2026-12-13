@@ -601,9 +601,18 @@ YEARS_RE = re.compile(
 # "Up to 7 years", "less than 2 years": a ceiling. "Graduated within the last 2 years": not experience.
 YEARS_CEILING_RE = re.compile(
     r"(up ?to|maximum( of)?|max\.?|no more than|less than|fewer than|under|at most|"
-    r"(with)?in the (last|past)|over the (last|past)|(last|past))\s*$",
+    r"(with)?in the (last|past)|over the (last|past)|(last|past)|within)\s*$",
     re.I,
 )
+# "Up to 10 years of experience" describes the person wanted, not a cap a newcomer fits under: from
+# this many years on, an "up to" counts as the requirement ("up to 7 years" is still read as a ceiling).
+UP_TO_MEANS_FROM = 8
+UP_TO_RE = re.compile(r"up ?to\s*$", re.I)
+# Years counted from the programme, not asked of the applicant: "a General Manager role within 5 to 8
+# years of programme completion", "2 years after graduation".
+YEARS_AFTER_RE = re.compile(
+    r"^\s*(of|after|from|following|into)\s+(the\s+|your\s+)?(program+e?|scheme|course|graduat|complet|joining|"
+    r"starting|training)", re.I)
 
 
 def _experience_years(desc):
@@ -612,8 +621,14 @@ def _experience_years(desc):
         n = int(m.group(1))
         if n >= 15:  # company boilerplate such as 'for over 20 years'
             continue
-        if YEARS_CEILING_RE.search(desc[max(0, m.start() - 16): m.start()]):
+        before = desc[max(0, m.start() - 16): m.start()]
+        if YEARS_AFTER_RE.search(desc[m.end(): m.end() + 40]):
             continue
+        if YEARS_CEILING_RE.search(before):
+            top = max(n, int(m.group(2) or 0))
+            if not (UP_TO_RE.search(before) and UP_TO_MEANS_FROM <= top < 15):
+                continue
+            n = top
         ctx = desc[max(0, m.start() - 90): m.end() + 90].lower()
         if "experience" in ctx or "exp." in ctx:
             yield n, m
@@ -627,6 +642,79 @@ def min_years(desc):
     for n, _ in _experience_years(clean(desc)):
         return n
     return None
+
+
+def years_top(desc):
+    """The upper end of the first experience requirement when it is a range ("1 to 3 years" gives 3),
+    else None. A range that reaches past two years is not a newcomer's role, whatever it starts at."""
+    for _, m in _experience_years(clean(desc)):
+        return int(m.group(2)) if m.group(2) else None
+    return None
+
+
+def newcomer_years(years, top):
+    """True when the years a posting asks for mark it as entry level: a year at most, and a range
+    that ends at two ("0-2 years"; not "1 to 3 years")."""
+    return years is not None and years <= 1 and (top is None or top <= 2)
+
+
+# An ad open to one gender only, as many small employers' are in the UAE. These are the ads for women;
+# edit the words for the ads you cannot answer. "Male or Female" stays.
+FEMALE_RE = re.compile(r"\b(females?|lad(y|ies))\b", re.I)
+FEMALE_STATED_RE = re.compile(
+    r"gender\s*[:\-–]\s*\**\s*female|females? only|only (for )?females?|"
+    r"female (candidates?|applicants?) (only|preferred|are preferred)|must be (a )?female", re.I)
+ANY_GENDER_RE = re.compile(r"\bmales?\b|\bmen\b|any gender|all genders|regardless of gender|gentlem[ae]n", re.I)
+GENDER_LEAD = 600  # the ad's own opening words: "We are hiring a Female Office Coordinator"
+
+
+def gender_restricted(title, desc):
+    """True when the title or the opening of the description asks for women only."""
+    title, desc = clean(title), clean(desc)
+    for text in (title, desc[:GENDER_LEAD]):
+        if FEMALE_RE.search(text) and not ANY_GENDER_RE.search(text):
+            return True
+    m = FEMALE_STATED_RE.search(desc[:3000])
+    return bool(m) and not ANY_GENDER_RE.search(desc[max(0, m.start() - 40): m.end() + 40])
+
+
+# The wider net keeps no selling roles, and some sell under a service title ("Customer Service" whose
+# first line is "Telesales Representative"). Read in the opening of the description only: a service
+# desk that mentions the sales team further down stays.
+SELLING_DESC_RE = re.compile(
+    r"tele[- ]?sales|telemarket|cold[- ]call|sales targets?|(outbound|inbound and outbound) sales|"
+    r"clos(e|ing) (sales|deals)|lead generation|sales and business development|"
+    r"(support|drive|grow)\w* (the |our )?(sales|business development)(?! (manager|director|head|team|department))",
+    re.I)
+SELLING_LEAD = 600
+
+
+def selling_role(desc):
+    return bool(SELLING_DESC_RE.search(clean(desc)[:SELLING_LEAD]))
+
+
+# Data and tech lanes: a title word shared with another trade ("Automation Engineer" for PLCs,
+# "Project Coordinator" for fit-out, "Reporting Engineer" for facade inspections). In the title these
+# words decide; in the opening of the description they decide unless the title is plainly a data,
+# software or IT one ("IT Support Engineer" at a fit-out firm stays).
+DISCIPLINE_TITLE_RE = re.compile(
+    r"\bplc\b|\bscada\b|\bhmi\b|\bdcs\b|\belv\b|\bmep\b|\bbms\b|\bhvac\b|fit[- ]?out|fa[cç]ade|\bcivil\b|"
+    r"home automation|instrumentation|electro[- ]?mechanical|\bqs\b", re.I)
+DISCIPLINE_DESC_RE = re.compile(
+    DISCIPLINE_TITLE_RE.pattern + r"|industrial automation|site engineer|autocad|shop drawings?", re.I)
+PLAIN_TECH_RE = re.compile(
+    r"\bdata\b|analytics|business intelligence|\bbi\b|power ?bi|machine learning|\bai\b|\bml\b|software|"
+    r"developer|python|backend|devops|cloud|\bit\b|information technology|network|help ?desk|service desk|"
+    r"technical support|application support|desktop support", re.I)
+DISCIPLINE_LEAD = 600
+
+
+def other_discipline(title, desc=""):
+    """True when a data or tech lane's title belongs to another engineering trade."""
+    title = clean(title)
+    if DISCIPLINE_TITLE_RE.search(title):
+        return True
+    return bool(DISCIPLINE_DESC_RE.search(clean(desc)[:DISCIPLINE_LEAD])) and not PLAIN_TECH_RE.search(title)
 
 
 NO_SPONSOR_RE = re.compile(
@@ -683,14 +771,23 @@ def evidence(title, desc, reason):
         m = next((match for _, match in _experience_years(desc)), None)
     elif reason == "no-sponsorship":
         m = NO_SPONSOR_RE.search(desc)
+    elif reason == "gender-restricted":
+        if FEMALE_RE.search(title):
+            return title[:200]
+        m = FEMALE_RE.search(desc[:GENDER_LEAD]) or FEMALE_STATED_RE.search(desc[:3000])
+    elif reason == "sales":
+        m = SELLING_DESC_RE.search(desc[:SELLING_LEAD])
+    elif reason == "other-discipline":
+        m = DISCIPLINE_DESC_RE.search(desc[:DISCIPLINE_LEAD])
     return desc[max(0, m.start() - 80): m.end() + 80].strip() if m else ""
 
 
 # Facts cached from full descriptions are tagged with this; when any of these patterns changes,
 # cached facts are stale and those descriptions are fetched again.
 FACTS_VERSION = hashlib.sha1("\n".join(rx.pattern for rx in (
-    NAT_PREF_RE, NAT_TITLE_RE, NAT_DESC_RE, YEARS_RE, YEARS_CEILING_RE, NO_SPONSOR_RE,
-    OWN_VISA_RE, FRESH_RE, FRESH_NOT_RE)).encode("utf-8")).hexdigest()[:8]
+    NAT_PREF_RE, NAT_TITLE_RE, NAT_DESC_RE, YEARS_RE, YEARS_CEILING_RE, UP_TO_RE, YEARS_AFTER_RE, NO_SPONSOR_RE,
+    OWN_VISA_RE, FRESH_RE, FRESH_NOT_RE, FEMALE_RE, FEMALE_STATED_RE, ANY_GENDER_RE, SELLING_DESC_RE,
+    DISCIPLINE_DESC_RE, PLAIN_TECH_RE)).encode("utf-8")).hexdigest()[:8]
 
 
 # ---------------------------------------------------------------- dedupe keys
@@ -779,11 +876,31 @@ def job_key(company, title):
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
+# ---------------------------------------------------------------- named employers
+
+def employer_names(cfg):
+    """The employers config/employers.yaml names: those whose own job system is collected, and the
+    large ones listed under known_employers. As employer_sig, so job sites' spellings match."""
+    names = [e.get("name") for kind in ("oracle", "workday", "phenom", "successfactors", "jibe", "avature", "attrax")
+             for e in cfg.get(kind) or []]
+    names += [b.get("name") for b in cfg.get("boards") or []] + list(cfg.get("known_employers") or [])
+    names += ["Amazon"] * bool(cfg.get("amazon")) + ["Emirates"] * bool(cfg.get("emirates_group"))
+    return {employer_sig(n) for n in names if n} - {""}
+
+
+def named_employer(job, known):
+    """True for a role at an employer with a name to check: one read from the employer's own job system
+    or board, or posted on a job site under a name the config knows. Never an agency."""
+    if is_agency(job.get("employer")):
+        return False
+    return job.get("source_type") in ("employer", "ats") or employer_sig(job.get("employer")) in known
+
+
 # ---------------------------------------------------------------- scoring
 
 FAMILY_WEIGHT = {
     "data_analyst": 3.0, "bi": 3.0, "data_science": 3.0, "ai_ml": 3.0, "data_eng": 3.0,
-    "graduate": 2.6, "software": 2.6, "product": 2.5, "business": 2.3, "analyst": 2.0, "it": 1.8,
+    "graduate": 3.2, "software": 2.6, "product": 2.5, "business": 2.3, "analyst": 2.0, "it": 1.8,
     # the wider net ranks below the data and tech lanes
     "customer": 1.7, "collections": 1.7, "operations": 1.7, "admin": 1.5,
 }
@@ -816,8 +933,12 @@ SOURCE_RANK = {"employer": 0, "ats": 1, "indeed": 2, "linkedin": 3, "google": 4,
 
 def score(job):
     s = FAMILY_WEIGHT.get(job["family"], 1.5)
-    if job["seniority"] == "junior" and job["family"] != "graduate":  # the graduate lane is junior by nature
+    if job["seniority"] == "junior":
         s += 1.2
+    if GRAD_TITLE_RE.search(job.get("title") or ""):  # a graduate programme or trainee role, in any lane
+        s += 1.0
+    if job.get("named_employer") and job["family"] in WIDE_FAMILIES:
+        s += 1.0
     if job.get("is_new"):
         s += 1.0
     age = job.get("age_days")
@@ -838,4 +959,6 @@ def score(job):
         s += 1.0
     if "mid_senior" in flags:   # LinkedIn's own label for the role
         s -= 1.0
+    if "unverified" in flags:   # nobody read the posting's own words: nationals, years and visa unchecked
+        s -= 1.5
     return round(s, 2)
