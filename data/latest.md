@@ -1,18 +1,18 @@
-# UAE junior roles: 386 open, 30 new today
+# UAE junior roles: 391 open, 32 new today
 
-Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 13 Dec 2026 23:13 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 80 of 104 answered (career systems only; Indeed and LinkedIn are searched once a day)
+- **Sources:** 81 of 105 answered (career systems only; Indeed and LinkedIn are searched once a day)
 - **Failing this run:** ashby:mexdigital (ashby mexdigital: 404); workday:Mastercard (SourceError: workday mastercard: HTTP 429, too many requests)
 - **Not asked this run:** 22 sources whose host had refused three times in a row (workday)
-- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-12-13 14:39
+- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-12-13 17:58
 - **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into [latest_bayt.md](latest_bayt.md), last on 2026-12-09 23:45
-- **⚠️ Failing 3 or more runs in a row:** 23 workday sources (66)
-- **New roles in the last 7 days:** 272 from Indeed and LinkedIn; 11 from employer sites and boards
+- **⚠️ Failing 3 or more runs in a row:** ashby:mexdigital (3), 23 workday sources (66)
+- **New roles in the last 7 days:** 272 from Indeed and LinkedIn; 13 from employer sites and boards
 
-## Data, AI, software, IT and graduate programmes (143, 13 new today)
+## Data, AI, software, IT and graduate programmes (148, 15 new today)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -149,16 +149,21 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | 131 |  | [Network Administrator](https://ae.indeed.com/viewjob?jk=e7b74f37ac35894a) | Total Technology L.L.C-FZ | Dubai | IT | 2026-12-03 | indeed | last seen 7 days ago |
 | 132 |  | [Data Analyst](https://www.linkedin.com/jobs/view/4495723847) | FP Trading | Dubai | Data analyst | 2026-12-03 | linkedin | description not read; last seen 7 days ago |
 | 133 |  | [2027 Graduate Area/Shift Manager](https://www.amazon.jobs/en/jobs/10617537/2027-graduate-area-shift-manager) | Amazon Middle East and North Africa FZ-LLC | Dubai | Graduate programme | 2026-12-01 | amazon |  |
-| 134 |  | [ODOO Developer](https://apply.workable.com/j/87D13B08A1) | DataOne | Dubai | Software / backend | 2026-11-24 | workable | asks 2 yrs |
-| 135 |  | [Software Engineer l - Backend (DMarts Network Management)](https://careers.deliveryhero.com/job/software-engineer-l-backend-dmarts-network-management-in-dubai-uae-jid-11677) | talabat | Dubai | Software / backend | seen 2026-11-21 | attrax | description not read |
-| 136 |  | [Allocation Analyst/ Replenishment Planner / Retail / M&S / UAE](https://www.afuturewithus.com/job/Dubai-Allocation-Analyst-Replenishment-Planner-Retail-M&S-UAE/1459131233/) | Al-Futtaim | Dubai | Analyst (other) | 2026-11-20 | successfactors |  |
-| 137 |  | [Dubai Holding Leaders of Tomorrow Graduate Programme 2027](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Leaders-of-Tomorrow-2027-Job-Post/3308) | Dubai Holding | UAE | Graduate programme | 2026-10-23 | avature |  |
-| 138 |  | [Product Analyst](https://jobs.ashbyhq.com/Easygenerator/c168b84d-67ec-4b6f-882c-d70a4ebfb754) | Easygenerator | Dubai | Product | 2026-10-19 | ashby |  |
-| 139 | 🆕 | [2027 Elevator Graduate Programme - Europe, Middle East & Africa](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214376) | Hilton | UAE | Graduate programme | 2026-09-30 | oracle |  |
-| 140 |  | [Forward Deployed Engineer, Infrastructure Specialist (Middle East)](https://jobs.ashbyhq.com/cohere/291e5dee-dcda-49e6-a1b6-dae0d48f80af) | cohere | Dubai | Software / backend | 2026-09-10 | ashby |  |
-| 141 |  | [AI Product Owner](https://apply.workable.com/j/F398F48679) | Fuse Energy | Dubai | AI / ML | 2026-09-03 | workable |  |
-| 142 |  | [Commercial Graduate Scheme, Junior Data Scientist - Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772325003) | Cobblestone Energy | Dubai | Data science | 2026-06-12 | greenhouse |  |
-| 143 |  | [Commercial Graduate Scheme, Junior Market Analyst- Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772326003) | Cobblestone Energy | Dubai | Analyst (other) | 2026-06-12 | greenhouse |  |
+| 134 | 🆕 | [SAP Solutions Analyst](https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Abu-Dhabi-Sowwah-Square---Al-Sila-Tower/SAP-Solutions-Analyst_R00363432) | Accenture | UAE | Analyst (other) | 2026-11-29 | workday |  |
+| 135 |  | [ODOO Developer](https://apply.workable.com/j/87D13B08A1) | DataOne | Dubai | Software / backend | 2026-11-24 | workable | asks 2 yrs |
+| 136 |  | [Software Engineer l - Backend (DMarts Network Management)](https://careers.deliveryhero.com/job/software-engineer-l-backend-dmarts-network-management-in-dubai-uae-jid-11677) | talabat | Dubai | Software / backend | seen 2026-11-21 | attrax | description not read |
+| 137 |  | [Allocation Analyst/ Replenishment Planner / Retail / M&S / UAE](https://www.afuturewithus.com/job/Dubai-Allocation-Analyst-Replenishment-Planner-Retail-M&S-UAE/1459131233/) | Al-Futtaim | Dubai | Analyst (other) | 2026-11-20 | successfactors |  |
+| 138 | 🆕 | [Microsoft Dynamics 365 CRM – Functional Specialist (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Microsoft-Dynamics-365-CRM---Functional-Specialist--Fresh-Graduate-_51594675) | DXC Technology | Dubai | Graduate programme | 2026-11-16 | workday | entry level |
+| 139 |  | [Microsoft Power Platform – Technical Consultant (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Microsoft-Power-Platform---Technical-Consultant--Fresh-Graduate-_51594674) | DXC Technology | Dubai | Software / backend | 2026-11-16 | workday | entry level |
+| 140 |  | [ServiceNow Technical Consultant (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/ServiceNow-Technical-Consultant--Fresh-Graduate-_51594671) | DXC Technology | Dubai | Software / backend | 2026-11-16 | workday | asks 0 yrs |
+| 141 |  | [Change Analyst – Fresh Graduate](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Change-Analyst---Fresh-Graduate_51594676-1) | DXC Technology | Dubai | Analyst (other) | 2026-11-16 | workday | entry level |
+| 142 |  | [Dubai Holding Leaders of Tomorrow Graduate Programme 2027](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Leaders-of-Tomorrow-2027-Job-Post/3308) | Dubai Holding | UAE | Graduate programme | 2026-10-23 | avature |  |
+| 143 |  | [Product Analyst](https://jobs.ashbyhq.com/Easygenerator/c168b84d-67ec-4b6f-882c-d70a4ebfb754) | Easygenerator | Dubai | Product | 2026-10-19 | ashby |  |
+| 144 | 🆕 | [2027 Elevator Graduate Programme - Europe, Middle East & Africa](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214376) | Hilton | UAE | Graduate programme | 2026-09-30 | oracle |  |
+| 145 |  | [Forward Deployed Engineer, Infrastructure Specialist (Middle East)](https://jobs.ashbyhq.com/cohere/291e5dee-dcda-49e6-a1b6-dae0d48f80af) | cohere | Dubai | Software / backend | 2026-09-10 | ashby |  |
+| 146 |  | [AI Product Owner](https://apply.workable.com/j/F398F48679) | Fuse Energy | Dubai | AI / ML | 2026-09-03 | workable |  |
+| 147 |  | [Commercial Graduate Scheme, Junior Data Scientist - Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772325003) | Cobblestone Energy | Dubai | Data science | 2026-06-12 | greenhouse |  |
+| 148 |  | [Commercial Graduate Scheme, Junior Market Analyst- Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772326003) | Cobblestone Energy | Dubai | Analyst (other) | 2026-06-12 | greenhouse |  |
 
 ## Wider net: customer service, operations, admin, collections (243, 17 new today)
 
@@ -389,15 +394,15 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | 223 |  | [Accounts Receivable Administrator](https://jobs.ashbyhq.com/Easygenerator/79e05527-ee49-4baf-8115-3f93a30769ed) | Easygenerator | Dubai | Collections / AR / AP | 2026-11-23 | ashby |  |
 | 224 |  | [Operation Executive / Al-Futtaim Electric Mobility / BYD](https://www.afuturewithus.com/job/Dubai-Operation-Executive-Al-Futtaim-Electric-Mobility-BYD/1459148833/) | Al-Futtaim | Dubai | Operations / logistics | 2026-11-20 | successfactors |  |
 | 225 |  | [Officer - Guest Experience](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6316) | PureHealth | Abu Dhabi | Customer service / call centre | 2026-11-18 | oracle |  |
-| 226 |  | [Operations Officer - Transfer Unit](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4915) | ADIB | UAE | Operations / logistics | 2026-11-16 | oracle |  |
-| 227 |  | [Customer Service Advisor - instashop](https://careers.deliveryhero.com/job/customer-service-advisor-instashop-in-dubai-uae-jid-11444) | talabat | Dubai | Customer service / call centre | seen 2026-11-16 | attrax | description not read |
-| 228 |  | [Telephone Operator - Doubletree by Hilton Fujairah City](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231576) | Hilton | Fujairah | Customer service / call centre | 2026-11-15 | oracle |  |
-| 229 |  | [Guest Service Agent](https://apply.workable.com/j/D6D50D4407) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-13 | workable | entry level |
-| 230 |  | [Reservations Agent](https://apply.workable.com/j/AA348595DF) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-12 | workable | entry level |
-| 231 |  | [Administration Assistant](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4757) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-11 | oracle | asks 0 yrs |
-| 232 |  | [Patient Admin Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12941) | NMC Healthcare | Sharjah | Admin / coordination | 2026-11-11 | oracle |  |
-| 233 |  | [Secretary - Food and Beverage](https://apply.workable.com/j/0120783A10) | Rotana Hotels | Dubai | Admin / coordination | 2026-11-11 | workable |  |
-| 234 |  | [Onboarding Specialist, Hub Delivery](https://www.amazon.jobs/en/jobs/10599715/onboarding-specialist-hub-delivery) | Q Express Documents Transport LLC - Dubai South Branch | Dubai | Operations / logistics | 2026-11-09 | amazon | asks 1 yr |
+| 226 |  | [Customer Care Officer](https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Customer-Care-Officer_26013608) | Cigna | Dubai | Customer service / call centre | 2026-11-16 | workday |  |
+| 227 |  | [Operations Officer - Transfer Unit](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4915) | ADIB | UAE | Operations / logistics | 2026-11-16 | oracle |  |
+| 228 |  | [Customer Service Advisor - instashop](https://careers.deliveryhero.com/job/customer-service-advisor-instashop-in-dubai-uae-jid-11444) | talabat | Dubai | Customer service / call centre | seen 2026-11-16 | attrax | description not read |
+| 229 |  | [Telephone Operator - Doubletree by Hilton Fujairah City](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231576) | Hilton | Fujairah | Customer service / call centre | 2026-11-15 | oracle |  |
+| 230 |  | [Guest Service Agent](https://apply.workable.com/j/D6D50D4407) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-13 | workable | entry level |
+| 231 |  | [Reservations Agent](https://apply.workable.com/j/AA348595DF) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-12 | workable | entry level |
+| 232 |  | [Administration Assistant](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4757) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-11 | oracle | asks 0 yrs |
+| 233 |  | [Patient Admin Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12941) | NMC Healthcare | Sharjah | Admin / coordination | 2026-11-11 | oracle |  |
+| 234 |  | [Secretary - Food and Beverage](https://apply.workable.com/j/0120783A10) | Rotana Hotels | Dubai | Admin / coordination | 2026-11-11 | workable |  |
 | 235 |  | [Telephone Operator](https://apply.workable.com/j/A83AC391F5) | Rotana Hotels | Abu Dhabi | Customer service / call centre | 2026-11-06 | workable | entry level |
 | 236 |  | [Teller - Floater](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4796) | ADIB | UAE | Customer service / call centre | 2026-11-03 | oracle |  |
 | 237 |  | [Account Opening Officer - WBG and IBG customer onboarding](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4795) | ADIB | UAE | Customer service / call centre | 2026-10-27 | oracle |  |
@@ -437,9 +442,9 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | workday:Snap | failed | 0 |
 | workday:Thomson Reuters | failed | 0 |
 | _details | ok | 157 |
-| amazon | ok | 84 |
+| amazon | ok | 83 |
 | ashby:brainco | ok | 40 |
-| ashby:checkout.com | ok | 161 |
+| ashby:checkout.com | ok | 160 |
 | ashby:cohere | ok | 117 |
 | ashby:easygenerator | ok | 12 |
 | ashby:elevenlabs | ok | 83 |
@@ -449,7 +454,7 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | ashby:qlub | ok | 29 |
 | ashby:snowflake | ok | 411 |
 | ashby:ziina | ok | 10 |
-| attrax:talabat | ok | 113 |
+| attrax:talabat | ok | 114 |
 | avature:Dubai Holding | ok | 137 |
 | deriv | ok | 39 |
 | emirates_group | ok | 75 |
@@ -462,14 +467,14 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | greenhouse:datadog | ok | 405 |
 | greenhouse:deliveroo | ok | 186 |
 | greenhouse:dmgevents | ok | 34 |
-| greenhouse:elastic | ok | 347 |
+| greenhouse:elastic | ok | 341 |
 | greenhouse:esri | ok | 426 |
 | greenhouse:mongodb | ok | 450 |
 | greenhouse:okx | ok | 402 |
 | greenhouse:scaleai | ok | 162 |
 | greenhouse:tamara | ok | 38 |
 | jibe:M42 | ok | 90 |
-| jibe:Schneider Electric | ok | 24 |
+| jibe:Schneider Electric | ok | 26 |
 | lever:Yassir | ok | 120 |
 | lever:aldar | ok | 44 |
 | lever:binance | ok | 4 |
@@ -478,10 +483,10 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | lever:weride | ok | 4 |
 | oracle:AD Ports Group | ok | 22 |
 | oracle:ADIB | ok | 119 |
-| oracle:Al Tayer Group | ok | 72 |
+| oracle:Al Tayer Group | ok | 73 |
 | oracle:Aster DM Healthcare | ok | 668 |
-| oracle:DP World | ok | 520 |
-| oracle:Dell | ok | 691 |
+| oracle:DP World | ok | 521 |
+| oracle:Dell | ok | 683 |
 | oracle:Dubai Airports | ok | 3 |
 | oracle:Emaar | ok | 1 |
 | oracle:Emirates Islamic | ok | 23 |
@@ -498,9 +503,10 @@ Updated 13 Dec 2026 16:56 Dubai time. Two lists, each sorted by date, newest fir
 | oracle:Wood | ok | 103 |
 | oracle:du | ok | 11 |
 | oracle:e& | ok | 9 |
+| pc:workday | ok | 6 |
 | phenom:ADCB | ok | 20 |
-| phenom:ADNOC | ok | 66 |
-| phenom:G42 | ok | 34 |
+| phenom:ADNOC | ok | 73 |
+| phenom:G42 | ok | 35 |
 | phenom:Majid Al Futtaim | ok | 243 |
 | pinpoint:tabby | ok | 21 |
 | successfactors:Al-Futtaim | ok | 92 |

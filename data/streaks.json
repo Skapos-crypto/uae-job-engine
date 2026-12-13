@@ -97,7 +97,7 @@
   "ran": "2026-12-13"
  },
  "workday:Mastercard": {
-  "fails": 65,
+  "fails": 66,
   "last_ok": "2026-11-16",
   "ran": "2026-12-13",
   "error": "SourceError: workday mastercard: HTTP 429, too many requests"
@@ -248,7 +248,7 @@
   "ran": "2026-12-13"
  },
  "ashby:mexdigital": {
-  "fails": 2,
+  "fails": 3,
   "last_ok": "2026-12-13",
   "ran": "2026-12-13",
   "error": "ashby mexdigital: 404"
@@ -565,6 +565,11 @@
   "ran": "2026-12-13"
  },
  "workable:rotana-hotels": {
+  "fails": 0,
+  "last_ok": "2026-12-13",
+  "ran": "2026-12-13"
+ },
+ "pc:workday": {
   "fails": 0,
   "last_ok": "2026-12-13",
   "ran": "2026-12-13"
