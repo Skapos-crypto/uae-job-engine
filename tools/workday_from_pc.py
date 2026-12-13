@@ -28,7 +28,12 @@ data/latest.json and latest.md at its next start, as long as the read is at most
     --state DIR   where the script remembers what each job page said and when it first saw a role
                   (default: .workday-state in the checkout, which git ignores)
     --log FILE    append what would be printed to FILE (for a scheduled task without a window)
-    --force       read Workday even if the collector's own run read it
+    --force       read Workday even if the collector's own run read it, and Bayt even if it was
+                  already asked today (Bayt is asked once a day: its searches count towards the 30)
+    --no-bayt     leave Bayt out of this run
+
+Run it from ONE scheduled task with ONE daily trigger: the task's "run as soon as possible after a
+missed start" setting already catches up after a day the PC was off.
 """
 import argparse
 import contextlib
@@ -254,9 +259,27 @@ def update_checkout():
     for path in ours:
         git("checkout", "--", path, check=False)  # a leftover of an interrupted run
     git("fetch", "--quiet", "origin", "main")
-    if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
-        raise SystemExit("--publish will not touch a checkout with commits that are not on origin/main")
+    local = git("rev-list", "origin/main..HEAD").stdout.split()
+    if local:
+        # A run whose push failed leaves its own commit behind. Put it back on top of origin/main, to
+        # go out with today's push; a commit of anybody else's is never touched.
+        theirs = [c for c in local if not own_commit(c, ours)]
+        if theirs:
+            raise SystemExit("--publish will not touch a checkout with commits that are not on origin/main "
+                             "and not its own: %s" % ", ".join(c[:7] for c in theirs))
+        if git("rebase", "--quiet", "origin/main", check=False).returncode:
+            git("rebase", "--abort", check=False)
+            raise SystemExit("could not put this checkout's own unpushed commit back on top of origin/main")
+        print("an earlier unpushed commit of this task now goes out with today's")
+        return
     git("merge", "--ff-only", "--quiet", "origin/main")
+
+
+def own_commit(sha, ours):
+    """True for a commit this task made: a "pc:" (or older "workday:") message, touching only its files."""
+    subject = git("log", "-1", "--format=%s", sha).stdout.strip()
+    paths = [p for p in git("show", "--name-only", "--format=", sha).stdout.splitlines() if p.strip()]
+    return subject.startswith(("pc: ", "workday: ")) and bool(paths) and all(p in ours for p in paths)
 
 
 def publish(name, email, stamp):
@@ -291,6 +314,7 @@ def main(argv=None):
     ap.add_argument("--state", default=os.path.join(REPO, ".workday-state"))
     ap.add_argument("--log")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--no-bayt", action="store_true")
     ap.add_argument("--updated", action="store_true", help=argparse.SUPPRESS)  # the checkout is already current
     argv = sys.argv[1:] if argv is None else argv
     args = ap.parse_args(argv)
@@ -314,6 +338,8 @@ def main(argv=None):
         state_path = os.path.join(args.state, "state.json")
         state = load(state_path, {})
         roles = load(os.path.join(run.DATA, ROLES_FILE), {})
+        if not isinstance(roles, dict):  # a damaged file is rewritten from today's reads
+            roles = {}
 
         # Workday
         t0 = time.time()
@@ -334,11 +360,18 @@ def main(argv=None):
                 read_at = datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
                 write(FILE, render(records, github_keys, len(answered), len(employers), refused, read_at, today))
                 state["last_read"] = read_at
-                roles["workday"] = {"read": read_at, "jobs": records}
+                # the employers that answered: a role of theirs missing from this read has closed
+                roles["workday"] = {"read": read_at, "jobs": records, "answered": answered}
 
-        # Bayt
+        # Bayt, once a day: its searches count towards the 30 job-site searches a day
         queries = run.load_yaml("search.yaml").get("pc_bayt") or []
-        if queries:
+        if queries and args.no_bayt:
+            print("Bayt left out (--no-bayt)")
+        elif queries and state.get("bayt_tried") == str(today) and not args.force:
+            print("Bayt was already asked today: not asked again (--force to ask anyway)")
+        elif queries:
+            state["bayt_tried"] = str(today)
+            save(state_path, state)
             t0 = time.time()
             records, answered, refused = read_bayt(queries, args.state, today)
             print("%d of %d Bayt searches answered in %.0fs%s" % (len(answered), len(queries), time.time() - t0,
