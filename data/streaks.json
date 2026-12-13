@@ -97,7 +97,7 @@
   "ran": "2026-12-13"
  },
  "workday:Mastercard": {
-  "fails": 64,
+  "fails": 65,
   "last_ok": "2026-11-16",
   "ran": "2026-12-13",
   "error": "SourceError: workday mastercard: HTTP 429, too many requests"
@@ -248,7 +248,7 @@
   "ran": "2026-12-13"
  },
  "ashby:mexdigital": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-13",
   "ran": "2026-12-13",
   "error": "ashby mexdigital: 404"
