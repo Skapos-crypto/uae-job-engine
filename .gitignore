@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 .workday-state/
+
+# a private applications log (tools/applications.py) belongs outside the checkout; never commit one
+applications.csv
+applications/
+*.applications.csv
