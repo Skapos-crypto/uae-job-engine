@@ -609,10 +609,14 @@ YEARS_CEILING_RE = re.compile(
 UP_TO_MEANS_FROM = 8
 UP_TO_RE = re.compile(r"up ?to\s*$", re.I)
 # Years counted from the programme, not asked of the applicant: "a General Manager role within 5 to 8
-# years of programme completion", "2 years after graduation".
+# years of programme completion", "2 years after graduation". Whole words only, and not when experience
+# follows ("3+ years of programming experience", "5 years of program management experience") or when
+# the sentence asks for them ("Minimum 3 years after graduation": REQUIRED_BEFORE_RE).
 YEARS_AFTER_RE = re.compile(
-    r"^\s*(of|after|from|following|into)\s+(the\s+|your\s+)?(program+e?|scheme|course|graduat|complet|joining|"
-    r"starting|training)", re.I)
+    r"^\s*(of|after|from|following|into)\s+(the\s+|your\s+)?"
+    r"(programmes?|programs?|schemes?|course|graduat(ion|ing)|complet(ion|ing)|joining)\b"
+    r"(?!\s*(management|manager|delivery|coordination|planning))(?!\s+(\w+\s+)?experience)", re.I)
+REQUIRED_BEFORE_RE = re.compile(r"minimum|\bmin\b|at least|experience\s*[:\-–]|require", re.I)
 
 
 def _experience_years(desc):
@@ -622,7 +626,8 @@ def _experience_years(desc):
         if n >= 15:  # company boilerplate such as 'for over 20 years'
             continue
         before = desc[max(0, m.start() - 16): m.start()]
-        if YEARS_AFTER_RE.search(desc[m.end(): m.end() + 40]):
+        if YEARS_AFTER_RE.search(desc[m.end(): m.end() + 60]) and \
+                not REQUIRED_BEFORE_RE.search(desc[max(0, m.start() - 30): m.start()]):
             continue
         if YEARS_CEILING_RE.search(before):
             top = max(n, int(m.group(2) or 0))
@@ -664,15 +669,39 @@ FEMALE_RE = re.compile(r"\b(females?|lad(y|ies))\b", re.I)
 FEMALE_STATED_RE = re.compile(
     r"gender\s*[:\-–]\s*\**\s*female|females? only|only (for )?females?|"
     r"female (candidates?|applicants?) (only|preferred|are preferred)|must be (a )?female", re.I)
-ANY_GENDER_RE = re.compile(r"\bmales?\b|\bmen\b|any gender|all genders|regardless of gender|gentlem[ae]n", re.I)
+ANY_GENDER_RE = re.compile(
+    r"\bmales?\b|\bmen\b|any gender|all genders|regardless of gender|gentlem[ae]n|gender\s*[:\-–]\s*\**\s*(any|both|all)\b",
+    re.I)
+# A mention that asks for nobody: encouragement or a company's make-up ("female candidates are
+# particularly encouraged", "45% of our workforce is female", "a female-led fintech"). Read in the
+# female word's own clause only: "Female Admin Assistant (Freshers are welcome)" asks for women.
+FEMALE_NOT_ASKED_RE = re.compile(
+    r"encourag|-led\b|\bled by\b|female[- ]founded|founded by|entrepreneur|empower|\d\s*%\s*(of\b|female)|"
+    r"workforce|diversity|inclusi|equal opportunit", re.I)
+CLAUSE_END_RE = re.compile(r"[.;:!?()\[\]|\n]|\s[-–—]\s")
 GENDER_LEAD = 600  # the ad's own opening words: "We are hiring a Female Office Coordinator"
+
+
+def _clause(text, m, reach=40):
+    """The words around match m in its own clause ("(Female)", "Female Receptionist - Ladies Club"
+    splits at the dash), at most `reach` characters on each side."""
+    start = max(0, m.start() - reach)
+    for b in CLAUSE_END_RE.finditer(text, start, m.start()):
+        start = b.end()
+    end = CLAUSE_END_RE.search(text, m.end(), m.end() + reach)
+    return text[start: end.start() if end else m.end() + reach]
+
+
+def _asks_for_women(text):
+    """A mention of women in text that asks for them, not one that only encourages or describes."""
+    return any(not FEMALE_NOT_ASKED_RE.search(_clause(text, m)) for m in FEMALE_RE.finditer(text))
 
 
 def gender_restricted(title, desc):
     """True when the title or the opening of the description asks for women only."""
     title, desc = clean(title), clean(desc)
     for text in (title, desc[:GENDER_LEAD]):
-        if FEMALE_RE.search(text) and not ANY_GENDER_RE.search(text):
+        if _asks_for_women(text) and not ANY_GENDER_RE.search(text):
             return True
     m = FEMALE_STATED_RE.search(desc[:3000])
     return bool(m) and not ANY_GENDER_RE.search(desc[max(0, m.start() - 40): m.end() + 40])
@@ -684,37 +713,66 @@ def gender_restricted(title, desc):
 SELLING_DESC_RE = re.compile(
     r"tele[- ]?sales|telemarket|cold[- ]call|sales targets?|(outbound|inbound and outbound) sales|"
     r"clos(e|ing) (sales|deals)|lead generation|sales and business development|"
-    r"(support|drive|grow)\w* (the |our )?(sales|business development)(?! (manager|director|head|team|department))",
+    r"(drive|grow)\w* (the |our )?(sales|business development)(?! (manager|director|head|team|department))",
     re.I)
+# "No sales targets", "this is not a telesales role", "no cold calling": said to reassure, not to sell
+NOT_SELLING_RE = re.compile(
+    r"(\b(no|not|without|never|zero)\b(\s+(a|an|any|the|our|this|your|is|be|involved in|need to|have to))*\s*"
+    r"|\bnon[- ]?)$", re.I)
 SELLING_LEAD = 600
 
 
+def _selling_matches(text):
+    """The selling phrases in text that are not negated."""
+    return [m for m in SELLING_DESC_RE.finditer(text) if not NOT_SELLING_RE.search(text[max(0, m.start() - 30): m.start()])]
+
+
 def selling_role(desc):
-    return bool(SELLING_DESC_RE.search(clean(desc)[:SELLING_LEAD]))
+    return bool(_selling_matches(clean(desc)[:SELLING_LEAD]))
 
 
 # Data and tech lanes: a title word shared with another trade ("Automation Engineer" for PLCs,
 # "Project Coordinator" for fit-out, "Reporting Engineer" for facade inspections). In the title these
 # words decide; in the opening of the description they decide unless the title is plainly a data,
 # software or IT one ("IT Support Engineer" at a fit-out firm stays).
-DISCIPLINE_TITLE_RE = re.compile(
-    r"\bplc\b|\bscada\b|\bhmi\b|\bdcs\b|\belv\b|\bmep\b|\bbms\b|\bhvac\b|fit[- ]?out|fa[cç]ade|\bcivil\b|"
-    r"home automation|instrumentation|electro[- ]?mechanical|\bqs\b", re.I)
+# Two kinds of title word: the trade itself ("PLC Programmer", "SCADA Engineer"), which decides
+# whatever else the title says, and a sector a data or IT role can serve ("Data Analyst - Civil
+# Aviation", "IT Help Desk - MEP Company"), which decides only when the title is not plainly tech.
+TRADE_TITLE = (r"\bplc\b|\bscada\b|\bhmi\b|\bdcs\b|\belv\b|home automation|instrumentation|electro[- ]?mechanical|"
+               r"\bqs\b")
+SECTOR_TITLE = r"\bmep\b|\bbms\b|\bhvac\b|\bfit[- ]?outs?\b|\bfa[cç]ades?\b|\bcivil\b"
+DISCIPLINE_TITLE_RE = re.compile(TRADE_TITLE + "|" + SECTOR_TITLE, re.I)
+# In a description: whole words only ("profit outcomes" is not "fit out", "website engineers" not "site
+# engineer"), and not a company suffix ("ADNOC Gas plc") or civil aviation and defence.
 DISCIPLINE_DESC_RE = re.compile(
-    DISCIPLINE_TITLE_RE.pattern + r"|industrial automation|site engineer|autocad|shop drawings?", re.I)
+    r"\bplcs\b|\bplc[- ]?(programming|programmers?|panels?|logic|control\w*|based|systems?|integration|automation)\b|"
+    r"\bplc\s*(/|,|&|and)\s*(scada|hmi|dcs|vfds?)\b|\b(programming|configur\w*|troubleshoot\w*) (of )?plcs?\b|"
+    r"\bscada\b|\bhmi\b|\bdcs\b|home automation|"
+    r"instrumentation|electro[- ]?mechanical|\bqs\b|\belv\b|\bmep\b|\bbms\b|\bhvac\b|\bfit[- ]?outs?\b|"
+    r"\bfa[cç]ades?\b|\bcivil (engineer|engineering|works|construction)|industrial automation|"
+    r"\bsite engineers?\b|\bautocad\b|\bshop drawings?\b", re.I)
 PLAIN_TECH_RE = re.compile(
     r"\bdata\b|analytics|business intelligence|\bbi\b|power ?bi|machine learning|\bai\b|\bml\b|software|"
     r"developer|python|backend|devops|cloud|\bit\b|information technology|network|help ?desk|service desk|"
-    r"technical support|application support|desktop support", re.I)
+    r"technical support|application support|desktop support|\banalyst\b|\bproduct (owner|manager|analyst)\b|"
+    r"\bqa automation\b|test automation|\berp\b|\bsap\b|\bcrm\b|database|\bsql\b|"
+    r"full[- ]?stack|\bsre\b|platform engineer", re.I)
 DISCIPLINE_LEAD = 600
+TECH_DISCIPLINE_RE = re.compile(r"computer|software|information technology|\bdata\b", re.I)
 
 
 def other_discipline(title, desc=""):
     """True when a data or tech lane's title belongs to another engineering trade."""
     title = clean(title)
-    if DISCIPLINE_TITLE_RE.search(title):
+    if re.search(TRADE_TITLE, title, re.I):
         return True
-    return bool(DISCIPLINE_DESC_RE.search(clean(desc)[:DISCIPLINE_LEAD])) and not PLAIN_TECH_RE.search(title)
+    plain = PLAIN_TECH_RE.search(title)
+    if re.search(SECTOR_TITLE, title, re.I) and not plain:
+        return True
+    lead = clean(desc)[:DISCIPLINE_LEAD]
+    if GRAD_TITLE_RE.search(title) and (TECH_DISCIPLINE_RE.search(lead) or re.search(r"\bIT\b", lead)):
+        return False  # a graduate programme that lists Civil beside Computer Science takes both
+    return bool(DISCIPLINE_DESC_RE.search(lead)) and not plain
 
 
 NO_SPONSOR_RE = re.compile(
@@ -772,22 +830,27 @@ def evidence(title, desc, reason):
     elif reason == "no-sponsorship":
         m = NO_SPONSOR_RE.search(desc)
     elif reason == "gender-restricted":
-        if FEMALE_RE.search(title):
+        if _asks_for_women(title):
             return title[:200]
-        m = FEMALE_RE.search(desc[:GENDER_LEAD]) or FEMALE_STATED_RE.search(desc[:3000])
+        lead = desc[:GENDER_LEAD]
+        m = next((x for x in FEMALE_RE.finditer(lead) if not FEMALE_NOT_ASKED_RE.search(_clause(lead, x))), None) \
+            or FEMALE_STATED_RE.search(desc[:3000])
     elif reason == "sales":
-        m = SELLING_DESC_RE.search(desc[:SELLING_LEAD])
+        m = next(iter(_selling_matches(desc[:SELLING_LEAD])), None)
     elif reason == "other-discipline":
         m = DISCIPLINE_DESC_RE.search(desc[:DISCIPLINE_LEAD])
     return desc[max(0, m.start() - 80): m.end() + 80].strip() if m else ""
 
 
-# Facts cached from full descriptions are tagged with this; when any of these patterns changes,
-# cached facts are stale and those descriptions are fetched again.
-FACTS_VERSION = hashlib.sha1("\n".join(rx.pattern for rx in (
-    NAT_PREF_RE, NAT_TITLE_RE, NAT_DESC_RE, YEARS_RE, YEARS_CEILING_RE, UP_TO_RE, YEARS_AFTER_RE, NO_SPONSOR_RE,
-    OWN_VISA_RE, FRESH_RE, FRESH_NOT_RE, FEMALE_RE, FEMALE_STATED_RE, ANY_GENDER_RE, SELLING_DESC_RE,
-    DISCIPLINE_DESC_RE, PLAIN_TECH_RE)).encode("utf-8")).hexdigest()[:8]
+# Facts cached from full descriptions are tagged with this; when any of these patterns or limits
+# changes, cached facts are stale and those descriptions are fetched again.
+FACTS_VERSION = hashlib.sha1(("\n".join(rx.pattern for rx in (
+    NAT_PREF_RE, NAT_TITLE_RE, NAT_DESC_RE, YEARS_RE, YEARS_CEILING_RE, UP_TO_RE, YEARS_AFTER_RE, REQUIRED_BEFORE_RE,
+    NO_SPONSOR_RE, OWN_VISA_RE, FRESH_RE, FRESH_NOT_RE, FEMALE_RE, FEMALE_STATED_RE, ANY_GENDER_RE,
+    FEMALE_NOT_ASKED_RE, CLAUSE_END_RE, SELLING_DESC_RE, NOT_SELLING_RE, DISCIPLINE_DESC_RE, PLAIN_TECH_RE,
+    GRAD_TITLE_RE, TECH_DISCIPLINE_RE)) +
+    "\n%s %s %d %d %d %d" % (TRADE_TITLE, SECTOR_TITLE, UP_TO_MEANS_FROM, GENDER_LEAD, SELLING_LEAD, DISCIPLINE_LEAD)
+).encode("utf-8")).hexdigest()[:8]
 
 
 # ---------------------------------------------------------------- dedupe keys
@@ -811,7 +874,8 @@ COMPANY_ALIASES = {
     "dp world": "dp world",
     # one employer, several names: the group's own site and the job sites name its brands differently
     "dnata": "emirates", "dnata cargo": "emirates", "dnata travel": "emirates", "emirates skycargo": "emirates",
-    "emirates holidays": "emirates", "emirates security": "emirates",
+    "emirates holidays": "emirates", "emirates security": "emirates", "emirates airline": "emirates",
+    "emirates engineering": "emirates",
     "emirates flight training academy": "emirates",
     "adnoc logistics & services": "adnoc", "adnoc distribution": "adnoc", "adnoc gas": "adnoc",
     "adnoc drilling": "adnoc", "adnoc offshore": "adnoc", "adnoc onshore": "adnoc", "adnoc refining": "adnoc",
@@ -885,7 +949,19 @@ def employer_names(cfg):
              for e in cfg.get(kind) or []]
     names += [b.get("name") for b in cfg.get("boards") or []] + list(cfg.get("known_employers") or [])
     names += ["Amazon"] * bool(cfg.get("amazon")) + ["Emirates"] * bool(cfg.get("emirates_group"))
-    return {employer_sig(n) for n in names if n} - {""}
+    sigs = {employer_sig(n) for n in names if n} - {""}
+    # a name whose signature is a bare place word is also kept whole: see named_employer
+    return sigs | {full_name(n) for n in names if n and employer_sig(n) in PLACE_SIGS}
+
+
+def full_name(name):
+    """The key of an employer's whole name ("Dubai Holding - Careers" as "Dubai Holding")."""
+    return "full:" + norm_company(re.split(r"\s[-–—]\s", clean(name))[0])
+
+
+# Signatures that are only a place word: "Dubai Holding" signs as "dubai", "Emirates" as "emirates", and so
+# would "Dubai Global Services LLC" and "Emirates Tech Services". For these the whole name must match.
+PLACE_SIGS = {"dubai", "emirates", "abu", "sharjah", "ajman", "uae", "gulf", "arabian", "al"}
 
 
 def named_employer(job, known):
@@ -893,7 +969,12 @@ def named_employer(job, known):
     or board, or posted on a job site under a name the config knows. Never an agency."""
     if is_agency(job.get("employer")):
         return False
-    return job.get("source_type") in ("employer", "ats") or employer_sig(job.get("employer")) in known
+    if job.get("source_type") in ("employer", "ats"):
+        return True
+    sig = employer_sig(job.get("employer"))
+    if sig in PLACE_SIGS:
+        return full_name(job.get("employer")) in known
+    return sig in known
 
 
 # ---------------------------------------------------------------- scoring

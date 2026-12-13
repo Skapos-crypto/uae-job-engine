@@ -358,6 +358,14 @@ def employer_page(job):
 def has_description(job, cache):
     """Whether the posting's own words were checked: a description came with it or was read
     from its page, now or on an earlier run."""
+    # facts read under earlier patterns count too: older_facts judged the role on them
+    return described_now(job, cache) or bool(older_facts(cache, job))
+
+
+def described_now(job, cache):
+    """Whether the posting's words were judged with today's patterns: a description came with it, or its
+    page's facts are of this FACTS_VERSION. A LinkedIn page read under earlier patterns is read again
+    when there is room, and only a verdict on today's patterns is passed on to the job's other copies."""
     return bool((job.get("desc") or "").strip()) or bool(cached_facts(cache, job))
 
 
@@ -409,7 +417,7 @@ def read_linkedin_pages(candidates, seen, cache, health, limit, today_s):
     searched = health.get("jobspy:linkedin")
     if limit <= 0 or not searched:
         return
-    described = {j["key"] for j in candidates if has_description(j, cache)}
+    described = {j["key"] for j in candidates if described_now(j, cache)}
     picked, keys = [], set()
     # pages never read come first; one read under earlier patterns is read again only if there is room
     for j in sorted(candidates, key=lambda j: (older_facts(cache, j) is not None, -score(j))):
@@ -457,7 +465,8 @@ def final_checks(job, today, cache):
     if facts is None:
         facts = {"nat": nationals(job["title"], desc), "yrs": min_years(desc), "top": years_top(desc),
                  "ns": bool(NO_SPONSOR_RE.search(desc)), "ov": bool(OWN_VISA_RE.search(desc)),
-                 "fr": fresh_ok(desc), "tx": text_verdict(job["family"], job["title"], desc)}
+                 "fr": fresh_ok(desc), "tx": text_verdict(job["family"], job["title"], desc),
+                 "trk": track_of(job["family"])}  # selling and trade words are judged per list
         if job.get("_level"):  # LinkedIn's own seniority label, read from the job page
             facts["lvl"] = job["_level"]
         if job.get("_detail_location"):
@@ -492,7 +501,8 @@ def final_checks(job, today, cache):
         return too_many
     if facts.get("ns"):
         return "no-sponsorship"
-    if facts.get("tx"):
+    # a verdict cached for the other list is not today's, except the gender one, which both lists share
+    if facts.get("tx") and (facts["tx"] == GENDER or facts.get("trk", track_of(job["family"])) == track_of(job["family"])):
         return facts["tx"]
     posted = job.get("posted")
     age = (today - posted).days if posted else None
@@ -524,7 +534,12 @@ def recheck(r, today, cache=None):
     if family is None or nationals(r["title"], "") == "only" or years_too_many(family, r.get("min_years"), named):
         return False
     words = r.get("snippet") or ""  # the opening of the description, all a record keeps of it
-    if text_verdict(family, r["title"], words):
+    # A record written since 13 December 2026 (it has max_years) was judged on its whole description,
+    # its site's level label and the page's facts when it was read: the snippet (280 characters) and
+    # this run's cache cannot judge it again, and doing so flipped marks and verdicts from run to run.
+    # An older record had none of these checks, so the snippet is all there is.
+    legacy = "max_years" not in r
+    if legacy and text_verdict(family, r["title"], words):
         return False
     posted = datetime.strptime(r["posted"], "%Y-%m-%d").date() if r.get("posted") else None
     age = (today - posted).days if posted else None
@@ -537,9 +552,9 @@ def recheck(r, today, cache=None):
     top = r.get("max_years") or years_top(words)
     if newcomer_years(r.get("min_years"), top) and "entry_level" not in flags:
         flags.append("entry_level")  # a row kept before this mark existed: its years are on record
-    elif r.get("min_years") is not None and not newcomer_years(r["min_years"], top) and not fresh_ok(words):
+    elif legacy and r.get("min_years") is not None and not newcomer_years(r["min_years"], top) and not fresh_ok(words):
         flags = [f for f in flags if f != "entry_level"]  # "1 to 3 years": marked before ranges were read
-    if "unverified" in r.get("flags", []) or (not words.strip() and not (cache or {}).get(detail_key(r))):
+    if "unverified" in r.get("flags", []) or (legacy and not words.strip() and not (cache or {}).get(detail_key(r))):
         flags.append("unverified")  # nobody read the posting's own words
     r.update(family=family, cv=cv, seniority=level, age_days=age, flags=flags, track=track_of(family),
              is_new=r["first_seen"] == str(today), named_employer=named)
@@ -549,8 +564,9 @@ def recheck(r, today, cache=None):
 
 
 def day_of(r):
-    """The date a row is ordered by: its posting date, or the day it was first seen when it has none."""
-    return r.get("posted") or r["first_seen"]
+    """The date a row is ordered by: its posting date, or the day it was first seen when it has none. A
+    row a PC read before this list took it in was seen on the day of that read (its last_seen)."""
+    return r.get("posted") or min(r["first_seen"], r.get("last_seen") or r["first_seen"])
 
 
 def within_day(r):
@@ -569,36 +585,121 @@ def newest_first(rows):
 def merge_pc(records, seen, judged_out, cache, health, today):
     """Adds the roles a PC read (data/pc_roles.json, written by tools/workday_from_pc.py) to the list,
     as rows of their own sources. A read older than PC_FRESH_DAYS is not merged: its rows stay only as
-    long as any row whose source did not run (KEEP_DAYS after they were last seen). Returns how many
-    were added."""
-    have, added, today_s = {r["key"] for r in records}, 0, str(today)
-    for name, part in sorted(load_json(PC_FILE, {}).items()):
-        read = (part or {}).get("read") or ""
+    long as any row whose source did not run (KEEP_DAYS after they were last seen). A job the list has
+    already takes the employer's own copy from the PC, as the dedupe of this run's postings does. A
+    damaged file, part or row is reported in health.json and skipped: the file comes from outside this
+    run and must never stop it. Returns (rows added, the sources a fresh PC read covered, each with the
+    day of that read: {"workday:<employer>": "YYYY-MM-DD"} for each employer that answered it, so a role
+    of theirs last seen by that day and missing from the read is known to have closed)."""
+    try:
+        parts = load_json(PC_FILE, {})
+    except (OSError, ValueError) as e:
+        health["pc"] = {"ok": False, "fetched": 0, "error": "data/%s unreadable: %s" % (PC_FILE, str(e)[:120])}
+        return 0, {}
+    if not isinstance(parts, dict):
+        health["pc"] = {"ok": False, "fetched": 0, "error": "data/%s is not a JSON object" % PC_FILE}
+        return 0, {}
+    by_key, added, covered, today_s = {r["key"]: r for r in records}, 0, {}, str(today)
+    # the employer's own copies first (Workday), then the job site's (Bayt)
+    for name, part in sorted(parts.items(), key=lambda kv: (kv[0] != "workday", kv[0])):
         try:
+            read = str(part.get("read") or "")
             read_day = datetime.strptime(read[:10], "%Y-%m-%d").date()
-        except ValueError:
+            rows = [x for x in part.get("jobs") or [] if isinstance(x, dict)]
+            answered = [a for a in part.get("answered") or [] if isinstance(a, str)]
+        except (AttributeError, TypeError, ValueError) as e:
+            health["pc:%s" % name] = {"ok": False, "fetched": 0, "error": "unreadable part: %s" % str(e)[:120]}
             continue
-        rows = part.get("jobs") or []
         fresh = (today - read_day).days <= PC_FRESH_DAYS
         entry = {"ok": fresh, "fetched": len(rows), "meta": {"read": read}}
         if not fresh:
             entry["error"] = "last read from the PC on %s" % read
         health["pc:%s" % name] = entry
-        for r in rows if fresh else []:
-            r = dict(r, key=job_key(r["employer"], r["title"]))
-            if r["key"] in have or r["key"] in judged_out:
-                continue
-            r["first_seen"] = seen.get(r["key"], {}).get("first_seen", today_s)  # new the day it joins this list
-            r["last_seen"] = str(read_day)
-            if not recheck(r, today, cache):
+        if not fresh:
+            continue
+        for a in answered:
+            covered["%s:%s" % (name, a)] = max(covered.get("%s:%s" % (name, a), ""), str(read_day))
+        for row in rows:
+            try:
+                check_pc_row(row)
+                r = dict(row, key=job_key(row["employer"], row["title"]))
+                if (health.get(r["source"]) or {}).get("ok") or r["key"] in judged_out:
+                    continue  # this run read that source itself, or judged the job out
+                if r["key"] in by_key:
+                    adopt_pc_copy(by_key[r["key"]], r, today)
+                    continue
+                r["first_seen"] = seen.get(r["key"], {}).get("first_seen", today_s)  # new the day it joins this list
+                r["last_seen"] = str(read_day)
+                if not recheck(r, today, cache):
+                    continue
+            except (AttributeError, KeyError, TypeError, ValueError):
+                entry["skipped"] = entry.get("skipped", 0) + 1
                 continue
             r.setdefault("apply_url", "")
-            seen[r["key"]] = {"first_seen": r["first_seen"], "last_seen": today_s, "title": r["title"],
+            # a row without a date is ordered by the day it was first seen: for later runs that is the
+            # day of the PC's first read of it, not the day it joined this list (still marked new that day)
+            first = r["first_seen"] if r.get("posted") else min(r["first_seen"], str(read_day))
+            seen[r["key"]] = {"first_seen": first, "last_seen": today_s, "title": r["title"],
                               "employer": r["employer"]}
             records.append(r)
-            have.add(r["key"])
+            by_key[r["key"]] = r
             added += 1
-    return added
+    return added, covered
+
+
+def source_read(r, pc_covered, health):
+    """Whether a carried row's source was read today, by this run or by a fresh PC read, so that a role
+    it no longer lists has closed. A PC read says so only of the roles last seen by the day of that read:
+    one this list saw after it is not closed by it."""
+    return pc_covered.get(r["source"], "") >= r["last_seen"] or bool((health.get(r["source"]) or {}).get("ok"))
+
+
+def check_pc_row(row):
+    """Raises ValueError (or TypeError) unless a row of data/pc_roles.json has what this run later reads
+    from a record unchecked. tools/workday_from_pc.py writes its rows through to_record, so a row that
+    fails here was damaged on the way, and taking it would stop this run (table_row) or a later one (the
+    recheck of a carried row)."""
+    for field in ("title", "employer", "url", "source", "source_type"):
+        if not isinstance(row.get(field), str) or not row[field].strip():
+            raise ValueError("no %s" % field)
+    for field in ("city", "location"):
+        if not isinstance(row.get(field), str):
+            raise ValueError("no %s" % field)
+    if "posted" not in row:
+        raise ValueError("no posted")
+    if row["posted"] is not None:
+        datetime.strptime(row["posted"], "%Y-%m-%d")  # not a date: TypeError or ValueError
+    for field in ("min_years", "max_years"):
+        if row.get(field) is not None and (isinstance(row[field], bool) or not isinstance(row[field], int)):
+            raise ValueError("%s is not a number" % field)
+    for field in ("flags", "seen_on"):
+        if not isinstance(row.get(field) or [], list):
+            raise ValueError("%s is not a list" % field)
+    for field in ("snippet", "sector"):
+        if not isinstance(row.get(field) or "", str):
+            raise ValueError("%s is not text" % field)
+
+
+def adopt_pc_copy(old, r, today):
+    """A PC row whose job the list already has. The employer's own copy (Workday) wins over a job
+    site's, as in the dedupe of this run's postings, and when nobody read the listed copy's words, the
+    PC's reading of the employer's page takes their place."""
+    old["seen_on"] = sorted(set(old.get("seen_on") or [old["source"]]) | {r["source"]})
+    if SOURCE_RANK.get(r.get("source_type"), 9) >= SOURCE_RANK.get(old.get("source_type"), 9):
+        return
+    for field in ("url", "source", "source_type", "sector", "employer"):
+        if r.get(field):
+            old[field] = r[field]
+    old["apply_url"] = ""
+    if r.get("posted") and (not old.get("posted") or r["posted"] < old["posted"]):
+        old["posted"] = r["posted"]
+        old["age_days"] = (today - datetime.strptime(r["posted"], "%Y-%m-%d").date()).days
+    if "unverified" in (old.get("flags") or []) and "unverified" not in (r.get("flags") or []):
+        for field in ("min_years", "max_years", "snippet"):
+            old[field] = r.get(field)
+        old["flags"] = list(r.get("flags") or [])
+    old["named_employer"] = named_employer(old, known())
+    old["score"] = score(old)
 
 
 def query_yield(raw, candidates, accepted, merged, health):
@@ -923,7 +1024,7 @@ def table_row(i, r, today):
         notes.append("last seen %d days ago" % unseen)
     return "| %d | %s | [%s](%s) | %s | %s | %s | %s | %s | %s |" % (
         i, "🆕" if r["is_new"] else "", md_escape(r["title"]), r["url"], md_escape(r["employer"]),
-        r["city"], FAMILY_LABEL.get(r["family"], r["family"]), r["posted"] or "seen %s" % r["first_seen"],
+        r["city"], FAMILY_LABEL.get(r["family"], r["family"]), r["posted"] or "seen %s" % day_of(r),
         found_on(r), "; ".join(notes))
 
 
@@ -973,7 +1074,7 @@ def main():
             entry["why"] = evidence(j["title"], j.get("desc"), reason) or facts.get("w", "")
             if entry["why"] and facts and j.get("_fresh_detail"):
                 facts["w"] = entry["why"]  # kept with the page's facts, for the runs that use the cache
-            if has_description(j, cache):
+            if described_now(j, cache):
                 verdicts.setdefault(j["key"], entry)
         if j.get("_why"):
             entry["why"] = j["_why"]
@@ -1011,7 +1112,8 @@ def main():
         if j.get("posted") and (not m.get("posted") or j["posted"] < m["posted"]):
             m["posted"] = j["posted"]
         if not (m.get("desc") or "").strip() and (j.get("desc") or "").strip():
-            m.update(desc=j["desc"], min_years=j.get("min_years"))  # the snippet and facts of the one with words
+            # the snippet and facts of the one with words
+            m.update(desc=j["desc"], min_years=j.get("min_years"), max_years=j.get("max_years"))
         m["flags"] = m.get("flags", []) + [f for f in j.get("flags", []) if f not in m.get("flags", [])]
         if j.get("url_direct") and not m.get("url_direct"):
             m["url_direct"] = j["url_direct"]
@@ -1036,7 +1138,7 @@ def main():
     # today's searches no longer return, since those show only the newest postings of three days. Not
     # kept: a role its employer's own site stopped listing (it closed), one this run looked at and
     # rejected, and one that no longer passes today's rules.
-    from_pc = merge_pc(records, seen, judged_out, cache, health, today)
+    from_pc, pc_covered = merge_pc(records, seen, judged_out, cache, health, today)
     last = load_json("latest.json", {})
     previous = last.get("jobs", [])
     have = {r["key"] for r in records}
@@ -1045,9 +1147,9 @@ def main():
         r["key"] = job_key(r["employer"], r["title"])  # records saved under an older key
         if r["key"] in have or r["key"] in judged_out:
             continue
-        src_ok = any(h.get("ok") for sid, h in health.items() if sid == r["source"])
         recent = (today - datetime.strptime(r["last_seen"], "%Y-%m-%d").date()).days <= KEEP_DAYS
-        if recent and (not src_ok or r["source_type"] in AGGREGATOR_TYPES) and recheck(r, today, cache):
+        if recent and (not source_read(r, pc_covered, health) or r["source_type"] in AGGREGATOR_TYPES) \
+                and recheck(r, today, cache):
             r.setdefault("apply_url", "")
             records.append(r)
             have.add(r["key"])

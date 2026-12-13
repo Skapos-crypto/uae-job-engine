@@ -15,12 +15,15 @@ title, employer, link, source, lane and dates from latest.json, so the log still
 came from after it has left the list.
 
 The log is %s unless --log or the UAE_JOBS_LOG environment variable
-names another file. Start it from tools/applications_template.csv or let `add` create it. Nothing
-here sends anything: no application, no email. Keep the log out of this repository (.gitignore
-lists applications.csv in case it is ever saved inside the checkout).
+names another file. Let `add` create it there, or copy tools/applications_template.csv there first:
+never fill in the template itself, which is part of this repository. It opens in Excel; a copy saved
+by Excel (with or without "UTF-8") still loads. Nothing here sends anything: no application, no
+email. Keep the log out of this repository (.gitignore lists applications.csv in case it is ever
+saved inside the checkout).
 """
 import argparse
 import csv
+import io
 import json
 import os
 import sys
@@ -54,13 +57,19 @@ def load_latest(where):
 def load_log(path):
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8", newline="") as fh:
-        return [dict({f: "" for f in FIELDS}, **row) for row in csv.DictReader(fh)]
+    raw = open(path, "rb").read()
+    try:
+        text = raw.decode("utf-8-sig")  # Excel's "CSV UTF-8" starts the file with a byte-order mark
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # Excel's plain "CSV" on Windows
+    # a cell to the right of the last column (a note typed in Excel) has no header: DictReader keys it None
+    return [dict({f: "" for f in FIELDS}, **{k: v for k, v in row.items() if isinstance(k, str)})
+            for row in csv.DictReader(io.StringIO(text, newline=""))]
 
 
 def save_log(path, rows):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="") as fh:
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:  # the mark tells Excel it is UTF-8
         writer = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)

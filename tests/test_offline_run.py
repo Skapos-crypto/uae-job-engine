@@ -928,12 +928,103 @@ def main():
         senior_ba = old_ad("BA - Product Owner", "product", days=1, desc="A Business Analyst / Product Owner with up "
                            "to 10 years of experience bridging strategy and delivery.")
         assert run.final_checks(senior_ba, TODAY, {}) == "3+ years"
-        # a carried row takes today's rules from the words its record kept
-        carried_f = dict(officer, title="Office Admin", employer="Creek Trading", snippet="WE ARE HIRING - FEMALE OFFICE ASSISTANT")
+        # a carried row written before 13 December (no max_years) takes today's rules from the words its
+        # record kept; one written since was judged on its whole description, its site's label and its
+        # page's facts, and the 280-character snippet does not judge it again
+        def legacy(**kw):
+            return {k: v for k, v in dict(officer, **kw).items() if k != "max_years"}
+        carried_f = legacy(title="Office Admin", employer="Creek Trading", snippet="WE ARE HIRING - FEMALE OFFICE ASSISTANT")
         assert not run.recheck(carried_f, TODAY)
-        carried_r = dict(officer, title="Project Coordinator", employer="Creek Co", family="business", track="core",
-                         min_years=1, flags=["entry_level"], snippet="1 to 3 years of UAE experience as a Site Coordinator.")
+        carried_r = legacy(title="Project Coordinator", employer="Creek Co", family="business", track="core",
+                           min_years=1, flags=["entry_level"], snippet="1 to 3 years of UAE experience as a Site Coordinator.")
         assert run.recheck(carried_r, TODAY) and "entry_level" not in carried_r["flags"], carried_r
+        judged = dict(officer, title="Office Admin", employer="Creek Trading", max_years=None,
+                      snippet="Female customers visit our showroom daily; the role is open to all applicants.")
+        assert run.recheck(judged, TODAY), judged
+        labelled = dict(officer, title="Junior Data Analyst", employer="Gulf Data", family="data_analyst", track="core",
+                        min_years=2, max_years=5, flags=["entry_level"], snippet="")  # Bayt said Entry Level
+        assert run.recheck(labelled, TODAY) and "entry_level" in labelled["flags"], labelled
+        unread_ok = dict(officer, title="SAP Solutions Analyst", employer="Accenture", family="analyst", track="core",
+                         source="workday:Accenture", source_type="employer", max_years=None, flags=[], snippet="")
+        assert run.recheck(unread_ok, TODAY, {}) and "unverified" not in unread_ok["flags"], unread_ok
+
+        # the PC merge after the review: a damaged file never stops the run; the employer's own copy wins
+        # over a job site's; the employers that answered a fresh read are reported; a row without a date
+        # is ordered by the day the PC read it
+        pc_path = os.path.join(run.DATA, run.PC_FILE)
+        for damaged in ("{not json", "[]", json.dumps({"workday": ["x"]}), json.dumps({"workday": {"read": 5}})):
+            with open(pc_path, "w", encoding="utf-8") as fh:
+                fh.write(damaged)
+            h = {}
+            assert run.merge_pc([], {}, set(), {}, h, TODAY) == (0, {}), damaged
+            assert any(not v.get("ok") for v in h.values()), (damaged, h)
+        workday_row = dict(officer, title="Junior Data Analyst", employer="Acme Holdings", source="workday:Acme",
+                           source_type="employer", seen_on=["workday:Acme"], family="data_analyst", cv="Data_Analyst",
+                           track="core", posted="2026-11-08", flags=[], min_years=0, max_years=1,
+                           snippet="0-1 years of SQL.", url="https://acme.example/job/7", named_employer=True)
+        listed = dict(workday_row, source="jobspy:linkedin", source_type="linkedin", seen_on=["jobspy:linkedin"],
+                      url="https://www.linkedin.com/jobs/view/77", flags=["unverified"], min_years=None,
+                      max_years=None, snippet="", employer="Acme", posted=str(TODAY), age_days=0)
+        listed["key"] = util.job_key(listed["employer"], listed["title"])
+        bayt_copy = dict(workday_row, source="jobspy:bayt", source_type="bayt", url="https://www.bayt.com/x/")
+        undated = dict(workday_row, title="Operations Coordinator", employer="Palm Freight", source="jobspy:bayt",
+                       source_type="bayt", family="operations", track="wide", posted=None, min_years=None,
+                       max_years=None, url="https://www.bayt.com/y/", named_employer=False)
+        broken = {"title": "No Employer Here"}
+        no_city = {k: v for k, v in dict(bayt_copy, title="Customer Service Agent", employer="Palm Freight").items()
+                   if k != "city"}  # table_row would stop the run on it
+        bad_date = dict(workday_row, title="SAP Solutions Analyst", posted="1 day ago")  # a later recheck would
+        with open(pc_path, "w", encoding="utf-8") as fh:
+            json.dump({"bayt": {"read": "2026-11-08 12:20", "jobs": [bayt_copy, undated, broken, no_city]},
+                       "workday": {"read": "2026-11-09 12:20", "jobs": [workday_row, bad_date],
+                                   "answered": ["Acme", "Zeta"]}}, fh)
+        recs, h, pc_seen = [listed], {}, {}
+        added, covered = run.merge_pc(recs, pc_seen, set(), {}, h, TODAY)
+        assert covered == {"workday:Acme": "2026-11-09", "workday:Zeta": "2026-11-09"}, covered
+        assert h["pc:workday"].get("skipped") == 1 and h["pc:bayt"].get("skipped") == 2, h
+        # the employer's earlier date moves the row's age with it
+        assert listed["posted"] == "2026-11-08" and listed["age_days"] == (TODAY - date(2026, 11, 8)).days, listed
+        assert added == 1 and len(recs) == 2, recs  # the job itself once; the undated Bayt row added
+        assert listed["source"] == "workday:Acme" and listed["url"] == "https://acme.example/job/7", listed
+        assert listed["seen_on"] == ["jobspy:bayt", "jobspy:linkedin", "workday:Acme"], listed["seen_on"]
+        assert "unverified" not in listed["flags"] and listed["min_years"] == 0, listed  # the PC read the page
+        assert h["pc:bayt"]["ok"], h
+        row = [r for r in recs if r["title"] == "Operations Coordinator"][0]
+        assert row["first_seen"] == str(TODAY) and run.day_of(row) == "2026-11-08", (row["first_seen"], run.day_of(row))
+        assert "| seen 2026-11-08 |" in run.table_row(1, row, TODAY) and row["is_new"]
+        # later runs keep that day after the PC reads the row again: seen.json has it as first seen
+        assert pc_seen[row["key"]]["first_seen"] == "2026-11-08", pc_seen[row["key"]]
+        # a fresh PC read closes only the roles last seen by the day of the read
+        gone = {"source": "workday:Acme", "last_seen": "2026-11-09"}
+        assert run.source_read(gone, covered, {}) and run.source_read(dict(gone, last_seen="2026-11-01"), covered, {})
+        assert not run.source_read(dict(gone, last_seen="2026-11-10"), covered, {})  # seen after the read
+        assert not run.source_read(dict(gone, source="workday:Other"), covered, {})
+        assert run.source_read(dict(gone, source="workday:Other"), covered, {"workday:Other": {"ok": True}})
+        # a role this run read itself is not added again from the PC; the Bayt copy only joins its seen_on
+        own = dict(workday_row, key=util.job_key(workday_row["employer"], workday_row["title"]), seen_on=["workday:Acme"])
+        added, _ = run.merge_pc([own], {}, set(), {}, {"workday:Acme": {"ok": True}}, TODAY)
+        assert added == 1 and own["seen_on"] == ["jobspy:bayt", "workday:Acme"], (added, own["seen_on"])
+        os.remove(pc_path)
+
+        # a LinkedIn page read under earlier patterns still counts as read, but is read again when there is
+        # room, and its verdict is not passed on to the job's other copies
+        li = {"title": "Junior Data Analyst", "employer": "Acme", "desc": "", "_detail": ("linkedin", "77"),
+              "url": "https://www.linkedin.com/jobs/view/77"}
+        old_facts = {run.detail_key(li): {"v": "old", "nat": None}}
+        assert run.has_description(li, old_facts) and not run.described_now(li, old_facts)
+        assert run.described_now(li, {run.detail_key(li): {"v": util.FACTS_VERSION, "nat": None}})
+        # a verdict cached for the other list does not apply, except the gender one
+        def employer_job(title, family):
+            return {"title": title, "employer": "Acme", "family": family, "seniority": "junior", "location": "Dubai, UAE",
+                    "source": "oracle:Acme", "source_type": "employer", "posted": TODAY, "desc": "",
+                    "url": "https://acme.example/%s" % family, "_detail": ("oracle", "x")}
+        da = employer_job("Junior Data Analyst", "data_analyst")
+        facts = {"nat": None, "yrs": None, "top": None, "ns": False, "ov": False, "fr": False, "d": str(TODAY),
+                 "v": util.FACTS_VERSION}
+        assert run.final_checks(da, TODAY, {run.detail_key(da): dict(facts, tx="sales", trk="wide")}) is None
+        da = employer_job("Junior Data Analyst", "data_analyst")
+        assert run.final_checks(da, TODAY, {run.detail_key(da): dict(facts, tx="gender-restricted", trk="wide")}) == \
+            "gender-restricted"
         # a host that refused three times: the sources not asked are "not run", not failures, and keep
         # their streak as it was
         def left_alone():

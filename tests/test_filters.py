@@ -560,7 +560,98 @@ def main():
     assert rank("Customer Service Agent", "customer", named_employer=True) == rank("Customer Service Agent", "customer") + 1.0
     assert rank("Data Analyst", "data_analyst", named_employer=True) == rank("Data Analyst", "data_analyst")
     assert rank("Data Analyst", "data_analyst", flags=["unverified"]) == rank("Data Analyst", "data_analyst") - 1.5
-    print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121 + 65))
+    # 13 December 2026, after the review of the day's changes
+    # years: an experience requirement after a programme word still counts; a programme timeline does not
+    for text in ("Become a manager in 5–8 years of programme completion Gain hands-on experience in operations.",
+                 "Gain experience over 3 years of the programme.", "Move to a full role 1 year after completing the programme.",
+                 "Rotations end 2 years after graduating.", "No experience needed. 2 years after graduation you rotate."):
+        assert min_years(text) is None, (text, min_years(text))
+    assert min_years("Minimum 2 years of graduate experience in finance") == 2
+    for text, years in (("3+ years of programming experience in Python or Java", 3),
+                        ("Minimum 3 years of programming experience with C#", 3),
+                        ("5+ years of program management experience", 5),
+                        ("2-4 years of training experience", 2),
+                        ("Experience: Minimum 3 years after graduation", 3),
+                        ("Required experience: 3 years from graduation", 3),
+                        ("Minimum 1 year of training experience in customer service", 1),
+                        ("Prepares graduates for a General Manager role within 5 to 8 years of programme "
+                         "completion. Experience in hospitality helps.", None)):
+        assert min_years(text) == years, (text, min_years(text), years)
+    # gender: encouragement and company make-up ask for nobody
+    for text in ("We strongly encourage female candidates and UAE nationals to apply.",
+                 "Fresh graduates are welcome. Egyptian female candidates are particularly encouraged.",
+                 "45% of our workforce is female and we are growing fast.",
+                 "Gender: Any. Female returners are welcome too.",
+                 "A female-led fintech is hiring a junior data analyst."):
+        assert not gender_restricted("Customer Service Agent", text), text
+    assert gender_restricted("Customer Service Agent", "We are hiring a Female Office Coordinator for our clinic.")
+    assert gender_restricted("Female Receptionist", "")
+    # only the female word's own clause can say it asks for nobody
+    for title, text in (("Female Admin Assistant (Freshers are welcome)", ""),
+                        ("Receptionist", "We need a female receptionist to welcome guests at our clinic."),
+                        ("Receptionist", "Female receptionist for a newly founded dental clinic."),
+                        ("Customer Service Executive (Female) - Ladies Club", ""),
+                        ("Female Receptionist - Ladies Club", ""),
+                        ("Front Desk", "Female front desk officer, 0% commission, fixed salary."),
+                        ("Admin Assistant", "Female Returners Programme: admin assistants.")):
+        assert gender_restricted(title, text), (title, text)
+    assert evidence("Sales Coordinator", "Fresh graduates welcome. We encourage female applicants. " + "x" * 150 +
+                    " Gender: Female only.", "gender-restricted").endswith("Gender: Female only.")
+    # selling: reassurance and sales support are not selling
+    for text in ("No sales targets: you answer our customers' calls and emails.",
+                 "This is not a telesales role.", "No cold calling, only inbound service calls.",
+                 "Supporting sales administration: quotations, filing, data entry.",
+                 "Support sales and operations teams with order processing."):
+        assert not selling_role(text), text
+    for text in ("Outbound sales calls to new customers every day.", "Meet monthly sales targets.",
+                 "No experience, telesales agents needed for our call centre.",
+                 "No experience? No problem! Telesales agents needed.",
+                 "Non-commission telesales role with a fixed salary."):
+        assert selling_role(text), text
+    for text in ("You will not be cold calling anyone.", "A non-telesales role: inbound service only.",
+                 "There are no outbound sales in this role."):
+        assert not selling_role(text), text
+    assert "sales targets" in evidence("Customer Service Agent", "No cold calling required. " + "x" * 120 +
+                                       " Meet monthly sales targets.", "sales")
+    # trades: a sector a data or IT role serves is not a trade; a trade title still is
+    for title, text in (("Data Analyst - Civil Aviation", ""), ("IT Support Officer - Civil Defence", ""),
+                        ("IT Help Desk Technician - MEP Company", ""),
+                        ("Graduate Development Programme", "We take graduates in Civil, Mechanical and Electrical "
+                                                           "Engineering and Computer Science."),
+                        ("Business Analyst", "Help us improve profit outcomes across the group."),
+                        ("Business Analyst", "Join our website engineers to ship features."),
+                        ("Business Analyst", "ADNOC Gas plc is hiring a business analyst."),
+                        ("Product Owner", "A product owner for our fit-out marketplace app.")):
+        assert not other_discipline(title, text), (title, text)
+    for title, text in (("SCADA Developer", ""), ("PLC Programmer", ""), ("Project Coordinator - MEP", ""),
+                        ("Automation Engineer", "PLC programming and SCADA screens for water plants."),
+                        ("Project Coordinator", "Coordinate fit-out works on site."),
+                        # bare "programmer" and QA are not plainly tech; ELV is a trade
+                        ("CAD/CAM Draftsman/Programmer", "Shop drawings for joinery and CNC machines."),
+                        ("QA Engineer - MEP", ""), ("Quality Assurance Engineer (MEP)", ""), ("QA Engineer (Civil)", ""),
+                        ("BMS Programmer", ""), ("HVAC Controls Programmer", ""), ("ELV Network Engineer", ""),
+                        ("ELV IT Engineer", ""),
+                        # a graduate title is exempt only when the programme also names a tech discipline
+                        ("Graduate Engineer", "Join our MEP contracting team. It is a great place to start."),
+                        ("Graduate Piping Engineer", "AutoCAD and shop drawings for piping layouts."),
+                        # PLC wording as automation ads use it
+                        ("Automation Engineer", "PLC controlled automation of packing lines."),
+                        ("Automation Engineer", "PLC-based control systems for factories."),
+                        ("Systems Engineer", "PLC systems integration for utilities."),
+                        ("Automation Engineer", "Programming of PLC and VFD panels.")):
+        assert other_discipline(title, text), (title, text)
+    for title, text in (("QA Automation Engineer", "Selenium tests for our fit-out marketplace."),
+                        ("Graduate Trainee", "We hire graduates in IT, Civil and Mechanical Engineering.")):
+        assert not other_discipline(title, text), (title, text)
+    # named employers: a firm that only shares a place word with a configured name is not one
+    cfg = {"avature": [{"name": "Dubai Holding"}], "emirates_group": True, "known_employers": ["Etihad Airways"]}
+    known = employer_names(cfg)
+    for employer, named in (("Dubai Holding", True), ("Emirates", True), ("The Emirates Group", True),
+                            ("Dubai Global Services LLC", False), ("Emirates Tech Services FZ LLC", False),
+                            ("Etihad", True), ("Emirates Airline", True), ("Emirates Engineering", True),
+                            ("Emirates - Dubai", True), ("Dubai Holding - Careers", True)):
+        assert named_employer({"employer": employer, "source_type": "indeed"}, known) is named, employer
+    print("all %d filter cases pass" % (len(KEEP) + len(DROP) + 121 + 65 + 33 + 41))
 
 
 if __name__ == "__main__":

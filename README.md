@@ -94,18 +94,24 @@ A full run takes up to a quarter of an hour (most of it the slow LinkedIn page r
 
 **Workday and Bayt from a PC.** Since 16 November 2026 Workday answers "too many requests" to the servers GitHub runs this collector on, at the first request of every run, while it answers a home connection; Bayt answered 403 to every search from those servers (10-13 November) and answers a home connection too. The collector records the refusal and doesn't route around it: no proxy, no other network, no changed headers. Instead, [`tools/workday_from_pc.py`](tools/workday_from_pc.py) lets the repository's owner read both from their own PC with the same filters: Workday with the same client, the same User-Agent and one request every 2 seconds, and the four Bayt searches listed under `pc_bayt` in [`config/search.yaml`](config/search.yaml), 8 to 15 seconds apart, without the date filter that Bayt's robots.txt disallows. Bayt's result cards state the years of experience and the career level, and the filters use those. With `--publish` it first brings its checkout up to date with `origin/main` (so it always reads with the newest filters), then commits three files, `data/latest_workday.md`, `data/latest_bayt.md` and `data/pc_roles.json`, and pushes them (that push doesn't start a run); a git step that fails is tried again. The next run merges the roles in `pc_roles.json` into `latest.json` and `latest.md` as rows of their own sources, new on the day they join the list, as long as the PC's read is at most 3 days old (`PC_FRESH_DAYS`); after that they age out like any row whose source didn't run, and `pc:workday` or `pc:bayt` shows as failing in the status panel. On a day when the collector's own run did read Workday, the script asks Workday nothing. It runs only on days that PC is on, so a file can be a day or two old: its first lines say when it was read.
 
-To run it by itself on Windows, register a scheduled task once, in PowerShell, from a checkout kept only for this job (set the three values in the first line; it runs at every log-on and daily at 1:00 PM, and catches up after a day the PC was off):
+To run it by itself on Windows, use ONE scheduled task with ONE daily trigger. First look for one that already runs the script, and keep it if there is one (a second task would read Workday twice and run Bayt's searches twice, past the 30 a day):
 
 ```powershell
-$repo = "C:\path\to\uae-job-engine-pc"; $name = "Your Name"; $email = "you@example.com"
-$action = New-ScheduledTaskAction -Execute (Get-Command pythonw.exe).Source -WorkingDirectory $repo -Argument "`"$repo\tools\workday_from_pc.py`" --publish --author-name `"$name`" --author-email `"$email`" --log `"$repo\.workday-state\pc.log`""
-$triggers = @((New-ScheduledTaskTrigger -Daily -At 1:00PM), (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME))
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew
-New-Item -ItemType Directory -Force "$repo\.workday-state" | Out-Null
-Register-ScheduledTask -TaskName "uae-job-engine PC collector" -Action $action -Trigger $triggers -Settings $settings -Force
+Get-ScheduledTask | Where-Object { $_.Actions.Arguments -like "*workday_from_pc*" } | Format-List TaskName, State, @{n="Args";e={$_.Actions.Arguments}}
 ```
 
-Check it with `Start-ScheduledTask "uae-job-engine PC collector"` and read `.workday-state\pc.log`.
+If there is none, register it once, from a checkout kept only for this job (set the four values in the first line). `$py` is the `pythonw.exe` of the Python environment that has `requirements.txt` installed (a venv's `Scripts\pythonw.exe`), not whatever `pythonw.exe` is on PATH. The repository is public, so commit with your GitHub no-reply address, never a personal one. "Start when available" catches up after a day the PC was off, so no log-on trigger is needed:
+
+```powershell
+$repo = "C:\path\to\uae-job-engine-pc"; $py = "C:\path\to\venv\Scripts\pythonw.exe"; $name = "<github-user>"; $email = "<id>+<github-user>@users.noreply.github.com"
+$action = New-ScheduledTaskAction -Execute $py -WorkingDirectory $repo -Argument "`"$repo\tools\workday_from_pc.py`" --publish --author-name `"$name`" --author-email `"$email`" --state `"$repo\.workday-state`" --log `"$repo\.workday-state\pc.log`""
+$trigger = New-ScheduledTaskTrigger -Daily -At 12:10PM
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30) -MultipleInstances IgnoreNew
+New-Item -ItemType Directory -Force "$repo\.workday-state" | Out-Null
+Register-ScheduledTask -TaskName "Workday roles to GitHub" -Action $action -Trigger $trigger -Settings $settings -Force
+```
+
+Check it with `Start-ScheduledTask "Workday roles to GitHub"` and read `.workday-state\pc.log`. Bayt is asked at most once a day whatever starts the task (`--force` asks again, `--no-bayt` leaves it out), and a run whose push failed has its commit put back on top and pushed by the next run.
 
 **Other job boards, checked 30 November 2026.** GulfTalent (Cloudflare) and Dubizzle (Imperva) answer a plain request with a bot check, and Naukrigulf doesn't answer one at all: the collector doesn't get past a bot check, so they aren't read. Talent.com and Careerjet disallow their search pages in robots.txt, SmartRecruiters disallows its API, and JobSpy's Glassdoor reader doesn't cover the UAE.
 
@@ -208,7 +214,7 @@ Local runs write to `data/`. Don't commit that: let the Actions run own `data/` 
 
 ## Tracking what you applied to
 
-[`tools/applications.py`](tools/applications.py) keeps a private log on your own PC, outside this repository: which roles you applied to, with which CV and by which channel, and what came back. `todo` shows the list minus what is already logged, `add KEY` and `skip KEY` log a role (copying its source, lane and dates from `latest.json`), `outcome KEY reply|interview|rejected|offer` records the answer, and `stats` counts answers by source, lane, CV and channel. It sends nothing. Start from [`tools/applications_template.csv`](tools/applications_template.csv); never commit a filled log.
+[`tools/applications.py`](tools/applications.py) keeps a private log on your own PC, outside this repository: which roles you applied to, with which CV and by which channel, and what came back. `todo` shows the list minus what is already logged, `add KEY` and `skip KEY` log a role (copying its source, lane and dates from `latest.json`), `outcome KEY reply|interview|rejected|offer` records the answer, and `stats` counts answers by source, lane, CV and channel. It sends nothing. The log lives at `~/uae-job-applications/applications.csv`, outside every checkout: let `add` create it, or copy [`tools/applications_template.csv`](tools/applications_template.csv) there first. Never fill in the template itself, which is part of this repository, and never commit a filled log.
 
 ## 🤝 Good manners
 

@@ -73,8 +73,28 @@ def main():
         for name in ("applications.csv", "tools/applications.csv", "my.applications.csv"):
             ignored = subprocess.run(["git", "-C", applications.REPO, "check-ignore", "-q", name]).returncode == 0
             assert ignored, name
-        assert subprocess.run(["git", "-C", applications.REPO, "check-ignore", "-q",
+        assert subprocess.run(["git", "-C", applications.REPO, "check-ignore", "-q", "--no-index",
                                "tools/applications_template.csv"]).returncode == 1
+        # a log saved again by Excel, as "CSV UTF-8" (a byte-order mark) or as plain "CSV" (cp1252)
+        fields = applications.FIELDS
+        row = {f: "" for f in fields}
+        row.update(key="abcd1234", status="applied", title="Data Analyst \u2013 Databricks")
+        for encoding in ("utf-8-sig", "cp1252"):
+            saved = os.path.join(tmp, "excel-%s.csv" % encoding)
+            with open(saved, "w", encoding=encoding, newline="") as fh:
+                writer = applications.csv.DictWriter(fh, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow(row)
+            loaded = applications.load_log(saved)
+            assert loaded[0]["key"] == "abcd1234" and loaded[0]["title"].startswith("Data Analyst"), (encoding, loaded)
+        # a note typed one cell to the right of the last column; the log is written for Excel (with a BOM)
+        with open(saved, "a", encoding="cp1252", newline="") as fh:
+            fh.write(",".join(["efgh5678"] + [""] * (len(fields) - 1) + ["called back"]) + "\r\n")
+        assert [r["key"] for r in applications.load_log(saved)] == ["abcd1234", "efgh5678"]
+        written = os.path.join(tmp, "written.csv")
+        applications.save_log(written, applications.load_log(saved))
+        assert open(written, "rb").read().startswith(b"\xef\xbb\xbf") and \
+            applications.load_log(written)[0]["title"] == "Data Analyst \u2013 Databricks"
         print("all applications-log cases pass")
     finally:
         shutil.rmtree(tmp)
