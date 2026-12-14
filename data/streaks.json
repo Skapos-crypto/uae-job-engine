@@ -10,10 +10,10 @@
   "ran": "2026-12-14"
  },
  "workday:HP": {
-  "fails": 65,
+  "fails": 66,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-13",
-  "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
+  "ran": "2026-12-14",
+  "error": "SourceError: workday hp: HTTP 429, too many requests"
  },
  "oracle:Oracle": {
   "fails": 0,
@@ -248,7 +248,7 @@
   "ran": "2026-12-14"
  },
  "ashby:mexdigital": {
-  "fails": 4,
+  "fails": 5,
   "last_ok": "2026-12-13",
   "ran": "2026-12-14",
   "error": "ashby mexdigital: 404"
@@ -413,13 +413,14 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-13",
-  "ran": "2026-12-13"
+  "last_ok": "2026-12-14",
+  "ran": "2026-12-14"
  },
  "jobspy:linkedin": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-13",
-  "ran": "2026-12-13"
+  "ran": "2026-12-14",
+  "error": "blocked"
  },
  "workday:GE HealthCare": {
   "fails": 65,
