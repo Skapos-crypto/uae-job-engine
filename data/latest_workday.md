@@ -1,14 +1,14 @@
 # Workday roles, read from a PC
 
-<!-- read: 2026-12-15 22:32 -->
-Workday answers "too many requests" to the servers this collector runs on, so its employers are read from the repository owner's PC instead: the same client, pace and filters as [latest.md](latest.md), on days that PC is on. Read 2026-12-15 22:32 Dubai time: 23 of 23 employers answered, 6 roles pass the filters. 🆕 marks a role read for the first time that day.
+<!-- read: 2026-12-16 15:36 -->
+Workday answers "too many requests" to the servers this collector runs on, so its employers are read from the repository owner's PC instead: the same client, pace and filters as [latest.md](latest.md), on days that PC is on. Read 2026-12-16 15:36 Dubai time: 23 of 23 employers answered, 5 roles pass the filters. 🆕 marks a role read for the first time that day.
 
 ## Not in latest.md (0)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
 
-## Also in latest.md (6)
+## Also in latest.md (5)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -17,4 +17,3 @@ Workday answers "too many requests" to the servers this collector runs on, so it
 | 3 |  | [Microsoft Power Platform – Technical Consultant (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Microsoft-Power-Platform---Technical-Consultant--Fresh-Graduate-_51594674) | DXC Technology | Dubai | Software / backend | 2026-11-16 | workday | entry level |
 | 4 |  | [ServiceNow Technical Consultant (Fresh Graduate)](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/ServiceNow-Technical-Consultant--Fresh-Graduate-_51594671) | DXC Technology | Dubai | Software / backend | 2026-11-16 | workday | asks 0 yrs |
 | 5 |  | [Change Analyst – Fresh Graduate](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Change-Analyst---Fresh-Graduate_51594676-1) | DXC Technology | Dubai | Analyst (other) | 2026-11-16 | workday | entry level |
-| 6 |  | [Customer Care Officer](https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Customer-Care-Officer_26013608) | Cigna | Dubai | Customer service / call centre | 2026-11-16 | workday |  |
