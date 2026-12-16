@@ -97,9 +97,9 @@
   "ran": "2026-12-16"
  },
  "workday:Mastercard": {
-  "fails": 67,
+  "fails": 68,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-14",
+  "ran": "2026-12-16",
   "error": "SourceError: workday mastercard: HTTP 429, too many requests"
  },
  "teamtailor:careers.chalhoubgroup.com": {
@@ -248,7 +248,7 @@
   "ran": "2026-12-16"
  },
  "ashby:mexdigital": {
-  "fails": 8,
+  "fails": 9,
   "last_ok": "2026-12-13",
   "ran": "2026-12-16",
   "error": "ashby mexdigital: 404"
@@ -407,13 +407,13 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-15",
-  "ran": "2026-12-15"
+  "last_ok": "2026-12-16",
+  "ran": "2026-12-16"
  },
  "jobspy:linkedin": {
   "fails": 0,
-  "last_ok": "2026-12-15",
-  "ran": "2026-12-15"
+  "last_ok": "2026-12-16",
+  "ran": "2026-12-16"
  },
  "workday:GE HealthCare": {
   "fails": 65,
