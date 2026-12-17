@@ -48,10 +48,10 @@
   "ran": "2026-12-17"
  },
  "workday:Cleveland Clinic Abu Dhabi": {
-  "fails": 64,
+  "fails": 65,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-13",
-  "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
+  "ran": "2026-12-17",
+  "error": "SourceError: workday ccf: HTTP 429, too many requests"
  },
  "oracle:Emirates NBD": {
   "fails": 0,
@@ -162,9 +162,10 @@
   "ran": "2026-12-17"
  },
  "workable:bayutdubizzle": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-17",
-  "ran": "2026-12-17"
+  "ran": "2026-12-17",
+  "error": "SourceError: workable bayutdubizzle: HTTP 429, too many requests"
  },
  "oracle:NMC Healthcare": {
   "fails": 0,
@@ -243,7 +244,7 @@
   "ran": "2026-12-17"
  },
  "ashby:mexdigital": {
-  "fails": 10,
+  "fails": 11,
   "last_ok": "2026-12-13",
   "ran": "2026-12-17",
   "error": "ashby mexdigital: 404"
@@ -402,13 +403,14 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-16",
-  "ran": "2026-12-16"
+  "last_ok": "2026-12-17",
+  "ran": "2026-12-17"
  },
  "jobspy:linkedin": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-16",
-  "ran": "2026-12-16"
+  "ran": "2026-12-17",
+  "error": "blocked"
  },
  "workday:GE HealthCare": {
   "fails": 65,
