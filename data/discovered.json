@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-20",
  "boards": [
   {
    "ats": "ashby",
    "token": "leantech",
-   "jobs": 6,
-   "uae_jobs": 3
+   "jobs": 5,
+   "uae_jobs": 2
   },
   {
    "ats": "ashby",
@@ -16,8 +16,8 @@
   {
    "ats": "teamtailor",
    "token": "pemo",
-   "jobs": 1,
-   "uae_jobs": 1
+   "jobs": 3,
+   "uae_jobs": 3
   },
   {
    "ats": "workable",
@@ -34,7 +34,7 @@
   {
    "ats": "teamtailor",
    "token": "mumzworld",
-   "jobs": 19,
+   "jobs": 17,
    "uae_jobs": 5
   },
   {
@@ -52,67 +52,67 @@
   {
    "ats": "lever",
    "token": "palantir",
-   "jobs": 309,
-   "uae_jobs": 1
+   "jobs": 315,
+   "uae_jobs": 0
   },
   {
    "ats": "ashby",
    "token": "openai",
-   "jobs": 903,
-   "uae_jobs": 4
+   "jobs": 904,
+   "uae_jobs": 5
   },
   {
    "ats": "greenhouse",
    "token": "scaleai",
-   "jobs": 162,
-   "uae_jobs": 4
+   "jobs": 152,
+   "uae_jobs": 5
   },
   {
    "ats": "greenhouse",
    "token": "databricks",
-   "jobs": 801,
-   "uae_jobs": 2
+   "jobs": 745,
+   "uae_jobs": 3
   },
   {
    "ats": "greenhouse",
    "token": "datadog",
-   "jobs": 405,
+   "jobs": 392,
    "uae_jobs": 4
   },
   {
    "ats": "greenhouse",
    "token": "mongodb",
-   "jobs": 451,
+   "jobs": 455,
    "uae_jobs": 2
   },
   {
    "ats": "greenhouse",
    "token": "stripe",
-   "jobs": 730,
+   "jobs": 741,
    "uae_jobs": 0
   },
   {
    "ats": "greenhouse",
    "token": "airbnb",
-   "jobs": 177,
+   "jobs": 189,
    "uae_jobs": 0
   },
   {
    "ats": "greenhouse",
    "token": "okx",
-   "jobs": 405,
+   "jobs": 412,
    "uae_jobs": 3
   },
   {
    "ats": "greenhouse",
    "token": "bybit",
-   "jobs": 165,
-   "uae_jobs": 68
+   "jobs": 171,
+   "uae_jobs": 81
   },
   {
    "ats": "greenhouse",
    "token": "dataiku",
-   "jobs": 31,
+   "jobs": 35,
    "uae_jobs": 0
   },
   {
@@ -124,61 +124,61 @@
   {
    "ats": "ashby",
    "token": "synthesia",
-   "jobs": 19,
+   "jobs": 11,
    "uae_jobs": 0
   },
   {
    "ats": "ashby",
    "token": "snowflake",
-   "jobs": 408,
+   "jobs": 404,
    "uae_jobs": 2
   },
   {
    "ats": "greenhouse",
    "token": "ripple",
-   "jobs": 98,
+   "jobs": 99,
    "uae_jobs": 0
   },
   {
    "ats": "ashby",
    "token": "circle",
-   "jobs": 2,
-   "uae_jobs": 0
-  },
-  {
-   "ats": "greenhouse",
-   "token": "consensys",
-   "jobs": 10,
-   "uae_jobs": 0
-  },
-  {
-   "ats": "ashby",
-   "token": "consensys",
    "jobs": 4,
    "uae_jobs": 0
   },
   {
    "ats": "greenhouse",
+   "token": "consensys",
+   "jobs": 9,
+   "uae_jobs": 0
+  },
+  {
+   "ats": "ashby",
+   "token": "consensys",
+   "jobs": 3,
+   "uae_jobs": 0
+  },
+  {
+   "ats": "greenhouse",
    "token": "wise",
-   "jobs": 18,
+   "jobs": 17,
    "uae_jobs": 0
   },
   {
    "ats": "ashby",
    "token": "cohere",
-   "jobs": 118,
-   "uae_jobs": 4
+   "jobs": 135,
+   "uae_jobs": 5
   },
   {
    "ats": "ashby",
    "token": "perplexity",
-   "jobs": 147,
+   "jobs": 152,
    "uae_jobs": 0
   },
   {
    "ats": "ashby",
    "token": "elevenlabs",
-   "jobs": 82,
+   "jobs": 87,
    "uae_jobs": 3
   }
  ]

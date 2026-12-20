@@ -97,9 +97,9 @@
   "ran": "2026-12-20"
  },
  "workday:Mastercard": {
-  "fails": 70,
+  "fails": 71,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-18",
+  "ran": "2026-12-20",
   "error": "SourceError: workday mastercard: HTTP 429, too many requests"
  },
  "teamtailor:careers.chalhoubgroup.com": {
@@ -114,7 +114,7 @@
   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests"
  },
  "jibe:M42": {
-  "fails": 5,
+  "fails": 6,
   "last_ok": "2026-12-17",
   "ran": "2026-12-20",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&li"
@@ -193,9 +193,10 @@
   "ran": "2026-12-20"
  },
  "successfactors:EY": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-20",
-  "ran": "2026-12-20"
+  "ran": "2026-12-20",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.ey.com', port=443): Max retries exceeded with url: /ey/search/?q=&loca"
  },
  "workable:smartcrowd": {
   "fails": 0,
@@ -209,9 +210,10 @@
   "error": "LeftAlone: myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run"
  },
  "successfactors:PwC Middle East": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-20",
-  "ran": "2026-12-20"
+  "ran": "2026-12-20",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.pwc.com', port=443): Max retries exceeded with url: /search/?q=&locati"
  },
  "teamtailor:mumzworld": {
   "fails": 0,
@@ -244,7 +246,7 @@
   "ran": "2026-12-20"
  },
  "ashby:mexdigital": {
-  "fails": 16,
+  "fails": 17,
   "last_ok": "2026-12-13",
   "ran": "2026-12-20",
   "error": "ashby mexdigital: 404"
@@ -321,9 +323,10 @@
   "ran": "2026-12-20"
  },
  "oracle:Dell": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-20",
-  "ran": "2026-12-20"
+  "ran": "2026-12-20",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='enterpriseplatform.dell.com', port=443): Read timed out. (read timeout=40)"
  },
  "oracle:SSMC": {
   "fails": 0,
@@ -367,9 +370,10 @@
   "ran": "2026-12-20"
  },
  "successfactors:Al-Futtaim": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-20",
-  "ran": "2026-12-20"
+  "ran": "2026-12-20",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.afuturewithus.com', port=443): Max retries exceeded with url: /search/?q=&"
  },
  "attrax:talabat": {
   "fails": 0,
@@ -403,13 +407,14 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-19",
-  "ran": "2026-12-19"
+  "last_ok": "2026-12-20",
+  "ran": "2026-12-20"
  },
  "jobspy:linkedin": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-19",
-  "ran": "2026-12-19"
+  "ran": "2026-12-20",
+  "error": "blocked"
  },
  "workday:GE HealthCare": {
   "fails": 65,
@@ -424,7 +429,7 @@
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
  },
  "jibe:Schneider Electric": {
-  "fails": 5,
+  "fails": 6,
   "last_ok": "2026-12-17",
   "ran": "2026-12-20",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&"
