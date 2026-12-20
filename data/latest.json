@@ -1,42 +1,42 @@
 {
  "generated": {
-  "utc": "2026-12-20T08:17:07+00:00",
-  "dubai": "2026-12-20 12:17",
-  "full_run": true,
+  "utc": "2026-12-20T23:35:08+00:00",
+  "dubai": "2026-12-21 03:35",
+  "full_run": false,
   "last_full": "2026-12-20 12:17"
  },
  "summary": {
-  "total": 411,
-  "new_today": 15,
-  "carried_over": 293,
-  "from_pc": 6,
-  "raw_postings": 12997,
+  "total": 355,
+  "new_today": 0,
+  "carried_over": 283,
+  "from_pc": 7,
+  "raw_postings": 10782,
   "by_family": {
-   "it": 41,
-   "customer": 104,
-   "ai_ml": 25,
-   "operations": 31,
-   "analyst": 19,
-   "admin": 78,
-   "collections": 13,
+   "it": 37,
+   "customer": 85,
+   "ai_ml": 21,
+   "analyst": 17,
+   "business": 14,
+   "admin": 69,
+   "collections": 12,
+   "operations": 28,
    "graduate": 7,
-   "business": 18,
-   "software": 31,
-   "data_eng": 8,
+   "software": 27,
+   "data_eng": 7,
    "product": 3,
    "bi": 8,
-   "data_analyst": 18,
-   "data_science": 7
+   "data_analyst": 14,
+   "data_science": 6
   },
   "by_track": {
-   "core": 185,
-   "wide": 226
+   "core": 161,
+   "wide": 194
   },
   "by_source": {
-   "jobspy": 338,
-   "successfactors": 2,
-   "teamtailor": 2,
+   "jobspy": 283,
+   "successfactors": 1,
    "attrax": 3,
+   "teamtailor": 2,
    "workday": 7,
    "oracle": 34,
    "workable": 9,
@@ -47,43 +47,34 @@
    "pinpoint": 1,
    "ashby": 3
   },
-  "http_calls": 646,
+  "http_calls": 193,
   "verdicts_shared": 0,
   "rejected": {
-   "no-family": 1786,
-   "excluded-title": 1071,
-   "sales": 412,
-   "senior": 207,
-   "internship": 58,
-   "hr": 31,
+   "no-family": 1445,
+   "sales": 282,
+   "excluded-title": 914,
+   "senior": 152,
+   "hr": 18,
+   "internship": 32,
+   "title-elsewhere": 2,
+   "other-language": 13,
    "graduate-other-discipline": 7,
-   "title-elsewhere": 6,
-   "other-language": 23,
    "experienced-role": 1,
-   "gender-restricted": 9,
-   "no-sponsorship": 1,
-   "3+ years": 65,
-   "nationals-only": 76,
    "2+ years": 12,
-   "stale": 35,
-   "1+ years": 61
+   "nationals-only": 65,
+   "3+ years": 30,
+   "stale": 35
   },
   "status": {
-   "sources": 93,
-   "ok": 62,
+   "sources": 106,
+   "ok": 80,
    "failing": {
     "ashby:mexdigital": "ashby mexdigital: 404",
     "workday:Mastercard": "SourceError: workday mastercard: HTTP 429, too many requests",
-    "successfactors:EY": "ConnectTimeout: HTTPSConnectionPool(host='careers.ey.com', port=443): Max retries exceeded with url:",
-    "successfactors:PwC Middle East": "ConnectTimeout: HTTPSConnectionPool(host='careers.pwc.com', port=443): Max retries exceeded with url",
-    "successfactors:Al-Futtaim": "ConnectTimeout: HTTPSConnectionPool(host='www.afuturewithus.com', port=443): Max retries exceeded wi",
-    "oracle:Dell": "ReadTimeout: HTTPSConnectionPool(host='enterpriseplatform.dell.com', port=443): Read timed out. (rea",
     "jibe:M42": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:",
     "jibe:Schneider Electric": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur"
    },
-   "blocked": {
-    "jobspy:linkedin": "2 of 6 queries blocked, 4 skipped"
-   },
+   "blocked": {},
    "not_run": [
     "workday:Accenture",
     "workday:AstraZeneca",
@@ -110,28 +101,16 @@
    ],
    "failing_in_a_row": {
     "workday:Cleveland Clinic Abu Dhabi": 66,
-    "workday:Mastercard": 71,
+    "workday:Mastercard": 72,
     "workday:Rolls-Royce": 68,
-    "jibe:M42": 6,
-    "ashby:mexdigital": 17,
+    "jibe:M42": 7,
+    "ashby:mexdigital": 18,
     "workday:KBR": 66,
-    "jibe:Schneider Electric": 6
+    "jibe:Schneider Electric": 7
    },
    "new_last_7_days": {
-    "jobspy": 222,
-    "employer": 17
-   },
-   "linkedin_pages": {
-    "wanted": 0,
-    "tried": 0,
-    "read": 0,
-    "empty": 0,
-    "failed": 0,
-    "blocked": 0,
-    "skipped": 0,
-    "over_limit": 0,
-    "dropped": {},
-    "error": null
+    "jobspy": 204,
+    "employer": 16
    },
    "workday_from_pc": "2026-12-19 20:24",
    "bayt_from_pc": "2026-12-09 23:45",
@@ -159,13 +138,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-20",
-   "age_days": 0,
+   "age_days": 1,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.3,
+   "is_new": false,
+   "score": 2.3,
    "snippet": "Job Overview\n\nWe are looking for experienced Data Centre Containment Installers to support the installation of containment and cable management infrastructure within data centre environments.\n\nThe successful candidates will be responsible for installing threaded rods, Unistrut su",
    "apply_url": "",
    "track": "core",
@@ -189,7 +168,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-20",
-   "age_days": 0,
+   "age_days": 1,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-28",
@@ -219,7 +198,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -251,74 +230,14 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 4.5,
-   "snippet": "Royal Agarwood Perfumes LLC OPC is a growing UAE-based perfume business specializing in premium agarwood, oud and luxury fragrance products.\n\nWe are looking for an organized, responsible, motivated and multi-skilled Accounts, Business Operations & Digital Marketing Coordinator to",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "7bdddb4775439428",
-   "title": "Operation Executive | Al-Futtaim Electric Mobility | BYD",
-   "employer": "Al-Futtaim",
-   "sector": "retail and automotive",
-   "city": "Dubai",
-   "location": "Dubai, AE",
-   "family": "operations",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.afuturewithus.com/job/Dubai-Operation-Executive-Al-Futtaim-Electric-Mobility-BYD/1459148833/",
-   "source": "successfactors:Al-Futtaim",
-   "source_type": "employer",
-   "seen_on": [
-    "successfactors:Al-Futtaim"
-   ],
-   "posted": "2026-12-19",
-   "age_days": 1,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-11-20",
    "last_seen": "2026-12-20",
    "is_new": false,
-   "score": 3.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "c732d2c7c095927c",
-   "title": "System Administrator",
-   "employer": "Matrix Bldg Waterproofing Fixing LLC",
-   "sector": "",
-   "city": "Ajman",
-   "location": "Ajman, AJ, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=2c00fd5b155598df",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-19",
-   "age_days": 1,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.3,
-   "snippet": "**JOB SUMMARY**\n\nLooking for a skilled System Administrator with knowledge of IT systems, coding, software development, and AI implementation. The candidate will be responsible for managing the company's IT infrastructure, developing software solutions, and implementing AI-based ",
+   "score": 3.5,
+   "snippet": "Royal Agarwood Perfumes LLC OPC is a growing UAE-based perfume business specializing in premium agarwood, oud and luxury fragrance products.\n\nWe are looking for an organized, responsible, motivated and multi-skilled Accounts, Business Operations & Digital Marketing Coordinator to",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -341,11 +260,11 @@
     "successfactors:Al-Futtaim"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-20",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.1,
    "snippet": "",
@@ -353,6 +272,68 @@
    "track": "core",
    "max_years": null,
    "named_employer": true
+  },
+  {
+   "key": "8c475122c14b6bdf",
+   "title": "Research Operations Associate",
+   "employer": "talabat",
+   "sector": "tech",
+   "city": "Dubai",
+   "location": "Dubai, UAE",
+   "family": "business",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://careers.deliveryhero.com/job/research-operations-associate-in-dubai-uae-jid-12145",
+   "source": "attrax:talabat",
+   "source_type": "employer",
+   "seen_on": [
+    "attrax:talabat"
+   ],
+   "posted": null,
+   "age_days": null,
+   "min_years": null,
+   "flags": [
+    "unverified"
+   ],
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-21",
+   "is_new": false,
+   "score": 2.6,
+   "snippet": "",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "c732d2c7c095927c",
+   "title": "System Administrator",
+   "employer": "Matrix Bldg Waterproofing Fixing LLC",
+   "sector": "",
+   "city": "Ajman",
+   "location": "Ajman, AJ, United Arab Emirates",
+   "family": "it",
+   "cv": "IT",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=2c00fd5b155598df",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-19",
+   "age_days": 2,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.3,
+   "snippet": "**JOB SUMMARY**\n\nLooking for a skilled System Administrator with knowledge of IT systems, coding, software development, and AI implementation. The candidate will be responsible for managing the company's IT infrastructure, developing software solutions, and implementing AI-based ",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
   },
   {
    "key": "df8a78f22e8032f6",
@@ -371,7 +352,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [
     "agency",
@@ -404,7 +385,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -436,13 +417,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 4.2,
+   "is_new": false,
+   "score": 3.2,
    "snippet": "International Trading Information, a document clearing services company in Ajman, is hiring a full-time Data Entry Operator. Responsibilities: - Enter and update client and application data accurately - Prepare, scan, upload, and file documents - Help prepare visa, labour, Emirat",
    "apply_url": "",
    "track": "wide",
@@ -466,13 +447,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 4.2,
+   "is_new": false,
+   "score": 3.2,
    "snippet": "**Job Summary:**\n  \nWe are seeking a detail-oriented and reliable Data Entry Operator to accurately enter, update, and maintain information in computer systems, spreadsheets, and databases. The ideal candidate should have good typing skills, strong attention to detail, and the ab",
    "apply_url": "https://mideez.com/job/data-entry-operator-sjn-deo/",
    "track": "wide",
@@ -496,13 +477,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.2,
+   "is_new": false,
+   "score": 2.2,
    "snippet": "**Job Summary:**\n  \nWe are seeking a responsible and detail-oriented Accounts Assistant to support daily accounting operations and financial record management. The ideal candidate should have a basic understanding of accounting principles, good numerical skills, and the ability t",
    "apply_url": "https://mideez.com/job/accounts-assistant-sjn-acs/",
    "track": "wide",
@@ -526,45 +507,15 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.2,
+   "is_new": false,
+   "score": 2.2,
    "snippet": "-must be ARABIC\n\n-answering phone calls and messages\n\n-**Greeting and assisting patients** as the first point of contact\n\n-**Scheduling appointments** and coordinating provider calendars\n\n-**Answering patient questions** about procedures, billing, and facility policies.\n\n-**Coord",
    "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "b2a344732eebc0ba",
-   "title": "Reservations Agent",
-   "employer": "Rixos",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=044b58bd19597d18",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-19",
-   "age_days": 1,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.2,
-   "snippet": "**Company Description**\n\nJoin a hotel that is a member of the Accor network, whose group brings together more than 45 brands, 5,500 hotels, 10,000 restaurants and lifestyle destinations. Here, we believe in you and what you bring to the table. There are many opportunities for dev",
-   "apply_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167997918-reservations-agent",
    "track": "wide",
    "max_years": null,
    "named_employer": false
@@ -586,7 +537,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -616,7 +567,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-11",
@@ -625,6 +576,36 @@
    "score": 2.2,
    "snippet": "**WE’RE HIRING – PLAY AREA FACILITATOR / CUSTOMER SERVICE AGENT**\n\n**Flipped Park – RAK** is looking for energetic, friendly, and customer-focused team members to join us as **Play Area Facilitators / Customer Service Agents**.\n\nKey Responsibilities\n\n* Welcome guests and provide ",
    "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "b2a344732eebc0ba",
+   "title": "Reservations Agent",
+   "employer": "Rixos",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai, DU, United Arab Emirates",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=044b58bd19597d18",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-19",
+   "age_days": 2,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.2,
+   "snippet": "**Company Description**\n\nJoin a hotel that is a member of the Accor network, whose group brings together more than 45 brands, 5,500 hotels, 10,000 restaurants and lifestyle destinations. Here, we believe in you and what you bring to the table. There are many opportunities for dev",
+   "apply_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167997918-reservations-agent",
    "track": "wide",
    "max_years": null,
    "named_employer": false
@@ -646,7 +627,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -676,7 +657,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -706,15 +687,15 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-19",
-   "age_days": 1,
+   "age_days": 2,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
    ],
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 1.5,
+   "is_new": false,
+   "score": 0.5,
    "snippet": "We are looking for a well-organised, proactive, and detail-oriented Admin Coordinator to support the company's daily administrative and office operations. The ideal candidate should have good communication skills, strong Excel knowledge, and the ability to manage multiple adminis",
    "apply_url": "",
    "track": "wide",
@@ -735,17 +716,16 @@
    "source": "teamtailor:careers.chalhoubgroup.com",
    "source_type": "ats",
    "seen_on": [
-    "jobspy:indeed",
     "teamtailor:careers.chalhoubgroup.com"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-13",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 6.9,
    "snippet": "IINSPIRE | EXHILARATE | DELIGHT For over seven decades, Chalhoub Group has been a partner and creator of luxury experiences in the Middle East. In its pursuit to excel as a hybrid luxury retailer, the Group has curated a portfolio of over 10 owned brands and strengthened its dist",
@@ -771,7 +751,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -801,7 +781,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -817,45 +797,12 @@
    "named_employer": false
   },
   {
-   "key": "8c475122c14b6bdf",
-   "title": "Research Operations Associate",
-   "employer": "talabat",
-   "sector": "tech",
-   "city": "Dubai",
-   "location": "Dubai, UAE",
-   "family": "business",
-   "cv": "Data_Analyst",
-   "seniority": "junior",
-   "url": "https://careers.deliveryhero.com/job/research-operations-associate-in-dubai-uae-jid-12145",
-   "source": "attrax:talabat",
-   "source_type": "employer",
-   "seen_on": [
-    "attrax:talabat",
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": 1,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-19",
-   "last_seen": "2026-12-20",
-   "is_new": false,
-   "score": 5.6,
-   "snippet": "**Company Description**\n\n**A little bit about talabat**  \ntalabat is the leading online food and groceries ordering platform in MENA, operating in 9 countries across the region. Founded in 2004 by a small group of entrepreneurs in Kuwait, talabat’s success expanded to the rest of",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "07bef2198c98e553",
    "title": "Customer Care officer",
    "employer": "Cigna",
    "sector": "insurance",
    "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
+   "location": "UAE Dubai - Nas Neuron",
    "family": "customer",
    "cv": "General",
    "seniority": "unspecified",
@@ -863,20 +810,19 @@
    "source": "workday:Cigna",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:indeed",
     "workday:Cigna"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": 1,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-19",
    "is_new": false,
    "score": 4.8,
-   "snippet": "1. JOB PURPOSE\n\nThe Jobholder serves customers\\members by determining requirements, answering inquiries, resolving problems, fulfilling requests, and maintaining database. He / She should provide accurate and information to customers.\n\n  \n\n2. RESPONSIBILITIES AND DUTIES\n\n* Receiv",
+   "snippet": " 1. JOB PURPOSE The Jobholder serves customers\\members by determining requirements, answering inquiries, resolving problems, fulfilling requests, and maintaining database. He / She should provide accurate and information to customers. 2. RESPONSIBILITIES AND DUTIES • Receive in-b",
    "apply_url": "",
    "track": "wide",
    "max_years": 2,
@@ -899,7 +845,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -910,36 +856,6 @@
    "apply_url": "https://www.acoup.com/jobs/founder-s-associate-ai-strategy-and-venture-development?source=Indeed",
    "track": "core",
    "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "0fba22bd2bd3636d",
-   "title": "Full Stack Developer",
-   "employer": "Centennial Finance",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=ca2c255dc081f749",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": 2,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 4.1,
-   "snippet": "Job Description\n\nCentennial Finance is looking for a skilled Full-Stack Developer to manage, maintain, and develop our existing CRM platform, including web applications, mobile applications, cloud servers, databases, and AI-powered automation.\n\nThe selected candidate will take re",
-   "apply_url": "",
-   "track": "core",
-   "max_years": 4,
    "named_employer": false
   },
   {
@@ -959,11 +875,11 @@
     "oracle:PureHealth"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "",
@@ -989,11 +905,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "Join the award-winning team at Conrad Dubai as a Guest Service Operator, where every conversation is an opportunity to create an exceptional guest experience. As the first point of contact through telephone and digital communication channels, you will deliver prompt, thoughtful, ",
@@ -1019,7 +935,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1031,36 +947,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": true
-  },
-  {
-   "key": "131637e3ca480aba",
-   "title": "IT Administrator",
-   "employer": "AMT INTENATIONAL LLC",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=5847466dc697d2c1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": 2,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.3,
-   "snippet": "We are looking for a skilled and responsible **IT Administrator with strong knowledge and hands-on experience in ERP FOCUS Software** to manage, maintain, and support the company's IT infrastructure, computer systems, networks, servers, software, and security. The candidate shoul",
-   "apply_url": "",
-   "track": "core",
-   "max_years": 5,
-   "named_employer": false
   },
   {
    "key": "ec33058386c2bc19",
@@ -1079,7 +965,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-06",
@@ -1091,6 +977,36 @@
    "track": "wide",
    "max_years": null,
    "named_employer": true
+  },
+  {
+   "key": "0fba22bd2bd3636d",
+   "title": "Full Stack Developer",
+   "employer": "Centennial Finance",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai, DU, United Arab Emirates",
+   "family": "software",
+   "cv": "Backend_Engineer",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=ca2c255dc081f749",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-18",
+   "age_days": 3,
+   "min_years": 2,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 3.1,
+   "snippet": "Job Description\n\nCentennial Finance is looking for a skilled Full-Stack Developer to manage, maintain, and develop our existing CRM platform, including web applications, mobile applications, cloud servers, databases, and AI-powered automation.\n\nThe selected candidate will take re",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 4,
+   "named_employer": false
   },
   {
    "key": "b79b7e496d1c631a",
@@ -1109,7 +1025,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1120,6 +1036,36 @@
    "apply_url": "",
    "track": "core",
    "max_years": 3,
+   "named_employer": false
+  },
+  {
+   "key": "131637e3ca480aba",
+   "title": "IT Administrator",
+   "employer": "AMT INTENATIONAL LLC",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai, DU, United Arab Emirates",
+   "family": "it",
+   "cv": "IT",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=5847466dc697d2c1",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-18",
+   "age_days": 3,
+   "min_years": 2,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.3,
+   "snippet": "We are looking for a skilled and responsible **IT Administrator with strong knowledge and hands-on experience in ERP FOCUS Software** to manage, maintain, and support the company's IT infrastructure, computer systems, networks, servers, software, and security. The candidate shoul",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 5,
    "named_employer": false
   },
   {
@@ -1139,7 +1085,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1169,7 +1115,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1199,7 +1145,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-08",
@@ -1229,7 +1175,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1259,7 +1205,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": 1,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1289,7 +1235,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1321,7 +1267,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1353,7 +1299,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1385,7 +1331,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1417,7 +1363,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1449,7 +1395,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1481,7 +1427,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1513,7 +1459,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1545,7 +1491,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -1577,7 +1523,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "nationals_preferred"
@@ -1609,7 +1555,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1639,7 +1585,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -1649,96 +1595,6 @@
    "is_new": false,
    "score": 3.2,
    "snippet": "We are looking for a hardworking, responsible and flexible individual to join our Dubai branch.\n\nJob Responsibilities:\n\n- Coordinate daily shipments and delivery schedules.\n\n- **Communicate with customers and provide shipment updates.**\n\n- **Make calls to customers for follow-ups",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "709be36017383757",
-   "title": "Admin Assistant",
-   "employer": "KAB Amaya Trading",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=7f4c7ea03cfd1316",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.0,
-   "snippet": "Job Hiring: Spa Administrator\n\n**Location:** Dubai, UAE\n\n**Job Type:** Full-Time\n\nJob Description\n\nWe are looking for a highly organized, responsible, and detail-oriented **Spa Administrator** to join our growing spa business.\n\nThe ideal candidate will be responsible for handling",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "acf13fabe1305e88",
-   "title": "Administrative Assistant",
-   "employer": "Orion Security Services",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=8ae4bd2b87314967",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.0,
-   "snippet": "* Handle daily administrative activities and provide general office support to ensure smooth operations.\n* Manage incoming and outgoing emails, telephone calls, and other official correspondence.\n* Prepare, maintain, and organize documents, reports, records, and filing systems.\n*",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "b13057c0980964f2",
-   "title": "Receptionist cum Admin Assistant",
-   "employer": "Al Mira Real Estate",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, AZ, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=f100afbcd4f24ebe",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 2,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.0,
-   "snippet": "**WE ARE HIRING – RECEPTIONIST**\n\nWe are looking for a professional, and well-organized **Receptionist** to join our team!\n\n**Job Responsibilities:**\n\n* Welcome and assist visitors and clients.\n* Answer phone calls, emails, and inquiries.\n* Manage appointments and maintain schedu",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -1761,7 +1617,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1791,7 +1647,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-05",
@@ -1821,7 +1677,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1851,7 +1707,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1881,7 +1737,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -1911,7 +1767,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1920,6 +1776,36 @@
    "score": 2.2,
    "snippet": "**Company:** IIQAF Group of Companies  \n**Location:** Dubai, United Arab Emirates  \n**Industry:** Hospitality  \n**Employment Type:** Full-Time  \n**Salary:** AED 6,800 – 7,800 per month\n\n**Job Summary**\n---------------\n\nThe ideal candidate will have strong coordination, communicat",
    "apply_url": "https://careerspage.io/iiqaf/logistics-coordinator-ii597?src=17",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "709be36017383757",
+   "title": "Admin Assistant",
+   "employer": "KAB Amaya Trading",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai, DU, United Arab Emirates",
+   "family": "admin",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=7f4c7ea03cfd1316",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-18",
+   "age_days": 3,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.0,
+   "snippet": "Job Hiring: Spa Administrator\n\n**Location:** Dubai, UAE\n\n**Job Type:** Full-Time\n\nJob Description\n\nWe are looking for a highly organized, responsible, and detail-oriented **Spa Administrator** to join our growing spa business.\n\nThe ideal candidate will be responsible for handling",
+   "apply_url": "",
    "track": "wide",
    "max_years": null,
    "named_employer": false
@@ -1941,7 +1827,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -1949,6 +1835,36 @@
    "is_new": false,
    "score": 2.0,
    "snippet": "Job Description\n\nWe are looking for a proactive and organized Admin Executive to manage daily administrative operations and provide effective support to the HR & Admin department.\n\nKey Responsibilities\n\n* Handle day-to-day office administration and operational activities.\n* Maint",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "acf13fabe1305e88",
+   "title": "Administrative Assistant",
+   "employer": "Orion Security Services",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai, DU, United Arab Emirates",
+   "family": "admin",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=8ae4bd2b87314967",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-18",
+   "age_days": 3,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.0,
+   "snippet": "* Handle daily administrative activities and provide general office support to ensure smooth operations.\n* Manage incoming and outgoing emails, telephone calls, and other official correspondence.\n* Prepare, maintain, and organize documents, reports, records, and filing systems.\n*",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -1971,7 +1887,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2001,7 +1917,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2031,7 +1947,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -2040,6 +1956,36 @@
    "score": 2.0,
    "snippet": "Job ID: REQ10401513\n\nundefined: Four Seasons Abu Dhabi at Al Maryah Island\n\nLocation: Abu Dhabi, Abu Dhabi, United Arab Emirates\n\nwidget: Full time\n\n  \n\n**About Four Seasons:**\n\nFour Seasons is powered by our people. We are a collective of individuals who crave to become better, ",
    "apply_url": "https://careers.fourseasons.com/us/en/job/REQ10401513",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "b13057c0980964f2",
+   "title": "Receptionist cum Admin Assistant",
+   "employer": "Al Mira Real Estate",
+   "sector": "",
+   "city": "Abu Dhabi",
+   "location": "Abu Dhabi, AZ, United Arab Emirates",
+   "family": "admin",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=f100afbcd4f24ebe",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-18",
+   "age_days": 3,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.0,
+   "snippet": "**WE ARE HIRING – RECEPTIONIST**\n\nWe are looking for a professional, and well-organized **Receptionist** to join our team!\n\n**Job Responsibilities:**\n\n* Welcome and assist visitors and clients.\n* Answer phone calls, emails, and inquiries.\n* Manage appointments and maintain schedu",
+   "apply_url": "",
    "track": "wide",
    "max_years": null,
    "named_employer": false
@@ -2061,7 +2007,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -2091,7 +2037,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2123,7 +2069,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2155,7 +2101,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2187,7 +2133,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
-   "age_days": 2,
+   "age_days": 3,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2216,17 +2162,16 @@
    "source": "workable:rotana-hotels",
    "source_type": "ats",
    "seen_on": [
-    "jobspy:indeed",
     "workable:rotana-hotels"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 5.2,
    "snippet": "We are currently seeking for passionate and dynamic guest focused Front Office professionals who pride themselves on their ability to deliver extraordinary levels of customer service and provide creative solutions to our guests. As a Front Office Data Entry Clerk you are responsi",
@@ -2252,7 +2197,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": 1,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2282,7 +2227,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -2312,7 +2257,7 @@
     "workday:Accenture"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2342,11 +2287,11 @@
     "oracle:Emirates NBD"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.1,
    "snippet": "",
@@ -2372,11 +2317,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-20",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.6,
    "snippet": "",
@@ -2402,7 +2347,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -2432,7 +2377,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2443,36 +2388,6 @@
    "apply_url": "",
    "track": "core",
    "max_years": null,
-   "named_employer": false
-  },
-  {
-   "key": "b2401228abb991d7",
-   "title": "L1/L2 IT Engineer",
-   "employer": "TLS IT Solutionts",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai Free Zone, DU, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=5827414fe9b55178",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-17",
-   "age_days": 3,
-   "min_years": 2,
-   "flags": [],
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20",
-   "is_new": true,
-   "score": 3.3,
-   "snippet": "We are looking for an experienced and technically capable **L1/L2 IT Support Engineer** to join our growing technical team in Dubai.\n\nThe ideal candidate must have previous IT support experience in the UAE, a valid UAE driving licence, and hands-on experience supporting corporate",
-   "apply_url": "",
-   "track": "core",
-   "max_years": 4,
    "named_employer": false
   },
   {
@@ -2492,7 +2407,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -2522,7 +2437,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2552,7 +2467,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2582,7 +2497,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-11-25",
@@ -2612,7 +2527,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2642,7 +2557,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -2672,7 +2587,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2683,6 +2598,36 @@
    "apply_url": "",
    "track": "core",
    "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "b2401228abb991d7",
+   "title": "L1/L2 IT Engineer",
+   "employer": "TLS IT Solutionts",
+   "sector": "",
+   "city": "Dubai",
+   "location": "Dubai Free Zone, DU, United Arab Emirates",
+   "family": "it",
+   "cv": "IT",
+   "seniority": "unspecified",
+   "url": "https://ae.indeed.com/viewjob?jk=5827414fe9b55178",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-17",
+   "age_days": 4,
+   "min_years": 2,
+   "flags": [],
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20",
+   "is_new": false,
+   "score": 2.3,
+   "snippet": "We are looking for an experienced and technically capable **L1/L2 IT Support Engineer** to join our growing technical team in Dubai.\n\nThe ideal candidate must have previous IT support experience in the UAE, a valid UAE driving licence, and hands-on experience supporting corporate",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 4,
    "named_employer": false
   },
   {
@@ -2702,7 +2647,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -2732,7 +2677,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "mid_senior",
@@ -2765,7 +2710,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2797,7 +2742,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2829,7 +2774,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "mid_senior",
@@ -2862,7 +2807,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2894,7 +2839,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2926,7 +2871,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2958,7 +2903,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -2990,7 +2935,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3022,7 +2967,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "agency",
@@ -3055,7 +3000,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3087,7 +3032,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3119,7 +3064,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3151,7 +3096,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3183,7 +3128,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -3215,7 +3160,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -3247,7 +3192,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -3279,7 +3224,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -3309,7 +3254,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -3339,7 +3284,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3369,7 +3314,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -3399,7 +3344,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-07",
@@ -3429,7 +3374,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3459,7 +3404,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -3489,7 +3434,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3519,7 +3464,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -3549,7 +3494,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3579,7 +3524,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -3609,7 +3554,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3639,7 +3584,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -3669,7 +3614,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -3699,7 +3644,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -3729,7 +3674,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
@@ -3761,7 +3706,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
@@ -3793,7 +3738,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3825,7 +3770,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "min_years": null,
    "flags": [
     "unverified"
@@ -3857,7 +3802,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -3889,7 +3834,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -3921,7 +3866,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -3953,13 +3898,13 @@
     "teamtailor:qashio"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 1,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.2,
    "snippet": "About Qashio Qashio is a fast-growing global fintech, dual-headquartered in Dubai and Dublin, transforming how businesses manage corporate spending, payments and financial operations. We’re on a mission to simplify finance for businesses, and delivering an exceptional customer ex",
@@ -3985,11 +3930,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Concierge Guest Service Executive, you’re not just assisting guests with special requests and services – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -4015,11 +3960,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As an Guest Relations Agent - F&B, you’re not just handling guest inquiries – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -4045,11 +3990,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Guest Service Executive (Front Office), you’re not just ensuring a seamless check-in and check-out process – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -4075,11 +4020,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Guest Service Agent - Health Club, you’re not just providing administrative support to ensure seamless spa operations – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -4105,11 +4050,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Guest Service Executive -Telephone Operator, you’re not just handling incoming telephone calls – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -4135,11 +4080,11 @@
     "oracle:DP World"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.6,
    "snippet": "Provide high-level executive and administrative support to the COO Digital Technology - DP World GCC by ensuring seamless coordination of schedules, communications, board reporting, budget monitoring, stakeholder management, and office operations. The role requires exceptional or",
@@ -4165,7 +4110,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -4195,7 +4140,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -4225,7 +4170,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [
     "agency"
@@ -4257,7 +4202,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 1,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -4287,7 +4232,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -4317,7 +4262,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -4349,11 +4294,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-11-11",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.1,
    "snippet": "",
@@ -4379,7 +4324,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -4409,7 +4354,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -4441,7 +4386,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -4473,7 +4418,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -4505,7 +4450,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-19",
@@ -4535,7 +4480,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -4565,7 +4510,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [
     "agency"
@@ -4597,7 +4542,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -4629,7 +4574,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -4659,7 +4604,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -4689,7 +4634,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4721,7 +4666,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4753,7 +4698,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4785,7 +4730,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4817,7 +4762,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4849,7 +4794,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4881,7 +4826,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4913,7 +4858,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4945,7 +4890,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -4977,7 +4922,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -5009,7 +4954,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -5041,7 +4986,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -5073,7 +5018,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "unverified"
@@ -5105,7 +5050,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency",
@@ -5138,7 +5083,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -5168,7 +5113,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-27",
@@ -5198,7 +5143,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -5228,7 +5173,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5258,7 +5203,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5288,7 +5233,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -5318,7 +5263,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5348,7 +5293,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -5378,7 +5323,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5408,7 +5353,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5438,7 +5383,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -5468,7 +5413,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5498,7 +5443,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-19",
@@ -5528,7 +5473,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-04",
@@ -5558,7 +5503,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5588,7 +5533,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-02",
@@ -5618,7 +5563,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -5650,7 +5595,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "min_years": null,
    "flags": [
     "agency"
@@ -5682,7 +5627,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -5714,7 +5659,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -5746,13 +5691,13 @@
     "avature:Dubai Holding"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 1,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.8,
    "snippet": "Dubai Holding Corporate",
@@ -5778,7 +5723,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5808,7 +5753,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -5840,11 +5785,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Guest Service Agent joining the award-winning team at Conrad Dubai, you’ll welcome guests with grace and deliver attentive, personalised service from arrival to farewell. You’re spreading the light and warmth of hospitality by delivering memorable experiences that make the s",
@@ -5870,7 +5815,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -5900,7 +5845,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -5930,7 +5875,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -5960,7 +5905,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -5990,7 +5935,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6022,7 +5967,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-18",
@@ -6052,7 +5997,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "agency"
@@ -6084,11 +6029,11 @@
     "oracle:Wood"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.9,
    "snippet": "Wood is recruiting for a Network Engineer to join its UAE business unit focusing on providing remote engineering, administration and third-line support for secure, resilient enterprise networks across office, data centre and operational sites. This role is a full-time on-site rol",
@@ -6114,7 +6059,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 1,
    "flags": [
     "agency"
@@ -6146,7 +6091,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6176,7 +6121,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6206,7 +6151,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6236,7 +6181,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6266,7 +6211,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6298,7 +6243,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6330,7 +6275,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6362,7 +6307,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 2,
    "flags": [
     "agency"
@@ -6394,7 +6339,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6426,7 +6371,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6458,7 +6403,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "agency",
@@ -6491,7 +6436,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "unverified"
@@ -6523,7 +6468,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6553,7 +6498,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -6585,7 +6530,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -6617,7 +6562,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6647,7 +6592,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6677,7 +6622,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6707,7 +6652,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-17",
@@ -6737,7 +6682,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -6767,7 +6712,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6797,7 +6742,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6827,7 +6772,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -6857,7 +6802,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6887,7 +6832,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6917,7 +6862,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": 0,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6947,7 +6892,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -6977,7 +6922,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7007,7 +6952,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7037,7 +6982,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-15",
-   "age_days": 5,
+   "age_days": 6,
    "min_years": null,
    "flags": [
     "own_visa_preferred",
@@ -7070,7 +7015,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -7102,7 +7047,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -7134,11 +7079,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.8,
    "snippet": "As a Food & Beverage Guest Relations Executive, you’re not just supporting guests during their dining experience – you’re spreading the light and warmth of hospitality by building meaningful connections, anticipating guest needs, and creating memorable moments that enhance every ",
@@ -7164,7 +7109,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -7194,7 +7139,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7224,7 +7169,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7254,7 +7199,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7284,7 +7229,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7314,7 +7259,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7344,7 +7289,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -7374,11 +7319,11 @@
     "workable:dataone"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.0,
    "snippet": "Location Dubai, UAE Employment Full-time, 1 FTE Reporting to Chief Energy & Sustainability Officer (CESO) Scope Group-wide, starting with the Vineland and Grenoble Operations pilot Languages : English and French. WHO ARE WE? DataOne designs, develops and operates sustainable, hig",
@@ -7404,7 +7349,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -7434,7 +7379,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7464,7 +7409,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -7494,7 +7439,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -7524,7 +7469,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7556,7 +7501,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7588,7 +7533,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7620,7 +7565,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7652,7 +7597,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7684,7 +7629,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7716,7 +7661,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "agency",
@@ -7749,7 +7694,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7781,7 +7726,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7813,7 +7758,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -7845,7 +7790,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -7877,7 +7822,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7907,7 +7852,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "own_visa_preferred",
@@ -7940,7 +7885,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -7970,7 +7915,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8000,7 +7945,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8030,7 +7975,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8060,7 +8005,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8090,7 +8035,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8120,7 +8065,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8150,7 +8095,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8180,7 +8125,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8210,7 +8155,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8240,7 +8185,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8270,7 +8215,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-16",
@@ -8300,7 +8245,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8330,7 +8275,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8360,7 +8305,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8390,7 +8335,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8420,7 +8365,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8450,7 +8395,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8480,7 +8425,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8510,7 +8455,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
@@ -8540,7 +8485,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
@@ -8570,7 +8515,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "agency"
@@ -8602,7 +8547,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
@@ -8634,7 +8579,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8666,7 +8611,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8698,7 +8643,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-14",
-   "age_days": 6,
+   "age_days": 7,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8730,13 +8675,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-14",
    "is_new": false,
-   "score": 2.3,
+   "score": 1.8,
    "snippet": "**Company Description** **Job Description**\n\n**We are** currently looking for **IT End User Support for our UAE operations** with the following terms & conditions.\n\n**Technical Skills**\n\n* Windows OS administration, configuration, imaging and troubleshooting · Banking application",
    "apply_url": "https://jobs.smartrecruiters.com/VAMSystems/744000166822128-it-end-user-support-intune",
    "track": "core",
@@ -8760,13 +8705,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.3,
+   "score": 1.8,
    "snippet": "We are looking for a qualified and experienced Technical Engineer to join our construction team. The candidate will be responsible for managing technical documentation, reviewing construction drawings, preparing technical submittals, and coordinating with consultants, subcontract",
    "apply_url": "",
    "track": "core",
@@ -8790,7 +8735,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8798,7 +8743,7 @@
    "first_seen": "2026-11-17",
    "last_seen": "2026-12-16",
    "is_new": false,
-   "score": 2.0,
+   "score": 1.5,
    "snippet": "",
    "apply_url": "",
    "track": "core",
@@ -8822,7 +8767,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": 2,
    "flags": [
     "agency"
@@ -8830,7 +8775,7 @@
    "first_seen": "2026-12-13",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.0,
+   "score": 1.5,
    "snippet": "We are seeking a detail-oriented and analytical **SOPs Analyst** to join our consulting team. The successful candidate will be responsible for developing, documenting, reviewing, and improving Standard Operating Procedures (SOPs), policies, workflows, and business processes for o",
    "apply_url": "",
    "track": "core",
@@ -8854,7 +8799,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8862,7 +8807,7 @@
    "first_seen": "2026-11-02",
    "last_seen": "2026-12-16",
    "is_new": false,
-   "score": 1.6,
+   "score": 1.1,
    "snippet": "",
    "apply_url": "",
    "track": "core",
@@ -8886,7 +8831,7 @@
     "jobspy:linkedin"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [
     "unverified"
@@ -8894,7 +8839,7 @@
    "first_seen": "2026-12-15",
    "last_seen": "2026-12-16",
    "is_new": false,
-   "score": 1.0,
+   "score": 0.5,
    "snippet": "",
    "apply_url": "",
    "track": "core",
@@ -8918,13 +8863,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-14",
    "is_new": false,
-   "score": 2.2,
+   "score": 1.7,
    "snippet": "**Responsibilities**\n\n* Manage client requests and resolve issues efficiently while maintaining a positive customer experience.\n* Provide timely and professional support to clients via email, chat, or phone.\n* Coordinate with internal teams using online collaboration tools (e.g.,",
    "apply_url": "",
    "track": "wide",
@@ -8948,13 +8893,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.2,
+   "score": 1.7,
    "snippet": "*About Us:*\n\n*Shining Star Silver Trading is a well-established silver jewelry and bullion retail & wholesale store located in Bur Dubai, Dubai (near Abra Station). We are expanding our digital presence and looking for a dedicated, hands-on E-Commerce Executive to manage and grow",
    "apply_url": "",
    "track": "wide",
@@ -8978,13 +8923,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.2,
+   "score": 1.7,
    "snippet": "What you will do:\n\nChase overdue payment through call or email in Arabic and English\n\nManage a portfolio of 450-500 customers, prioritising high value balances.\n\nReconcile accounts and resolve short payment and disputes\n\nTrack promises to pay and report weekly on collection and a",
    "apply_url": "",
    "track": "wide",
@@ -9008,13 +8953,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.0,
+   "score": 1.5,
    "snippet": "Responsible for providing administrative and secretarial support to ensure the smooth daily operation of the company. Duties include managing phone calls and emails, scheduling appointments, coordinating with customers and technicians, maintaining records and documents, preparing",
    "apply_url": "",
    "track": "wide",
@@ -9038,13 +8983,13 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 2.0,
+   "score": 1.5,
    "snippet": "Job Description: Administrative Assistant – Care Provider Department\n\n**Job Title:** Care Management Administrator  \n**Department :** Admin & Operations Coordinator  \n**Location:** Abu Dhabi, UAE  \n**Employment Type:** Full-Time\n\nJob Summary\n\nWe are looking for a well-organized a",
    "apply_url": "",
    "track": "wide",
@@ -9068,7 +9013,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-13",
-   "age_days": 7,
+   "age_days": 8,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
@@ -9076,7 +9021,7 @@
    "first_seen": "2026-12-14",
    "last_seen": "2026-12-15",
    "is_new": false,
-   "score": 0.7,
+   "score": 0.2,
    "snippet": "IMMEDIATE JOINER ,OWN VISA PREFERED SHARECV TO +971522558369\n\nPay: From AED3,000.00 per month\n\nWork Location: In person",
    "apply_url": "",
    "track": "wide",
@@ -9100,7 +9045,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -9132,7 +9077,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9144,38 +9089,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "41c5673cfea60aaf",
-   "title": "Technical Consultant",
-   "employer": "Sanbook Quality Consultancy",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=2dfec0ba399ae55b",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [
-    "agency"
-   ],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.1,
-   "snippet": "We're Hiring: Technical Consultant\n\n**Company:** Sanbook Quality Consultancy (SQC)  \n**Location:** Dubai, UAE\n\nSanbook Quality Consultancy is looking for a motivated and detail-oriented **Technical Consultant** to join our team. The ideal candidate should have a strong understand",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "dc5459c57b71d22d",
@@ -9194,7 +9107,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9206,38 +9119,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "413a322c5a2c6391",
-   "title": "Data Scientist",
-   "employer": "Arab Monetary Fund",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "data_science",
-   "cv": "Data_Scientist",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4501708401",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-17",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "a049a0d3feb26774",
@@ -9256,7 +9137,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -9288,7 +9169,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9300,96 +9181,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "7a1c257e89e645fa",
-   "title": "Customer Service",
-   "employer": "Silver Scent Trading",
-   "sector": "",
-   "city": "Sharjah",
-   "location": "Sharjah, SH, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=928145cb682e0210",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "**Location:** United Arab Emirates  \n**Company:** Silver Scent Trading LLC  \n**Monthly Salary:** (AED 2,000 to 2500 ) + Accommodation + Transportation + Performance-Based Incentives\n\n**IMPORTANT REQUIREMENT: VALID UAE DRIVING LICENCE IS MANDATORY.**\n\nAbout the Role\n\nSilver Scent ",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "7d6bcaac819e534a",
-   "title": "Customer Service Representative (Walk -in 14th Dec)",
-   "employer": "West Avenue Services",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=4072348fa118c3c1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "Customer Service Executive – Travel & Tourism\n\n**Company:** West Avenue Services LLC  \n**Location:** Dubai, UAE  \n**Job Type:** Full-Time\n\nJob Overview\n\nWest Avenue Services LLC is looking for a professional, enthusiastic and customer-focused Customer Service Executive to join ou",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "e6bf4b4fc52a2aee",
-   "title": "Customer Success and Growth",
-   "employer": "Tagway RFID Solutions JLT",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=472ad99a4c500e35",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "Role Objective\n\nArabic Speaking candidate.\n\nOwn the usage, health, relationship and growth of existing Tagway customers.\n\nThis is not a traditional sales role. The AM acts as the customer's trusted point of contact, ensuring continuous product adoption and building long-term rela",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "c76e22c7204013d0",
@@ -9408,7 +9199,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9438,7 +9229,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -9468,7 +9259,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9480,36 +9271,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "9364420a209b02c8",
-   "title": "Office Coordinator",
-   "employer": "You Smart",
-   "sector": "",
-   "city": "UAE",
-   "location": "Al Quoz, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=c5dcb99b68f01161",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-12",
-   "age_days": 8,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "WALK-IN INTERVIEW: Monday, 14 December 2026, 10:00 AM – 12:00 PM\n\nOasis Mall (Office Entrance), 3rd Floor, Office 89, 2nd Interchange, Sheikh Zayed Road, Al Quoz 1, Dubai. Bring a copy of your CV.\n\nOffice Coordinator – YOU SMART, Dubai (Al Quoz)\n\nAbout us\n\nYOU SMART is a Dubai-ba",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "3efb2b9e23035bf8",
@@ -9528,7 +9289,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -9558,7 +9319,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9588,7 +9349,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-12",
-   "age_days": 8,
+   "age_days": 9,
    "min_years": null,
    "flags": [
     "own_visa_preferred"
@@ -9620,7 +9381,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -9634,39 +9395,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "a5a624c92228c3a0",
-   "title": "AI Full-Stack Engineer - Corporate Information System - CIS",
-   "employer": "ByteDance",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "ai_ml",
-   "cv": "AI_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=c222506dd8b8a61f",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed",
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": 1,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 4.0,
-   "snippet": "**Location :**  \nDubai\n  \n  \n**Team :**  \nTechnology\n  \n  \n**Employment Type :**  \nRegular\n  \n  \n**Job Code :**  \nA245803\n  \n  \nResponsibilities\n  \n  \nThe Corporate Information System (CIS) department plans and develops ByteDance's internal enterprise systems, tools, and AI-drive",
-   "apply_url": "https://joinbytedance.com/search/7717266495273863429",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "b4cdb9ff72a76412",
@@ -9685,11 +9413,11 @@
     "oracle:SSMC"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.3,
    "snippet": "",
@@ -9697,96 +9425,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": true
-  },
-  {
-   "key": "322cd1c3dad996e2",
-   "title": "AI Transformation Specialist",
-   "employer": "Algo matic",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "ai_ml",
-   "cv": "AI_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=9e84eb105da27a8b",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 3.0,
-   "snippet": "Key Responsibilities\n\n\\* Evaluate existing business and technical processes to identify opportunities for AI integration.\n\n\\* Develop and recommend an effective AI transformation strategy.\n\n\\* Discuss and collaborate with management and technical teams to understand business requ",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "55b0ffcfb9110686",
-   "title": "IT, CRM & AI Automation Specialist",
-   "employer": "carandx FZCO",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "ai_ml",
-   "cv": "AI_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=cb52cb9746855c80",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 3.0,
-   "snippet": "**About Us:**\n\nFrom Dubai to the world, CARANDX FZCO is your trusted partner in global automotive trading — connecting buyers, distributors, and importers with streamlined vehicle distribution, expert import/export, and end-to-end logistics.\n\n**Job Summary:**\n\nWe are looking for ",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "80a64c40659ad311",
-   "title": "Market Risk Analyst",
-   "employer": "PetroChina International (Middle East) Company Limited",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=0ce719c55cdaf73c",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": 2,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 3.0,
-   "snippet": "PetroChina is Hiring!\n\nPetroChina International (Middle East) Company Limited is looking for an experienced Market Risk Analyst to join our team, based in Dubai, UAE.\n\nWe are seeking a proactive and analytical professional with relevant market risk experience within the oil and g",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "cfc0264f57503515",
@@ -9805,7 +9443,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": 1,
    "flags": [
     "entry_level"
@@ -9837,7 +9475,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -9867,7 +9505,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -9879,470 +9517,6 @@
    "track": "core",
    "max_years": 3,
    "named_employer": false
-  },
-  {
-   "key": "cfaf768366c44c84",
-   "title": "IT Administrator - Intune",
-   "employer": "VAM SYSTEMS",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=9703d44ed7d0c7e1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.8,
-   "snippet": "**Company Description** **Job Description**\n\n**We are** currently looking for **IT Administrator for our UAE operations** with the following terms & conditions.\n\n**Technical Skills**\n\n* Windows OS administration, configuration, imaging and troubleshooting · Banking applications &",
-   "apply_url": "https://jobs.smartrecruiters.com/VAMSystems/744000166628085-it-administrator-intune",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "38f462ef8b73434a",
-   "title": "IT End User Support -Endpoint management -Intune",
-   "employer": "VAM SYSTEMS",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=388c4758e2d3fb5c",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.8,
-   "snippet": "**Company Description** **Job Description**\n\n**We are** currently looking for **IT End User Support for our UAE operations** with the following terms & conditions.\n\n**Technical Skills**\n\n* Windows OS administration, configuration, imaging and troubleshooting · Banking application",
-   "apply_url": "https://jobs.smartrecruiters.com/VAMSystems/744000166634116-it-end-user-support-endpoint-management-intune",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "fa73fc07fa723c86",
-   "title": "Technical Support Engineer",
-   "employer": "TLS IT Solutionts",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=bdcefda86e7cfd0f",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.8,
-   "snippet": "Join Our Team as a Technical Support Engineer!\n\nAre you passionate about solving technical puzzles and providing exceptional customer experiences? We're seeking a dedicated Technical Support Engineer to join our dynamic team and help our customers navigate through technical chall",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "6bb10fd8448529e3",
-   "title": "GIS Developer & Data Analyst",
-   "employer": "Khatib & Alami",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4501333242",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "1488b2dce080f948",
-   "title": "Sales Operations & Planning Analyst",
-   "employer": "Coty",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, Dubai, United Arab Emirates",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4500139073",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "c0ab418b470a0942",
-   "title": "Forward Deployed Solution Engineer - Romeo",
-   "employer": "AVEVA",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4499768764",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.1,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "e9a0b470f76cdc6e",
-   "title": "IT Business Analyst - Finance",
-   "employer": "TalentOne",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "business",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4499794733",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "85e9a0c82c4bcfb7",
-   "title": "Analyst - IT Solutions (Travel Domain)",
-   "employer": "Air Arabia",
-   "sector": "",
-   "city": "Sharjah",
-   "location": "Sharjah, Sharjah Emirate, United Arab Emirates",
-   "family": "analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4475792323",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-22",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": true,
-   "max_years": null
-  },
-  {
-   "key": "0204b27f709b57c3",
-   "title": "Admin/Accounts Assistant",
-   "employer": "Three A Foodstuff Trading LLC SPC",
-   "sector": "",
-   "city": "UAE",
-   "location": "Mussafah, AZ, United Arab Emirates",
-   "family": "collections",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=f73281d71ddc9ef7",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.7,
-   "snippet": "We are looking for a reliable and detail-oriented **Admin/Accountant** to join our team in Musaffah. The candidate will be responsible for maintaining accurate bookkeeping records, entering daily financial transactions into the company's accounting system, and handling administra",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "cd5dd9cfcf08db05",
-   "title": "Call Center Agent",
-   "employer": "Victory line Financial Introduction LLC",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=971c4d2ae8d8381b",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.7,
-   "snippet": "* Excellent communication and interpersonal skills.\n* Strong persuasive and negotiation skills.\n* Ability to handle rejection and remain motivated.\n* Make outbound calls to potential and existing customers to promote products/services.\n* Understand customer needs and offer suitab",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "825df991f8e6c2af",
-   "title": "Data Entry Operator",
-   "employer": "WATER SEAL INSULATION MAT.CONT.CO.LLC",
-   "sector": "",
-   "city": "Sharjah",
-   "location": "Sharjah, SH, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "junior",
-   "url": "https://ae.indeed.com/viewjob?jk=efd749e7672b9d93",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.7,
-   "snippet": "Key Responsibilities\n\n* Coordinate and monitor daily site activities and operations.\n* Liaise with site engineers, supervisors, subcontractors, and management.\n* Ensure work schedules and project timelines are followed.\n* Prepare and maintain site reports, records, and documentat",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "f0cd80ac1fb4b296",
-   "title": "Call Center Agent",
-   "employer": "PROJECT SEVEN CONSULTING AND MANAGING PROJECTS",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=885cd5fffd0ac594",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "We are looking for a professional, motivated, and customer-focused Call Center Agent to join our medical center. The candidate will be responsible for handling patient inquiries, promoting medical and aesthetic services, scheduling appointments, and converting inquiries into conf",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "848175a42e58aeff",
-   "title": "Customer Service Representative",
-   "employer": "Travel Bot",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, AZ, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=733a9cab7a623fd4",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-11-17",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "We are seeking a motivated and customer-focused individual to join our tourism company as a Customer Service Representative.\n\n**Key Responsibilities:**\n\n* Handle customer inquiries via phone, email, and chat with professionalism and efficiency.\n* Assist customers with bookings, c",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "e5f78f4dcaff6fd4",
-   "title": "Customer Service/ Operations",
-   "employer": "FASTER EXPRESS AND CARGO",
-   "sector": "",
-   "city": "UAE",
-   "location": "Ras Al Khor, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=c64c411106efa6b8",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-11-24",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "**Key Responsibilities**\n\n* Handle customer inquiries, complaints, and shipment updates professionally.\n* Coordinate daily logistics operations and ensure timely deliveries.\n* Monitor shipments and follow up on pending tasks.\n* Identify problems and take prompt action to resolve ",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "e39b44fe99d40118",
-   "title": "E-Commerce Executive (UK)",
-   "employer": "BIN SHABIB GROUP",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "operations",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=43cf99b7477fc463",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "Job Description – UK E-commerce Executive\n\n**Location:** UAE  \n**Joining:** Immediate  \n**Department:** E-commerce\n\nJob Summary\n\nWe are looking for an experienced and results-driven UK E-commerce Executive to manage and grow the company's online business across UK marketplaces, p",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "f1b3a32e07abc815",
@@ -10361,7 +9535,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-12",
@@ -10373,126 +9547,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "780b131904f45f6f",
-   "title": "Logistics Coordinator",
-   "employer": "CRA Trading LLC",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "operations",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=db1d1a5b6e9e144b",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "**Job Description – Logistics Coordinator**\n\nWe are a fast-growing trading company seeking a highly motivated and detail-oriented Logistics Coordinator to coordinate daily logistics activities and ensure the smooth movement of goods and shipments. The role involves managing shipm",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "53aaafcf0b4347b4",
-   "title": "Patient Coordinator",
-   "employer": "PROJECT SEVEN CONSULTING AND MANAGING PROJECTS",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=44e46eb4c83fce36",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "The Patient Coordinator is responsible for managing the patient journey from initial inquiry to treatment completion, ensuring excellent customer service, smooth communication, and high patient satisfaction.\n\nPay: AED3,000.00 - AED4,000.00 per month\n\nWork Location: In person",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "5ea6d5f672590d53",
-   "title": "Admin Assistant",
-   "employer": "Heilbronn Contracting",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=df8eaaea6cbb8fc4",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "**Job Summary**\n\nWe are looking for a well-organised, professional and presentable HR & Administration Assistant / Receptionist to provide day-to-day administrative and HR support while managing the front desk and reception area. The successful candidate will be responsible for w",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "f41e0fa4c221849c",
-   "title": "Administrative Assistant – Healthcare",
-   "employer": "Sitters Child Care Services",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, AZ, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=5d62d090f00be1c4",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "Job Description: Administrative Assistant – Care Provider Department\n\n**Job Title:** Care Management Administrator  \n**Department :** Admin & Operations Coordinator  \n**Location:** Abu Dhabi, UAE  \n**Employment Type:** Full-Time\n\nJob Summary\n\nWe are looking for a well-organized a",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "640bd72e3bd7f794",
@@ -10511,7 +9565,7 @@
     "jobspy:indeed"
    ],
    "posted": "2026-12-11",
-   "age_days": 9,
+   "age_days": 10,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -10523,292 +9577,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "1087e6f16f34a71b",
-   "title": "Call Center Agent",
-   "employer": "ASUS",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4500165016",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "a577e2f07448bb5f",
-   "title": "Customer Support (Arabic)",
-   "employer": "Waxpoint Technologies",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4501311351",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "22da27eb72b88d48",
-   "title": "Guest Service Officer",
-   "employer": "Hyatt Centric",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, Dubai, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4448308204",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-22",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "4cd9fabb00b82ef6",
-   "title": "Guest Services Receptionist",
-   "employer": "Reliant Systems",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4501344598",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "f8dc3c962ac6721c",
-   "title": "Office Assistant",
-   "employer": "HFRE Properties",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=5ffba7c0ce3b74c1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "own_visa_preferred"
-   ],
-   "first_seen": "2026-12-12",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.0,
-   "snippet": "**About the Role**\n\nWe are looking for a reliable, neat, and punctual Office Assistant **(Male or Female)** to support daily office operations at our Business Bay office in Dubai. You will be responsible for maintaining office cleanliness, managing the pantry, and assisting staff",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "954600483174ae6e",
-   "title": "Customer Service Representative- Arabic Speaker",
-   "employer": "TASC Outsourcing",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi Emirate, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4500159200",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "agency",
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": -0.3,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "e1a3d9160eabf430",
-   "title": "TAMM Coordinator (m/f/d)",
-   "employer": "Halian | Managed Services, Recruitment Agency & Contract Staffing",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi Emirate, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4500112964",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-11",
-   "age_days": 9,
-   "min_years": null,
-   "flags": [
-    "agency",
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": -0.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "95a8e63c9c89ff8f",
-   "title": "2027 MUFG Global Corporate & Investment Banking Rotational Analyst Program - Dubai",
-   "employer": "MUFG",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=72eba15889748cda",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 3.0,
-   "snippet": "**Do you want your voice heard and your actions to count?**\n\nDiscover your opportunity with Mitsubishi UFJ Financial Group (MUFG), one of the world’s leading financial groups. Across the globe, we’re 150,000 colleagues, striving to make a difference for every client, organization",
-   "apply_url": "https://mufgub.wd3.myworkdayjobs.com/en-US/MUFG-Careers/job/Dubai/XMLNAME-2027-MUFG-Global-Corporate---Investment-Banking-Rotational-Analyst-Program---Dubai_10081182-WD",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "73cebcff58e5ccd7",
-   "title": "Guest Service Officer - Telecommunications",
-   "employer": "Hyatt",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=2942846eca8c9165",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.7,
-   "snippet": "**Summary**\n-----------\n\nPark Hyatt Dubai is seeking a professional and service-oriented Guest Services Officer – Telecommunications to be the first point of contact for guests through the hotel's telephone system. The successful candidate will handle incoming and outgoing calls,",
-   "apply_url": "https://careers.hyatt.com/en-US/careers/details/10880/DUB007016",
-   "track": "wide",
-   "named_employer": true,
-   "max_years": null
   },
   {
    "key": "c615d20bdbd0fae9",
@@ -10827,11 +9595,11 @@
     "phenom:ADCB"
    ],
    "posted": "2026-12-10",
-   "age_days": 10,
+   "age_days": 11,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.6,
    "snippet": "Join our team as an Analyst - Client Experience and Projects Delivery, supporting project coordination and process improvement within the Corporate Wealth & Investment Banking Group. You will collect and analyse data, maintain project trackers, and assist with reporting. Ideal fo",
@@ -10839,36 +9607,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": true
-  },
-  {
-   "key": "695516c1781ff46b",
-   "title": "Linux Systems Engineer",
-   "employer": "Hyperfusion Computing Services FZE",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=5e2b19bfa07173bf",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 2.6,
-   "snippet": "**Position:** Linux Systems Engineer\n\n**Duties:**\n\nThe Linux System Engineer will be responsible for & assisting in the design, deployment handling and the day-to-day operations of Hyperfusion’s Linux based server fleet and container platforms. You will work closely with the deve",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "e13a7891d7159e02",
@@ -10887,11 +9625,11 @@
     "oracle:First Abu Dhabi Bank"
    ],
    "posted": "2026-12-10",
-   "age_days": 10,
+   "age_days": 11,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.4,
    "snippet": "",
@@ -10899,509 +9637,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": true
-  },
-  {
-   "key": "95694b2f7e42db43",
-   "title": "SimCorp Application Support Specialist",
-   "employer": "bankfab",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, AZ, United Arab Emirates",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=2c177cca424db187",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.8,
-   "snippet": "Job Description\n\n**JOB SUMMARY / INTRODUCTION**\n\nProvide day-to-day support for FAB Asset Management’s SimCorp front-to-back SaaS investment platform, ensuring reliable batch and interface processing, controlled user access, accurate data extracts and mappings, and effective inci",
-   "apply_url": "https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/requisitions/preview/3475",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "d145c7ad3ff4081f",
-   "title": "Applied AI Engineer",
-   "employer": "Revolut",
-   "sector": "",
-   "city": "UAE",
-   "location": "United Arab Emirates",
-   "family": "ai_ml",
-   "cv": "AI_Engineer",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4474625005",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "921554cedc7ce7dd",
-   "title": "Cloudera Data Engineer",
-   "employer": "Maaloomatiia Academy",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, Dubai, United Arab Emirates",
-   "family": "data_eng",
-   "cv": "Data_Engineer",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4387509817",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-19",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "247b2fe8ea71f17d",
-   "title": "Data Transfer Analyst",
-   "employer": "MPH",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4498759231",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "c51d191b3f6b2a30",
-   "title": "Customer Service Representative",
-   "employer": "First Abu Dhabi Bank (FAB)",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi Emirate, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4336522853",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-22",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": true,
-   "max_years": null
-  },
-  {
-   "key": "3519ba6d06356c1d",
-   "title": "Backend &amp; Integration Engineer",
-   "employer": "Pinnacle",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4498736982",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.1,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "47c2206fd644fc1f",
-   "title": "Business Analyst",
-   "employer": "LanceSoft Middle East",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "business",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4499697261",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-11-22",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "19e1241e9fc45eec",
-   "title": "IT Business Analyst",
-   "employer": "Midea Group",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "business",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4498740254",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "698cafe3d0a2fb4f",
-   "title": "Retail Business Analyst",
-   "employer": "LanceSoft Middle East",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "business",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4498718899",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "5f17748035177f92",
-   "title": "Junior Coordinator",
-   "employer": "Mobio Transfers",
-   "sector": "",
-   "city": "Abu Dhabi",
-   "location": "Abu Dhabi, AZ, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "junior",
-   "url": "https://ae.indeed.com/viewjob?jk=1b1c75ba6848c09c",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 3.7,
-   "snippet": "Junior Coordinator to join an established wedding planning team in Abu Dhabi.\n\n**Job Details**\n\n* **Role:** Junior Coordinator (Full-time, Entry-Level)\n* **Location:** Abu Dhabi (mostly on-site, with some remote days agreed with the team)\n* **Schedule:** Full-time (evenings and w",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "f49ef94768cc1b16",
-   "title": "Customer Services Specialist (S•O•S Services Interpreter)",
-   "employer": "Caterpillar",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=da71aa4e72fda6a1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "**Career Area:**\n\nProduct Support\n\n**Job Description:**\n\n**Your Work Shapes the World at Caterpillar Inc.**\n\nWhen you join Caterpillar, you're joining a global team who cares not just about the work we do – but also about each other. We are the makers, problem solvers, and future",
-   "apply_url": "https://careers.caterpillar.com/en/jobs/r0000408062/customer-services-specialist-s-o-s-services-interpreter/",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "1e38dccb5ca7a2cb",
-   "title": "Guest Service Executive",
-   "employer": "The Meydan Hotel",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=18e08206ee1aedf1",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed",
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.7,
-   "snippet": "Guest Service Executive\n  \n(20256)\n\n  \n\nSituated at the heart of Dubai’s world-renowned Meydan Racecourse, The Meydan Hotel offers an elevated hospitality experience where contemporary luxury meets dynamic energy. Overlooking one of the world’s most iconic horse racing destinatio",
-   "apply_url": "https://jobs.kerzner.com/job/Dubai-Guest-Service-Executive/733709522/",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "8e902061306ebcd0",
-   "title": "F&B Coordinator",
-   "employer": "บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน)",
-   "sector": "",
-   "city": "Ras Al-Khaimah",
-   "location": "Ras al-Khaimah, RK, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=29e11a39a8f74673",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "**Job Location:**\n\nAnantara Mina Al Arab Ras Al Khaimah Resort&#xa;&#xa;\n\nAnantara Hotels & Resorts is a global luxury hotel and resort brand rooted in Thai culture, with an intrinsic sense of authentic hospitality. Inspired by the Sanskrit word meaning ‘without end’, our spirit ",
-   "apply_url": "https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Ras-al-Khaimah-United-Arab-Emirates/F-B-Coordinator_JR117799",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "b396e5556095a238",
-   "title": "Secretary and Document Controller",
-   "employer": "AECOM",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=e7f35068f3cee2f9",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 1.5,
-   "snippet": "**Company Description**\n\n**Work with Us. Change the World.**\n\nAt AECOM, we're delivering a better world. Whether improving your commute, keeping the lights on, providing access to clean water, or transforming skylines, our work helps people and communities thrive. We are the worl",
-   "apply_url": "https://jobs.smartrecruiters.com/AECOM2/744000166504678-secretary-and-document-controller",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "0d6dec8a82f7bbb3",
-   "title": "Customer Service Executive",
-   "employer": "FITT Meals",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4498703347",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
-  },
-  {
-   "key": "3feba06efa57a9bd",
-   "title": "Guest Service Officer - Telecommunications",
-   "employer": "Park Hyatt",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, Dubai, United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.linkedin.com/jobs/view/4500864357",
-   "source": "jobspy:linkedin",
-   "source_type": "linkedin",
-   "seen_on": [
-    "jobspy:linkedin"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 10,
-   "min_years": null,
-   "flags": [
-    "unverified"
-   ],
-   "first_seen": "2026-12-13",
-   "last_seen": "2026-12-13",
-   "is_new": false,
-   "score": 0.2,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "named_employer": false,
-   "max_years": null
   },
   {
    "key": "5e4a5aee753804d1",
@@ -11420,11 +9655,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-12-07",
-   "age_days": 13,
+   "age_days": 14,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.1,
    "snippet": "",
@@ -11450,11 +9685,11 @@
     "greenhouse:bybit"
    ],
    "posted": "2026-12-07",
-   "age_days": 13,
+   "age_days": 14,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-08",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.0,
    "snippet": "About Us Established in 2018, Bybit is one of the world’s leading cryptocurrency exchanges and digital financial platforms, serving over 90 million users across more than 200 countries and regions. Powered by world-class technology and a user-first mindset, Bybit delivers a seaml",
@@ -11480,11 +9715,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-12-04",
-   "age_days": 16,
+   "age_days": 17,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.5,
    "snippet": "To drive call center performance through outbound and inbound calls in accordance with call center policies and procedures.",
@@ -11510,11 +9745,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-12-04",
-   "age_days": 16,
+   "age_days": 17,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.3,
    "snippet": "A Reservation Agent at Waldorf Astoria Ras Al Khaimah is responsible for processing guest reservations accurately and efficiently in accordance with Hilton brand standards. The role involves handling reservation inquiries in a professional, friendly, and courteous manner, ensurin",
@@ -11540,11 +9775,11 @@
     "greenhouse:bybit"
    ],
    "posted": "2026-12-04",
-   "age_days": 16,
+   "age_days": 17,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.0,
    "snippet": "About Us Established in 2018, Bybit is one of the world’s leading cryptocurrency exchanges and digital financial platforms, serving over 90 million users across more than 200 countries and regions. Powered by world-class technology and a user-first mindset, Bybit delivers a seaml",
@@ -11570,13 +9805,13 @@
     "workable:rotana-hotels"
    ],
    "posted": "2026-12-02",
-   "age_days": 18,
+   "age_days": 19,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.7,
    "snippet": "We are currently looking for dynamic and self-motivated Front Office professionals who want to move their careers forward. As a Telephone Operator you are responsible to handle every phone call with importance to provide professional and customer focused response to our guests, e",
@@ -11602,11 +9837,11 @@
     "amazon"
    ],
    "posted": "2026-12-01",
-   "age_days": 19,
+   "age_days": 20,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-28",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 6.0,
    "snippet": "When you join Amazon as an Area/Shift Manager, you’ll gain experience leading a large and diverse team to make sure your area of the business keeps pace with demand. In this hands-on role, you’ll learn - University degree (Bachelor's or Master's degree), completed before start da",
@@ -11632,7 +9867,7 @@
     "workday:Accenture"
    ],
    "posted": "2026-11-29",
-   "age_days": 21,
+   "age_days": 22,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-13",
@@ -11662,11 +9897,11 @@
     "oracle:DP World"
    ],
    "posted": "2026-11-27",
-   "age_days": 23,
+   "age_days": 24,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.1,
    "snippet": "Crewing Coordinator is responsible in ensuring that crew are relieved on time and that all shipboard personnel are holding valid STCW documents including Flag State certification and client’s mandated training requirements. To mobilize sea staff to their assigned vessels, ensure ",
@@ -11696,7 +9931,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "About us: Tabby is on a mission to give people power over their money. For too long, financial systems have worked for the institutions that built them, not the people using them. Runaway interest, fine print and limited access have left many behind, feeling shut out of a system ",
@@ -11722,13 +9957,13 @@
     "oracle:NMC Healthcare"
    ],
    "posted": "2026-11-26",
-   "age_days": 24,
+   "age_days": 25,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.3,
    "snippet": "Summary You will be the first point of contact for our patients, providing them with exceptional customer service and support. Ensuring calls to and from the hospital are attended promptly, politely and to the entire satisfaction of the patient. Answering incoming calls, managing",
@@ -11754,13 +9989,13 @@
     "oracle:Al Tayer Group"
    ],
    "posted": "2026-11-26",
-   "age_days": 24,
+   "age_days": 25,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.1,
    "snippet": "",
@@ -11786,11 +10021,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-11-24",
-   "age_days": 26,
+   "age_days": 27,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-20",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.3,
    "snippet": "As a Cluster Reservations Agent, you’re not just handling booking inquiries – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -11816,11 +10051,11 @@
     "oracle:NMC Healthcare"
    ],
    "posted": "2026-11-24",
-   "age_days": 26,
+   "age_days": 27,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.3,
    "snippet": ".",
@@ -11846,11 +10081,11 @@
     "greenhouse:bybit"
    ],
    "posted": "2026-11-24",
-   "age_days": 26,
+   "age_days": 27,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "About Us Established in 2018, Bybit is one of the world’s leading cryptocurrency exchanges and digital financial platforms, serving over 90 million users across more than 200 countries and regions. Powered by world-class technology and a user-first mindset, Bybit delivers a seaml",
@@ -11876,11 +10111,11 @@
     "workable:dataone"
    ],
    "posted": "2026-11-24",
-   "age_days": 26,
+   "age_days": 27,
    "min_years": 2,
    "flags": [],
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.6,
    "snippet": "Odoo Developer Location: Dubai, UAE | Full-time Reporting to: Developer Lead Experience: 2–3 years of software development experience, including at least 1 year of hands-on Odoo development Travel: Not required WHO ARE WE? DataOne designs, develops, and operates sustainable AI Fa",
@@ -11906,11 +10141,11 @@
     "phenom:Majid Al Futtaim"
    ],
    "posted": "2026-11-23",
-   "age_days": 27,
+   "age_days": 28,
    "min_years": 1,
    "flags": [],
    "first_seen": "2026-11-24",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.3,
    "snippet": "We are expanding our team: As a Customer Service Coordinator, you will support the execution and delivery of the bespoke Customer Service programme at our MAF Mall. You will manage performance, people, and operational standards, requiring strong organisational and communication s",
@@ -11936,11 +10171,11 @@
     "ashby:easygenerator"
    ],
    "posted": "2026-11-23",
-   "age_days": 27,
+   "age_days": 28,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-18",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "We’re looking for an organised, proactive Accounts Receivable Administrator to support customer payment follow-ups and vendor registrations. This is a coordination and communication role, an accounting background isn’t required. \n\n\n\nWhat you’ll do\n\n - Follow up with customers on ",
@@ -11972,7 +10207,7 @@
     "unverified"
    ],
    "first_seen": "2026-11-21",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 1.7,
    "snippet": "",
@@ -11998,7 +10233,7 @@
     "workday:DXC Technology"
    ],
    "posted": "2026-11-19",
-   "age_days": 31,
+   "age_days": 32,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -12030,7 +10265,7 @@
     "workday:DXC Technology"
    ],
    "posted": "2026-11-19",
-   "age_days": 31,
+   "age_days": 32,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -12062,7 +10297,7 @@
     "workday:DXC Technology"
    ],
    "posted": "2026-11-19",
-   "age_days": 31,
+   "age_days": 32,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -12094,7 +10329,7 @@
     "workday:DXC Technology"
    ],
    "posted": "2026-11-19",
-   "age_days": 31,
+   "age_days": 32,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -12126,11 +10361,11 @@
     "oracle:PureHealth"
    ],
    "posted": "2026-11-18",
-   "age_days": 32,
+   "age_days": 33,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-18",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12162,7 +10397,7 @@
     "unverified"
    ],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 1.8,
    "snippet": "",
@@ -12188,11 +10423,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-11-15",
-   "age_days": 35,
+   "age_days": 36,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-17",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "As a Telephone Operator, you’re not just handling incoming telephone calls – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
@@ -12218,13 +10453,13 @@
     "workable:rotana-hotels"
    ],
    "posted": "2026-11-13",
-   "age_days": 37,
+   "age_days": 38,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "We are currently looking for dynamic, and self motivated Front Office professionals whowant to move their careers forward. As a Guest Service Agent you are responsible to provide professional and customer focusedservice to our guests, ensuring their stay will become a memorable e",
@@ -12250,13 +10485,13 @@
     "workable:rotana-hotels"
    ],
    "posted": "2026-11-12",
-   "age_days": 38,
+   "age_days": 39,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "We are looking for passionate, dynamic and guest-focused Revenue professionals who take pride in delivering outstanding customer service and creative solutions to our guests. As a Reservations Agent, you will keep communication effective on all reservations, so that service is sm",
@@ -12282,13 +10517,13 @@
     "oracle:Al Tayer Group"
    ],
    "posted": "2026-11-11",
-   "age_days": 39,
+   "age_days": 40,
    "min_years": 0,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.1,
    "snippet": "",
@@ -12314,11 +10549,11 @@
     "oracle:NMC Healthcare"
    ],
    "posted": "2026-11-11",
-   "age_days": 39,
+   "age_days": 40,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.1,
    "snippet": "Responsible to provide a range of duties including greeting patients when they enter the medical facility, confirming and registration of new patients, billing, insurance, answering calls and checking emails on a regular basis.",
@@ -12344,11 +10579,11 @@
     "workable:rotana-hotels"
    ],
    "posted": "2026-11-11",
-   "age_days": 39,
+   "age_days": 40,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 1.5,
    "snippet": "We are currently seeking for an enthusiastic and committed individual with exceptional communication skills that prides herself on her ability to deliver extraordinary levels of service and provide creative solutions. As a Secretary you are responsible to provide a full range of ",
@@ -12374,13 +10609,13 @@
     "workable:rotana-hotels"
    ],
    "posted": "2026-11-06",
-   "age_days": 44,
+   "age_days": 45,
    "min_years": null,
    "flags": [
     "entry_level"
    ],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.7,
    "snippet": "We are currently looking for dynamic and self-motivated Front Office professionals who are eager to advance their careers. As a Telephone Operator , you will be responsible for handling all incoming and outgoing calls professionally and efficiently, ensuring guests receive except",
@@ -12406,11 +10641,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-11-03",
-   "age_days": 47,
+   "age_days": 48,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12436,11 +10671,11 @@
     "oracle:ADIB"
    ],
    "posted": "2026-10-27",
-   "age_days": 54,
+   "age_days": 55,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12466,11 +10701,11 @@
     "oracle:Aster DM Healthcare"
    ],
    "posted": "2026-10-27",
-   "age_days": 54,
+   "age_days": 55,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12496,11 +10731,11 @@
     "avature:Dubai Holding"
    ],
    "posted": "2026-10-23",
-   "age_days": 58,
+   "age_days": 59,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 5.0,
    "snippet": "Dubai Holding Corporate Leaders of Tomorrow Dubai Holding Corporate",
@@ -12526,11 +10761,11 @@
     "ashby:easygenerator"
    ],
    "posted": "2026-10-19",
-   "age_days": 62,
+   "age_days": 63,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-11",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 1.5,
    "snippet": "We’re looking for a Product Analyst to turn product usage data into clear insights that shape what we build next and how our customers get value from it.\n\n\n\n\nWHAT YOU WILL BE DOING\n\n - Run deep dive analyses and root cause investigations into product and business metrics.\n\n - Bui",
@@ -12556,11 +10791,11 @@
     "oracle:Hilton"
    ],
    "posted": "2026-10-05",
-   "age_days": 76,
+   "age_days": 77,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-30",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12586,11 +10821,11 @@
     "oracle:Aster DM Healthcare"
    ],
    "posted": "2026-09-24",
-   "age_days": 87,
+   "age_days": 88,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12616,11 +10851,11 @@
     "amazon"
    ],
    "posted": "2026-09-18",
-   "age_days": 93,
+   "age_days": 94,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-15",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.6,
    "snippet": "If you are a supply chain professional with a passion to innovate and contribute in a fast paced growing environment, you might be a good fit to join Amazon.com Supply chain team. This role involves big - Speak, write, and read fluently in English - Experience with SQL and Python",
@@ -12646,11 +10881,11 @@
     "ashby:cohere"
    ],
    "posted": "2026-09-10",
-   "age_days": 101,
+   "age_days": 102,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 1.6,
    "snippet": "WHO ARE WE?\n\nCohere is the leading security-first enterprise AI company.  We build cutting-edge foundation AI models and end-to-end products that are designed to solve real-world business problems.\n\nWe’re training and deploying frontier models for enterprises who are building AI ",
@@ -12676,11 +10911,11 @@
     "workable:fuseenergy"
    ],
    "posted": "2026-09-03",
-   "age_days": 108,
+   "age_days": 109,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-09",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.0,
    "snippet": "Fuse Energy is an energy startup on a mission to make energy abundant and affordable, fast. We combine first-principles thinking with cutting-edge technology to build a radically better energy system. We've raised over $200M from top-tier investors including Balderton, Lakestar, ",
@@ -12706,11 +10941,11 @@
     "oracle:Aster DM Healthcare"
    ],
    "posted": "2026-09-01",
-   "age_days": 110,
+   "age_days": 111,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
    "snippet": "",
@@ -12729,21 +10964,21 @@
    "family": "customer",
    "cv": "General",
    "seniority": "unspecified",
-   "url": "https://careers.majidalfuttaim.com/global/en/job/22359",
+   "url": "https://careers.majidalfuttaim.com/global/en/job/22358",
    "source": "phenom:Majid Al Futtaim",
    "source_type": "employer",
    "seen_on": [
     "phenom:Majid Al Futtaim"
    ],
    "posted": "2026-08-24",
-   "age_days": 118,
+   "age_days": 119,
    "min_years": 0,
    "flags": [],
    "first_seen": "2026-11-16",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 2.3,
-   "snippet": "Join us as a Customer Service Officer, delivering excellent service to guests across the Leisure, Entertainment, and Cinemas sector. Engage professionally, resolve complaints, and support bookings and sales. Ideal for candidates with strong customer service skills and a backgroun",
+   "snippet": "Join our team as a Customer Service Officer, delivering excellent service to guests across the Leisure, Entertainment and Cinemas sector. Engage professionally, resolve complaints, and support bookings and sales. Ideal for candidates with strong customer service skills and a back",
    "apply_url": "",
    "track": "wide",
    "max_years": 3,
@@ -12768,11 +11003,11 @@
     "greenhouse:cobblestoneenergy4"
    ],
    "posted": "2026-06-12",
-   "age_days": 191,
+   "age_days": 192,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 4.2,
    "snippet": "Employment Type: Full-time & Permanent. Job Location: Dubai, UAE (We provide visa sponsorship & relocation assistance). Salary: USD 65,000 per annum + performance based bonus - 0% tax environment. Employee Share Scheme : Opportunity to join Cobblestone Employee Share Scheme. Annu",
@@ -12800,11 +11035,11 @@
     "greenhouse:cobblestoneenergy4"
    ],
    "posted": "2026-06-12",
-   "age_days": 191,
+   "age_days": 192,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-11-02",
-   "last_seen": "2026-12-20",
+   "last_seen": "2026-12-21",
    "is_new": false,
    "score": 3.2,
    "snippet": "Employment Type: Full-time & Permanent. Job Location: Dubai, UAE (We provide visa sponsorship & relocation assistance). Salary: USD 65,000 per annum + performance based bonus - 0% tax environment. Employee Share Scheme : Opportunity to join Cobblestone Employee Share Scheme. Annu",
