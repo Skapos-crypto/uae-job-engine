@@ -1,6 +1,6 @@
 {
  "workday": {
-  "read": "2026-12-19 20:24",
+  "read": "2026-12-21 21:08",
   "jobs": [
    {
     "key": "c43b371c9cd95c6e",
@@ -19,11 +19,11 @@
      "workday:Accenture"
     ],
     "posted": "2026-12-17",
-    "age_days": 2,
+    "age_days": 4,
     "min_years": null,
     "flags": [],
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 4.1,
     "snippet": "",
@@ -49,11 +49,11 @@
      "workday:Accenture"
     ],
     "posted": "2026-11-29",
-    "age_days": 20,
+    "age_days": 22,
     "min_years": null,
     "flags": [],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 2.6,
     "snippet": "",
@@ -78,14 +78,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-19",
+    "posted": "2026-11-21",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 5.8,
     "snippet": "",
@@ -110,14 +110,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-19",
+    "posted": "2026-11-21",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 7.0,
     "snippet": "",
@@ -142,14 +142,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-19",
+    "posted": "2026-11-21",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 6.4,
     "snippet": "",
@@ -174,14 +174,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-19",
+    "posted": "2026-11-21",
     "age_days": 30,
     "min_years": 0,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 6.4,
     "snippet": "",
@@ -206,20 +206,82 @@
     "seen_on": [
      "workday:Cigna"
     ],
-    "posted": "2026-12-18",
-    "age_days": 1,
+    "posted": "2026-12-21",
+    "age_days": 0,
     "min_years": 1,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-19",
+    "last_seen": "2026-12-21",
     "is_new": false,
     "score": 4.8,
-    "snippet": " 1. JOB PURPOSE The Jobholder serves customers\\members by determining requirements, answering inquiries, resolving problems, fulfilling requests, and maintaining database. He / She should provide accurate and information to customers. 2. RESPONSIBILITIES AND DUTIES • Receive in-b",
+    "snippet": "",
     "apply_url": "",
     "track": "wide",
     "max_years": 2,
+    "named_employer": true
+   },
+   {
+    "key": "64e8ae8d7578eb9e",
+    "title": "Policy Management Associate Analyst (Nas Neuron)",
+    "employer": "Cigna",
+    "sector": "insurance",
+    "city": "Dubai",
+    "location": "UAE Dubai - Nas Neuron",
+    "family": "business",
+    "cv": "Data_Analyst",
+    "seniority": "junior",
+    "url": "https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Policy-Management-Associate-Analyst--Nas-Neuron-_26015091",
+    "source": "workday:Cigna",
+    "source_type": "employer",
+    "seen_on": [
+     "workday:Cigna"
+    ],
+    "posted": "2026-12-21",
+    "age_days": 0,
+    "min_years": null,
+    "flags": [],
+    "first_seen": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "is_new": true,
+    "score": 5.6,
+    "snippet": " JOB PURPOSE Primary Objective of the Executive is to update the policy census and issue Network access cards. As an additional task, the Executive is required to assist the other/junior Executives in achieving their targets (e.g. KPI-TAT) by guiding them in clearing ambiguities ",
+    "apply_url": "",
+    "track": "core",
+    "max_years": null,
+    "named_employer": true
+   },
+   {
+    "key": "7d0260102ce7f4c8",
+    "title": "Monitoring & Diagnostic Insight Engineer",
+    "employer": "GE Vernova",
+    "sector": "energy",
+    "city": "Dubai",
+    "location": "Dubai",
+    "family": "bi",
+    "cv": "Data_Analyst",
+    "seniority": "unspecified",
+    "url": "https://gevernova.wd5.myworkdayjobs.com/en-US/Vernova_ExternalSite/job/Dubai/Monitoring---Diagnostic-Insight-Engineer_R5061477-2",
+    "source": "workday:GE Vernova",
+    "source_type": "employer",
+    "seen_on": [
+     "workday:GE Vernova"
+    ],
+    "posted": "2026-12-21",
+    "age_days": 0,
+    "min_years": null,
+    "flags": [
+     "entry_level"
+    ],
+    "first_seen": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "is_new": true,
+    "score": 6.1,
+    "snippet": " Job Description Summary Help keep power plants running around the world. At GE Vernova's Monitoring and Diagnostics (M&D) Center in Gas Power, you review turbine data from over 900 power plants and 3,000 turbines. It is the largest power generation monitoring facility in the wor",
+    "apply_url": "",
+    "track": "core",
+    "max_years": null,
     "named_employer": true
    }
   ],
