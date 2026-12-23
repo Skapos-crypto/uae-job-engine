@@ -48,9 +48,9 @@
   "ran": "2026-12-23"
  },
  "workday:Cleveland Clinic Abu Dhabi": {
-  "fails": 66,
+  "fails": 67,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-20",
+  "ran": "2026-12-23",
   "error": "SourceError: workday ccf: HTTP 429, too many requests"
  },
  "oracle:Emirates NBD": {
@@ -114,7 +114,7 @@
   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests"
  },
  "jibe:M42": {
-  "fails": 11,
+  "fails": 12,
   "last_ok": "2026-12-17",
   "ran": "2026-12-23",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&li"
@@ -244,7 +244,7 @@
   "ran": "2026-12-23"
  },
  "ashby:mexdigital": {
-  "fails": 22,
+  "fails": 23,
   "last_ok": "2026-12-13",
   "ran": "2026-12-23",
   "error": "ashby mexdigital: 404"
@@ -321,9 +321,10 @@
   "ran": "2026-12-23"
  },
  "oracle:Dell": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-23",
-  "ran": "2026-12-23"
+  "ran": "2026-12-23",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='enterpriseplatform.dell.com', port=443): Read timed out. (read timeout=40)"
  },
  "oracle:SSMC": {
   "fails": 0,
@@ -403,13 +404,13 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-22",
-  "ran": "2026-12-22"
+  "last_ok": "2026-12-23",
+  "ran": "2026-12-23"
  },
  "jobspy:linkedin": {
   "fails": 0,
-  "last_ok": "2026-12-22",
-  "ran": "2026-12-22"
+  "last_ok": "2026-12-23",
+  "ran": "2026-12-23"
  },
  "workday:GE HealthCare": {
   "fails": 65,
@@ -424,7 +425,7 @@
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
  },
  "jibe:Schneider Electric": {
-  "fails": 11,
+  "fails": 12,
   "last_ok": "2026-12-17",
   "ran": "2026-12-23",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&"
