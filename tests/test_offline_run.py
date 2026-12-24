@@ -812,6 +812,15 @@ def main():
         assert status["bayt_from_pc"] == "2026-11-10 12:20", status
         assert any(x.endswith("[latest_bayt.md](latest_bayt.md), last on 2026-11-10 12:20")
                    for x in run.status_lines(status, True)), run.status_lines(status, True)
+        # with pc_bayt empty (Bayt switched off on 24 Dec 2026) the panel says it is not searched and still
+        # links the last file; with searches listed it says they are read from a PC
+        assert status.get("bayt_off") and any(x.startswith("- **Bayt:** not searched")
+                                               for x in run.status_lines(status, True)), status
+        search["pc_bayt"] = ["data analyst"]
+        status = run.run_status({"amazon": {"ok": True}}, {}, latest9["jobs"], TODAY)
+        assert not status.get("bayt_off") and any("read from a PC into [latest_bayt.md]" in x
+                                                   for x in run.status_lines(status, True)), status
+        del search["pc_bayt"]
 
         # 13 December 2026. The wider net: an ad for one gender and a service title that sells are out; a
         # named employer (config: known_employers, or any employer whose own system is collected) may ask

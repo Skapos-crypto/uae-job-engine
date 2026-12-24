@@ -793,6 +793,8 @@ def run_status(health, streaks, records, today):
         status["workday_from_pc"] = workday_from_pc()
     if read_from_pc("latest_bayt.md"):  # Bayt refuses these servers, so this run never searches it
         status["bayt_from_pc"] = read_from_pc("latest_bayt.md")
+        if not (load_yaml("search.yaml") or {}).get("pc_bayt"):
+            status["bayt_off"] = True  # switched off on 24 Dec 2026: from 11 Dec Bayt refused the PC too
     return status
 
 
@@ -895,7 +897,11 @@ def status_lines(status, full):
     if st.get("workday_from_pc"):
         lines.append("- **Workday:** it refuses the servers this run is on, so its roles are read from a PC into "
                      "[latest_workday.md](latest_workday.md), last on %s" % st["workday_from_pc"])
-    if st.get("bayt_from_pc"):
+    if st.get("bayt_from_pc") and st.get("bayt_off"):
+        lines.append("- **Bayt:** not searched: it refuses the servers this run is on and, since 11 December 2026, "
+                     "the PC too (`pc_bayt` in config/search.yaml is empty). The last roles read from the PC are in "
+                     "[latest_bayt.md](latest_bayt.md), last on %s" % st["bayt_from_pc"])
+    elif st.get("bayt_from_pc"):
         lines.append("- **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into "
                      "[latest_bayt.md](latest_bayt.md), last on %s" % st["bayt_from_pc"])
     if st["blocked"]:

@@ -52,16 +52,19 @@ jobspy:
     - graduate
     - business analyst
 
-# Bayt refuses the servers the collector runs on (403 to every query, 10-13 Nov 2026) but answers
-# a home connection, so tools/workday_from_pc.py searches it from the owner's PC, on days the PC is
-# on, and writes data/latest_bayt.md. These count towards the 30 searches a day (Indeed 20 and
-# LinkedIn 6 above, these 4). Bayt's robots.txt disallows its date filter, so results come by
-# relevance and the stale rule drops old ones.
-pc_bayt:
-  - data analyst
-  - fresh graduate
-  - customer service
-  - data entry
+# Bayt refuses the servers the collector runs on (403 to every query, 10-13 Nov 2026) but answered
+# a home connection, so tools/workday_from_pc.py searched it from the owner's PC and wrote
+# data/latest_bayt.md. From 11 Dec 2026 it refused the PC too (a 403 "blocked" on 12 Dec, then a
+# connection timeout on every search), so it is switched off since 24 Dec 2026: with an empty list
+# the script reads Workday only, and the status panel says Bayt is not searched. To try again, put
+# these four back; they count towards the 30 searches a day (Indeed 20 and LinkedIn 6 above, these
+# 4). Bayt's robots.txt disallows its date filter, so results come by relevance and the stale rule
+# drops old ones.
+#   - data analyst
+#   - fresh graduate
+#   - customer service
+#   - data entry
+pc_bayt: []
 
 # LinkedIn search results carry no description, so the nationals-only, years and visa checks
 # cannot run on them. The full run opens the public page of each NEW LinkedIn role that passed
