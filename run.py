@@ -522,7 +522,7 @@ def final_checks(job, today, cache):
                  "fr": fresh_ok(desc), "tx": text_verdict(job["family"], job["title"], desc),
                  "trk": track_of(job["family"])}  # selling and trade words are judged per list
         if HERE.marks:
-            facts["mk"] = [mark.flag for mark in HERE.marks if mark.on(job["title"] + "\n" + desc)]
+            facts["mk"] = [mark.flag for mark in HERE.marks if mark.on(job["title"], desc)]
         if job.get("_level"):  # LinkedIn's own seniority label, read from the job page
             facts["lvl"] = job["_level"]
         if job.get("_detail_location"):

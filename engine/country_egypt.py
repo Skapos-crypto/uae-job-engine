@@ -46,7 +46,7 @@ def _egypt_city(location):
     return min(found)[3] if found else "Egypt"
 
 
-_OTHER_LANGUAGES = (r"german|deutsch|french|fran[cç]ais|italian|spanish|portuguese|turkish|russian|polish|dutch|greek|romanian|"
+_OTHER_LANGUAGES = (r"wolof|german|deutsch|french|fran[cç]ais|italian|spanish|portuguese|turkish|russian|polish|dutch|greek|romanian|"
                     r"czech|hungarian|swedish|danish|norwegian|finnish|hebrew|chinese|mandarin|japanese|korean|persian|farsi|"
                     r"hindi|urdu")
 # Countries and cities outside Egypt, in location position: followed by a separator or the end of the title.
@@ -72,7 +72,7 @@ COUNTRY = Country(
     title_noise_re=re.compile(r"\b(egypt|remote|hybrid|on-?site|مصر)\b"),
     elsewhere_re=re.compile(r"(?<!\w)(?:" + _ABROAD + r")(?=\s*(?:[-–,)/&|]|$))", re.I),
     market_re=re.compile(
-        r"(?<!\w)(?:" + _ABROAD + r")\s*(?:accounts?|markets?|projects?|campaign|clients?|customers?|line|portfolio|time ?zone|shift|"
+        r"\be ?& ?uae\b|(?<!\w)(?:" + _ABROAD + r")\s*(?:accounts?|markets?|projects?|campaign|clients?|customers?|line|portfolio|time ?zone|shift|"
         r"operations|desk)\b|\b(?:accounts?|markets?|clients?|customers?|project|campaign)\s*[:(\-–]*\s*(?:" + _ABROAD + r")(?!\w)", re.I),
     place_sigs=frozenset({"egypt", "egyptian", "cairo", "alexandria", "misr", "nile", "delta", "al", "el", "arab", "middle"}),
     # nobody needs a visa here: internships are worth having, remote work is as good as an office, and the
@@ -80,20 +80,30 @@ COUNTRY = Country(
     internships=True, nationals=False, visa=False, remote=True, trust_own_sites=True, text_search_pages=3,
     fold=5,  # one call-centre firm posts forty ads for the same job
     lane_words={
-        "graduate": r"|\bintern(ship)?s?\b|summer (training|trainee)|student (program|training)|حديث[ىي]? التخرج|خريج|متدرب|"
+        "graduate": r"|\bintern(ship)?s?\b|fresh ?grads?\b|work experience program|summer (training|trainee)|student (program|training)|حديث[ىي]? التخرج|خريج|متدرب|"
                     r"تدريب (?:صيفي|عملي|ميداني)|برنامج تدريب|فرص[ةه] تدريب",
-        "customer": r"|(partner|merchant|seller|captain) (care|support)|خدم[ةه] (ال)?عملاء|كول ?سي?نتر|رعاي[ةه] (ال)?عملاء|مركز (ال)?اتصال",
+        "customer": r"|(partner|merchant|seller|captain) (care|support)|customer experience (specialist|operator)|^\W*(junior )?customer experience\W*$|"
+                    r"customer specialist|digital ambassador|chat (support|account)|support rep\b|"
+                    r"خدم[ةه] (ال)?عملاء|كول ?سي?نتر|رعاي[ةه] (ال)?عملاء|مركز (ال)?اتصال",
         "collections": r"|تحصيل|محصل|accounts (receivables|payables) (advisor|adviser|analyst|specialist|associate|officer)",
-        "admin": r"|[اأإآ]دخال (ال)?بيانات|مدخل(ي|[ةه])? بيانات|سكرتير|\b[اأإآ]داري\b|شؤون [اأإآ]داري[ةه]",
-        "operations": r"|لوجست|مشتريات",
+        "admin": r"|virtual assistant|transcription (agent|specialist)|[اأإآ]دخال (ال)?بيانات|مدخل(ي|[ةه])? بيانات|سكرتير|\b[اأإآ]داري\b|شؤون [اأإآ]داري[ةه]",
+        "operations": r"|operational officer|\bdispatcher\b|(workforce|\bwf) (planner|scheduler|coordinator)|لوجست|مشتريات",
         "data_analyst": r"|تحليل (ال)?بيانات|محلل (ال)?بيانات",
         "business": r"|محلل [اأإآ]عمال",
-        "software": r"|\b(junior|jr\.?|fresh|graduate|trainee|intern) developer|مبرمج|مطور|مهندس برمجيات|\bodoo\b",
-        "it": r"|\bit assistant|help ?desk|دعم فني|تكنولوجيا المعلومات|تقني[ةه] المعلومات|مهندس شبكات|فني (كمبيوتر|حاسب|شبكات)",
+        "software": r"|software (qa|quality)|testing automation|\bapex (developer|engineer)|\b(junior|jr\.?|fresh|graduate|trainee|intern) developer|مبرمج|مطور|مهندس برمجيات|\bodoo\b",
+        "it": r"|\bit assistant|\bjunior it\b|\bit junior|windows administrator|help ?desk|دعم فني|تكنولوجيا المعلومات|تقني[ةه] المعلومات|مهندس شبكات|فني (كمبيوتر|حاسب|شبكات)",
     },
     title_drops=(("senior", re.compile(_AR_SENIOR)), ("sales", re.compile(_AR_SALES)),
                  ("hr", re.compile(r"موارد بشري[ةه]|توظيف")), ("excluded-title", re.compile(_AR_OTHER_JOBS)),
-                 ("excluded-title", re.compile(r"\b3d\b|rendering", re.I))),  # "3D Visualization Coordinator": interiors, not BI
+                 # "3D Visualization Coordinator": interiors, not BI. The rest: trades that share a lane's words
+                 ("excluded-title", re.compile(
+                     r"\b3d\b(?!.*(data|annotat|lidar))|rendering|\blab analyst|microbiolog|audit (&|and) assurance|food (and|&) beverage|"
+                     r"\bfm coordinator|medical devices?\b|signalling|interlocking|\bgsm-r\b|video creator|airbnb|vacation rental|"
+                     r"محلل معمل", re.I)),
+                 # an internship outside the lanes, whatever word of a lane it carries ("Sustainability & CSR")
+                 ("graduate-other-discipline", re.compile(
+                     r"^(?=.*\b(intern|internship|trainee|training)\b).*\b(qc|content creation|video editing|whs|csr|sustainability|"
+                     r"investor relations|manufacturing|creative|marine|specification)\b", re.I))),
     partner_desk=True,
     grad_exclude=r"|\bproduction\b|journalis|public relations|media buy|agricultur|veterinar|textile|supply planning",
     female_words=r"|\bلل[اأإآ]ناث\b|\b[اأإآ]ناث\b|\b[اأإآ]نس[ةه]\b|\b[اأإآ]نسات\b|\bسيدات\b|\bبنات\b|\bفتيات\b|\bسكرتير[ةه]\b|\bموظف[ةه]\b",
@@ -114,6 +124,9 @@ COUNTRY = Country(
     language_plus_re=re.compile(r"\bplus\b|advantage|preferred|preferab|\basset\b|bonus|desirable|nice to have|beneficial|optional|"
                                 r"\bor (?:arabic|english)\b|english or\b", re.I),
     marks=(
+        # shown and ranked lower, not dropped: whether to answer such an ad is the reader's to say
+        Mark("reserved", "for people with disabilities", r"(?:people|persons?|candidates?) with disabilit|disability hiring|\bpwds?\b|"
+             r"ذوي (?:الهمم|الاحتياجات|ال[اأإآ]عاق[ةه])", weight=-1.5, title_only=True),
         Mark("students_only", "for current students",
              r"open to: student\.|students? only|(?:currently|presently) (?:enrolled|studying|pursuing|a student)|(?:undergraduate|final[- ]year|penultimate[- ]year|"
              r"senior[- ]year|(?:3rd|4th|third|fourth)[- ]year) students?|must be (?:a |an )?(?:\w+ ){0,2}(?:student|enrolled)|"

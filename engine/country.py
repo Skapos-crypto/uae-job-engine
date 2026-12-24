@@ -21,12 +21,13 @@ class Mark:
     """Something a posting says that the reader should know and no rule decides: a flag on the row, a
     phrase in its Notes and, where it makes the role a worse fit, points off its score."""
 
-    def __init__(self, flag, note, pattern, weight=0.0, unless=None):
-        self.flag, self.note, self.weight = flag, note, weight
+    def __init__(self, flag, note, pattern, weight=0.0, unless=None, title_only=False):
+        self.flag, self.note, self.weight, self.title_only = flag, note, weight, title_only
         self.pattern = re.compile(pattern, re.I)
         self.unless = re.compile(unless, re.I) if unless else None
 
-    def on(self, text):
+    def on(self, title, desc):
+        text = title if self.title_only else title + "\n" + desc
         return bool(self.pattern.search(text)) and not (self.unless and self.unless.search(text))
 
 

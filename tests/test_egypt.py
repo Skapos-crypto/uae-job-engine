@@ -54,6 +54,17 @@ KEEP = [
     # a desk in Cairo that serves another country (Tamara's titles)
     ("UAE Customer Care Advisor (Non-voice)", "customer"),
     ("UAE Partner Care Advisor (Voice)", "customer"),
+    # from 5,835 real postings of 24 December 2026, judged by two rule sets written apart from each other
+    ("Customer Experience Specialist (Chat)", "customer"),
+    ("Digital Ambassador Agent (Outsource)", "customer"),
+    ("e&UAE - Mail & Chat Account Agent (B2 English Speakers)", "customer"),
+    ("Software Quality Assurance & Testing Engineers", "software"),
+    ("Oracle APEX Engineer", "software"),
+    ("IT Junior Specialist", "it"),
+    ("Oracle Consulting – HCM Fusion FreshGrad - Contractor for Pharos", "graduate"),
+    ("Work Experience Programme – Product Management", "graduate"),
+    ("Workforce Scheduler", "operations"),
+    ("3D Data Annotation Specialist", "data_analyst"),
     # ads in Arabic
     ("ممثل خدمه عملاء", "customer"),
     ("أخصائي تحصيل بنكي", "collections"),
@@ -71,6 +82,12 @@ DROP = [  # (title, reason)
     ("Medical Communications Winter Internship", "graduate-other-discipline"),
     ("Internship | Production", "graduate-other-discipline"),
     ("Sales Intern", "sales"),
+    ("Explore Winter Internship - Sustainability & CSR", "graduate-other-discipline"),  # CSR: not a call centre's
+    ("2027 WHS Intern", "graduate-other-discipline"),
+    ("Lab Analyst (1 Year Contract )", "excluded-title"),
+    ("Food and Beverage Coordinator", "excluded-title"),
+    ("Interlocking Systems Engineer", "excluded-title"),
+    ("Customer Service Wolof Language Speaker", "other-language"),
     ("Fresh Accountant", "excluded-title"),
     ("3D Visualization Coordinator", "excluded-title"),  # interiors, not business intelligence
     ("US Telesales Representative – English Speaker", "sales"),
@@ -132,6 +149,12 @@ def filters():
     assert run.prefilter(dict(row, source_type="employer"))[0] == "data_analyst"
     assert run.prefilter(dict(row, location="Dubai, UAE", source_type="employer"))[1] == "not-egypt"
 
+    assert run.prefilter({"title": "Chat Customer Care Agent/ e& UAE/ B2/ Grads", "employer": "X", "location": "Cairo, Egypt",
+                          "source_type": "indeed"})[0] == "customer"  # the account served, not the place
+    # an ad for people with disabilities says so in its title; a company that welcomes them is not one
+    reserved = [m for m in util.HERE.marks if m.flag == "reserved"][0]
+    assert reserved.on("Technical Support Engineer Intern for People with Disabilities", "") and reserved.on("ممثل خدمة عملاء (ذوي الهمم)", "")
+    assert not reserved.on("Data Analyst", "We welcome people with disabilities.")
     # the UAE's nationals and visa rules have nothing to say here
     assert nationals("Graduate Trainee (UAEN)", "open to UAE nationals only") is None
     assert run.prefilter({"title": "Data Entry - Own Visa", "employer": "X", "location": "Cairo, Egypt"})[0] == "admin"
@@ -173,7 +196,7 @@ def filters():
     # one job, one key, whatever the city is called
     assert job_key("Teleperformance Egypt", "Customer Service Agent - Cairo") == job_key("TP", "Customer Service Agent")
     assert job_key("VOIS", "Data Analyst") == job_key("Vodafone Egypt", "Data Analyst (New Cairo)")
-    print("%d Egypt filter cases pass" % (len(KEEP) + len(DROP) + len(PLACES) + 62))
+    print("%d Egypt filter cases pass" % (len(KEEP) + len(DROP) + len(PLACES) + 67))
 
 
 # ---------------------------------------------------------------- a whole run, offline
