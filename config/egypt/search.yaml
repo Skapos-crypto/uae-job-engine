@@ -26,9 +26,11 @@ linkedin_pages: 10
 # employer, a place, a date and a link are written to data/, never the posting's text.
 job_boards:
   egyincs: true     # internships and graduate programmes picked by editors, 2 requests a day
-  # Wuzzuf, Egypt's largest board, about 9 requests a day: robots.txt allows its listing and nothing in its terms is
-  # about robots, but they forbid republishing its material, and this repository is public. The owner decides.
-  wuzzuf: false
+  # Wuzzuf, Egypt's largest board, about 9 requests a day. robots.txt allows its newest-first listing (never its
+  # keyword search, ?q=). Its terms allow personal use and forbid republishing its material, so no word of a
+  # posting's text is written here: its rows are a title, an employer, a place, a date and a link to Wuzzuf.
+  # Switched on by the repository's owner on 25 December 2026.
+  wuzzuf: true
   # freehire.me, an open aggregator of employers' own systems: free for personal, non-commercial use. The owner decides.
   freehire: false
 

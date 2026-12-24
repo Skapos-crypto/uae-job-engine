@@ -11,11 +11,11 @@ import subprocess  # noqa: E402
 import sys  # noqa: E402
 import tempfile  # noqa: E402
 import types  # noqa: E402
-from datetime import date  # noqa: E402
+from datetime import date, datetime  # noqa: E402
 
 import run  # noqa: E402
 from engine import http as http_mod  # noqa: E402
-from engine import util  # noqa: E402
+from engine import job_boards, util  # noqa: E402
 from engine.country import COUNTRIES  # noqa: E402
 from engine.util import (city_of, classify, elsewhere, fresh_ok, gender_restricted, in_country, job_key,  # noqa: E402
                          language_match, min_years, nationals, other_language, seniority, years_top)
@@ -250,8 +250,30 @@ class FakeResp:
         return self._payload
 
 
+def wuzzuf_page(path):
+    """One listing page as Wuzzuf draws it, with made-up postings (a real page carries its visitor's address)."""
+    def job(n, title, years, level, posted, **kw):
+        return {"attributes": dict({"title": title, "uri": "jobs/p/x%d-Cairo-Egypt" % n, "postedAt": posted, "description": "<p>Join us.</p>",
+                                    "requirements": "<ul><li>Call 01012345678</li></ul>", "careerLevel": {"name": level}, "keywords": [{"name": "Excel"}],
+                                    "workExperienceYears": {"min": years[0], "max": years[1]}, "workTypes": [{"displayedName": "Full Time"}],
+                                    "location": {"country": {"name": "Egypt"}, "city": {"name": "Cairo"}, "area": {"name": "Maadi"}}}, **kw),
+                "relationships": {"company": {"data": {"id": "7"}}}}
+    first = path == "/a/jobs-in-egypt"
+    jobs = {"1": job(1, "Junior Data Analyst", (0, 2), "Entry Level", "12/24/2026 15:00:00"),
+            "2": job(2, "Customer Service Officer", (3, 5), "Experienced", "12/24/2026 14:00:00"),
+            "3": job(3, "Data Analyst Intern", (0, 0), "Student", "12/24/2026 13:00:00")} if first else {
+            "4": job(4, "Junior Software Engineer", (0, 1), "Entry Level", "12/20/2026 13:00:00")}  # before the read's window
+    state = {"entities": {"job": {"collection": jobs}, "company": {"collection": {"7": {"attributes": {"name": "Nile Tech"}}}}},
+             "browsingPage": {"sets": {path: {"resultsOrder": list(jobs), "totalResultsCount": 4000}}}}
+    return "<script>Wuzzuf.initialStoreState = %s;</script>" % json.dumps(state)
+
+
 def fake_request(self, method, url, retries=2, **kw):
     self.calls += 1
+    if "wuzzuf.net" in url:
+        path = url.split("wuzzuf.net", 1)[1]
+        assert path == "/a/jobs-in-egypt" or path.startswith("/a/jobs-in-egypt?start="), url  # all that robots.txt allows
+        return FakeResp(None, text=wuzzuf_page(path))
     if "/wday/cxs/" in url and method == "POST":
         body = kw.get("json") or {}
         if not body.get("appliedFacets"):
@@ -297,7 +319,8 @@ def whole_run():
                "successfactors": [{"name": "Alstom", "base": "https://careers.example-sf.com"}],
                "boards": [{"ats": "greenhouse", "token": "tamara", "name": "Tamara"}], "amazon": True,
                "known_employers": ["Vodafone", "Sutherland"], "probe": ["nosuchco"]}
-        search = {"jobspy": {"indeed": ["(data OR software)", "(customer service)"]}, "pc_bayt": []}
+        search = {"jobspy": {"indeed": ["(data OR software)", "(customer service)"]}, "pc_bayt": [], "job_boards": {"wuzzuf": True}}
+        job_boards._cairo_now = lambda: datetime(2026, 12, 24, 16, 0)
         run.load_yaml = lambda name: cfg if name == "employers.yaml" else search
         run.today_dubai = util.today_dubai = lambda: TODAY
         http_mod.Http.request = fake_request
@@ -307,7 +330,7 @@ def whole_run():
         os.environ["FULL_RUN"] = "1"
         run.main()
         latest = json.load(open(os.path.join(run.DATA, "latest.json"), encoding="utf-8"))
-        rows = {j["title"]: j for j in latest["jobs"]}
+        rows = {j["title"]: j for j in latest["jobs"] if j["source"] != "wuzzuf"}
         assert set(rows) == {"English Customer Service Representative", "Call Center Agent", "Data Analyst Intern", "Data Entry - Own Visa",
                              "Junior Data Analyst", "ETIC, Data Analytics Trainee", "Graduate Software Engineer",
                              "Software Dev Engineer Internship", "UAE Customer Care Advisor (Voice)"}, sorted(rows)
@@ -319,7 +342,7 @@ def whole_run():
         assert util.public_text("Call 01100421627 or +20 100 123 4567, cv@x-co.com. EGP 14,200, 2026-12-24.") == \
             "Call [phone] or [phone], [email] EGP 14,200, 2026-12-24.", util.public_text("cv@x-co.com. EGP")
         dropped = latest["summary"]["rejected"]
-        for reason, n in (("other-language", 2), ("1+ years", 1), ("3+ years", 1), ("title-elsewhere", 1), ("senior", 1), ("stale", 1)):
+        for reason, n in (("other-language", 2), ("1+ years", 1), ("mid-career", 1), ("3+ years", 1), ("title-elsewhere", 1), ("senior", 1), ("stale", 1)):
             assert dropped.get(reason) == n, (reason, dropped)
         assert "not-egypt" not in dropped and "not-uae" not in dropped and "no-sponsorship" not in dropped, dropped
         # an internship says so in its flags and Notes; one for current students ranks lower
@@ -331,13 +354,27 @@ def whole_run():
         assert rows["Junior Data Analyst"]["city"] == "Smart Village" and rows["Junior Data Analyst"]["named_employer"]
         assert rows["Graduate Software Engineer"]["location"] == "Cairo, EG" and rows["Graduate Software Engineer"]["min_years"] == 0
         md = open(os.path.join(run.DATA, "latest.md"), encoding="utf-8").read()
-        assert md.startswith("# Egypt junior roles: 9 open, 9 new today\n\n**Another list:** [UAE](../latest.md)"), md[:200]
+        assert md.startswith("# Egypt junior roles: 11 open, 11 new today\n\n**Another list:** [UAE](../latest.md)"), md[:200]
         assert "internships included (" in md and "| internship; for current students |" in md, md[:3000]
         assert "nationals" not in md.split("## Status")[0] and "a language other than English or Arabic" in md
         health = json.load(open(os.path.join(run.DATA, "health.json"), encoding="utf-8"))["sources"]
         assert health["workday:PwC"]["meta"]["egypt_total"] == 2 and health["jobspy:indeed"]["ok"], health
         assert json.load(open(os.path.join(run.DATA, "discovered.json")))["boards"] == []
         assert [site for site, _ in SEARCHES] == ["indeed", "indeed"], SEARCHES
+        # Wuzzuf: the listing newest first, stopped at the read's window; its form's fields meet the years and level
+        # rules, and nothing of its text reaches a file. "Data Analyst Intern" is on Indeed too: one row each employer
+        wuz = {j["title"]: j for j in latest["jobs"] if j["source"] == "wuzzuf"}
+        assert set(wuz) == {"Junior Data Analyst", "Data Analyst Intern"}, sorted(wuz)
+        assert wuz["Junior Data Analyst"]["employer"] == "Nile Tech" and wuz["Junior Data Analyst"]["city"] == "Maadi"
+        assert wuz["Junior Data Analyst"]["posted"] == "2026-12-24" and wuz["Junior Data Analyst"]["min_years"] == 0
+        assert wuz["Junior Data Analyst"]["url"] == "https://wuzzuf.net/jobs/p/x1-Cairo-Egypt" and "internship" in wuz["Data Analyst Intern"]["flags"]
+        for name in os.listdir(run.DATA):
+            path = os.path.join(run.DATA, name)
+            if os.path.isfile(path):
+                text = open(path, encoding="utf-8").read()
+                assert "01012345678" not in text and "Join us." not in text.replace("Join us.\"", ""), name
+        assert all(not j["snippet"] for j in wuz.values()) and health["wuzzuf"]["meta"]["pages"] == 2, health["wuzzuf"]
+        assert "Wuzzuf" in md.split("## Data")[0], md[:1500]
         # the PC's roles join the list as they do in the UAE
         pc = dict(rows["ETIC, Data Analytics Trainee"], title="Graduate Data Engineer", employer="Valeo", source="workday:Valeo",
                   seen_on=["workday:Valeo"], url="https://x.example/1")
@@ -346,7 +383,7 @@ def whole_run():
         run.main()
         latest = json.load(open(os.path.join(run.DATA, "latest.json"), encoding="utf-8"))
         assert "Graduate Data Engineer" in {j["title"] for j in latest["jobs"]} and latest["summary"]["from_pc"] == 1
-        assert latest["summary"]["total"] == 10 and [site for site, _ in SEARCHES] == ["indeed", "indeed"]
+        assert latest["summary"]["total"] == 12 and [site for site, _ in SEARCHES] == ["indeed", "indeed"]
         page = workday_from_pc.render([pc], set(), 1, 1, {}, "2026-12-24 12:20", TODAY)
         assert page.startswith("# Workday roles in Egypt, read from a PC"), page[:80]
     finally:
