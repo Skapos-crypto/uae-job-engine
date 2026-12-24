@@ -1,7 +1,7 @@
 {
  "generated": {
-  "utc": "2026-12-24T22:42:55+00:00",
-  "dubai": "2026-12-25 02:42",
+  "utc": "2026-12-24T22:44:54+00:00",
+  "dubai": "2026-12-25 02:44",
   "full_run": false,
   "last_full": null
  },
@@ -58,22 +58,22 @@
    "recruitee": 3,
    "lever": 2
   },
-  "http_calls": 267,
+  "http_calls": 225,
   "verdicts_shared": 0,
   "rejected": {
    "excluded-title": 840,
    "no-family": 2081,
-   "senior": 372,
    "sales": 463,
+   "senior": 372,
    "hr": 76,
    "graduate-other-discipline": 18,
    "gender-restricted": 1,
    "other-language": 127,
    "experienced-role": 8,
-   "stale": 152,
    "2+ years": 54,
-   "other-discipline": 2,
    "3+ years": 130,
+   "stale": 152,
+   "other-discipline": 2,
    "1+ years": 26
   },
   "status": {
@@ -105,7 +105,7 @@
     "workday:Visa early careers"
    ],
    "failing_in_a_row": {
-    "workday:DXC Technology": 3
+    "workday:DXC Technology": 4
    },
    "new_last_7_days": {
     "jobspy": 0,
@@ -114,7 +114,8 @@
    "job_sites": [
     "Indeed",
     "LinkedIn",
-    "Egyincs"
+    "Egyincs",
+    "Wuzzuf"
    ]
   }
  },

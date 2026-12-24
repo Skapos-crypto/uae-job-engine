@@ -670,7 +670,7 @@
   "ran": "2026-12-25"
  },
  "workday:DXC Technology": {
-  "fails": 3,
+  "fails": 4,
   "last_ok": null,
   "ran": "2026-12-25",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"

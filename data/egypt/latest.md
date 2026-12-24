@@ -2,15 +2,15 @@
 
 **Another list:** [UAE](../latest.md)
 
-Updated 25 Dec 2026 02:42 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 25 Dec 2026 02:44 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 169 of 189 answered (career systems only; Indeed, LinkedIn and Egyincs are searched once a day)
+- **Sources:** 169 of 189 answered (career systems only; Indeed, LinkedIn, Egyincs and Wuzzuf are searched once a day)
 - **Failing this run:** workday:DXC Technology (SourceError: workday dxctechnology: HTTP 429, too many requests)
 - **Not asked this run:** 19 sources whose host had refused three times in a row (workday)
-- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (3)
-- **New roles in the last 7 days:** 0 from Indeed, LinkedIn and Egyincs; 336 from employer sites and boards
+- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (4)
+- **New roles in the last 7 days:** 0 from Indeed, LinkedIn, Egyincs and Wuzzuf; 336 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes, internships included (177, 177 new today)
 
@@ -315,7 +315,6 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 
 | Source | Status | Jobs fetched |
 |---|---|---|
-| _details | failed | 42 |
 | workday:Accenture | failed | 0 |
 | workday:Air Liquide | failed | 0 |
 | workday:Bupa | failed | 0 |
@@ -336,6 +335,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | workday:Valeo | failed | 0 |
 | workday:Visa | failed | 0 |
 | workday:Visa early careers | failed | 0 |
+| _details | ok | 1 |
 | amazon | ok | 73 |
 | ashby:SearchApi | ok | 16 |
 | ashby:chatbase | ok | 16 |
