@@ -1,16 +1,16 @@
 {
  "generated": {
-  "utc": "2026-12-24T22:23:55+00:00",
-  "dubai": "2026-12-25 02:23",
+  "utc": "2026-12-24T22:36:17+00:00",
+  "dubai": "2026-12-25 02:36",
   "full_run": false,
   "last_full": "2026-12-24 12:55"
  },
  "summary": {
   "total": 402,
   "new_today": 0,
-  "carried_over": 323,
+  "carried_over": 322,
   "from_pc": 8,
-  "raw_postings": 10427,
+  "raw_postings": 10851,
   "by_family": {
    "customer": 114,
    "collections": 7,
@@ -47,31 +47,28 @@
    "pinpoint": 1,
    "ashby": 2
   },
-  "http_calls": 196,
+  "http_calls": 193,
   "verdicts_shared": 0,
   "rejected": {
-   "no-family": 1434,
-   "excluded-title": 919,
-   "senior": 147,
-   "sales": 240,
-   "internship": 34,
+   "no-family": 1500,
+   "excluded-title": 948,
+   "sales": 300,
+   "senior": 162,
    "hr": 21,
+   "internship": 34,
    "graduate-other-discipline": 6,
    "other-language": 15,
    "title-elsewhere": 2,
    "experienced-role": 1,
-   "3+ years": 32,
-   "2+ years": 11,
-   "nationals-only": 59,
+   "2+ years": 12,
+   "3+ years": 34,
+   "nationals-only": 69,
    "stale": 38
   },
   "status": {
    "sources": 106,
-   "ok": 77,
+   "ok": 80,
    "failing": {
-    "oracle:Emirates NBD": "SourceError: requisitions CX_1: HTTP 503, a web page instead of data, site down or in maintenance",
-    "oracle:Mashreq": "SourceError: requisitions CX_1: HTTP 503, a web page instead of data, site down or in maintenance",
-    "oracle:Emirates Islamic": "SourceError: requisitions CX_2: HTTP 503, a web page instead of data, site down or in maintenance",
     "ashby:mexdigital": "ashby mexdigital: 404",
     "workday:Mastercard": "SourceError: workday mastercard: HTTP 429, too many requests",
     "jibe:M42": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:",
@@ -104,11 +101,11 @@
    ],
    "failing_in_a_row": {
     "workday:Cleveland Clinic Abu Dhabi": 68,
-    "workday:Mastercard": 77,
+    "workday:Mastercard": 78,
     "workday:Rolls-Royce": 69,
-    "jibe:M42": 16,
-    "ashby:mexdigital": 27,
-    "jibe:Schneider Electric": 16
+    "jibe:M42": 17,
+    "ashby:mexdigital": 28,
+    "jibe:Schneider Electric": 17
    },
    "new_last_7_days": {
     "jobspy": 211,
@@ -2156,7 +2153,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "is_new": false,
    "score": 3.8,
    "snippet": "",
