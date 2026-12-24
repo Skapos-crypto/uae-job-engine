@@ -25,10 +25,9 @@
   "ran": "2026-12-25"
  },
  "oracle:Mashreq": {
-  "fails": 1,
-  "last_ok": null,
-  "ran": "2026-12-25",
-  "error": "SourceError: requisitions CX_1: not JSON, a web page instead of data, site down or in maintenance"
+  "fails": 0,
+  "last_ok": "2026-12-25",
+  "ran": "2026-12-25"
  },
  "oracle:Travelport": {
   "fails": 0,
@@ -671,7 +670,7 @@
   "ran": "2026-12-25"
  },
  "workday:DXC Technology": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": null,
   "ran": "2026-12-25",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
