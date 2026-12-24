@@ -1,28 +1,28 @@
 {
  "generated": {
-  "utc": "2026-12-24T08:55:57+00:00",
-  "dubai": "2026-12-24 12:55",
-  "full_run": true,
+  "utc": "2026-12-24T16:48:06+00:00",
+  "dubai": "2026-12-24 20:48",
+  "full_run": false,
   "last_full": "2026-12-24 12:55"
  },
  "summary": {
-  "total": 437,
-  "new_today": 37,
-  "carried_over": 270,
+  "total": 436,
+  "new_today": 36,
+  "carried_over": 355,
   "from_pc": 8,
-  "raw_postings": 12102,
+  "raw_postings": 10915,
   "by_family": {
    "collections": 9,
    "bi": 7,
+   "customer": 120,
    "it": 40,
    "data_eng": 9,
    "business": 18,
    "admin": 67,
-   "customer": 120,
    "data_analyst": 25,
    "software": 32,
    "ai_ml": 34,
-   "operations": 35,
+   "operations": 34,
    "product": 4,
    "analyst": 23,
    "graduate": 9,
@@ -30,11 +30,11 @@
   },
   "by_track": {
    "core": 206,
-   "wide": 231
+   "wide": 230
   },
   "by_source": {
    "oracle": 40,
-   "jobspy": 356,
+   "jobspy": 355,
    "workable": 10,
    "workday": 8,
    "teamtailor": 4,
@@ -47,45 +47,40 @@
    "pinpoint": 1,
    "ashby": 2
   },
-  "http_calls": 198,
-  "verdicts_shared": 2,
+  "http_calls": 202,
+  "verdicts_shared": 0,
   "rejected": {
-   "no-family": 1893,
-   "excluded-title": 1213,
-   "senior": 226,
-   "sales": 459,
-   "hr": 50,
-   "internship": 46,
+   "no-family": 1524,
+   "excluded-title": 961,
+   "sales": 301,
+   "senior": 162,
+   "internship": 34,
+   "hr": 21,
    "graduate-other-discipline": 6,
-   "other-language": 30,
-   "title-elsewhere": 5,
-   "experienced-role": 6,
-   "reposting-site": 4,
-   "gender-restricted": 10,
-   "no-sponsorship": 3,
-   "3+ years": 91,
-   "nationals-only": 83,
-   "2+ years": 11,
-   "stale": 38,
-   "1+ years": 56
+   "other-language": 15,
+   "title-elsewhere": 2,
+   "experienced-role": 1,
+   "nationals-only": 69,
+   "2+ years": 13,
+   "3+ years": 34,
+   "stale": 38
   },
   "status": {
-   "sources": 108,
-   "ok": 82,
+   "sources": 106,
+   "ok": 80,
    "failing": {
     "ashby:mexdigital": "ashby mexdigital: 404",
-    "workday:Cleveland Clinic Abu Dhabi": "SourceError: workday ccf: HTTP 429, too many requests",
+    "workday:Mastercard": "SourceError: workday mastercard: HTTP 429, too many requests",
     "jibe:M42": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:",
     "jibe:Schneider Electric": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur"
    },
-   "blocked": {
-    "jobspy:linkedin": "2 of 6 queries blocked, 2 skipped"
-   },
+   "blocked": {},
    "not_run": [
     "workday:Accenture",
     "workday:AstraZeneca",
     "workday:Baker Hughes",
     "workday:Cigna",
+    "workday:Cleveland Clinic Abu Dhabi",
     "workday:Coca-Cola",
     "workday:DXC Technology",
     "workday:GE HealthCare",
@@ -93,7 +88,6 @@
     "workday:GSK",
     "workday:HP",
     "workday:KBR",
-    "workday:Mastercard",
     "workday:Medtronic",
     "workday:NVIDIA",
     "workday:Novartis",
@@ -108,30 +102,19 @@
    "failing_in_a_row": {
     "workday:HP": 67,
     "workday:Cleveland Clinic Abu Dhabi": 68,
-    "workday:Mastercard": 75,
+    "workday:Mastercard": 76,
     "workday:Rolls-Royce": 69,
-    "jibe:M42": 14,
-    "ashby:mexdigital": 25,
-    "jibe:Schneider Electric": 14
+    "jibe:M42": 15,
+    "ashby:mexdigital": 26,
+    "jibe:Schneider Electric": 15
    },
    "new_last_7_days": {
-    "jobspy": 242,
+    "jobspy": 241,
     "employer": 23
-   },
-   "linkedin_pages": {
-    "wanted": 9,
-    "tried": 0,
-    "read": 0,
-    "empty": 0,
-    "failed": 0,
-    "blocked": 0,
-    "skipped": 0,
-    "over_limit": 0,
-    "dropped": {},
-    "error": "LinkedIn refused the searches this run"
    },
    "workday_from_pc": "2026-12-23 12:49",
    "bayt_from_pc": "2026-12-09 23:45",
+   "bayt_off": true,
    "job_sites": [
     "Indeed",
     "LinkedIn"
@@ -163,7 +146,7 @@
    "last_seen": "2026-12-24",
    "is_new": true,
    "score": 4.8,
-   "snippet": " Role: Reconciliation Specialist - ICD Location: Abu Dhabi Role Purpose: Perform the periodic reconciliation of Central Bank and Nostro Reconciliation and daily monitoring of Exception reports. Performing the End-of-Month Review of GL Accounts Reconciliation & Proofing performed ",
+   "snippet": "",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -198,6 +181,36 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
+  },
+  {
+   "key": "8626b054797d20bc",
+   "title": "Assistant-Patient Care",
+   "employer": "PureHealth",
+   "sector": "healthcare",
+   "city": "UAE",
+   "location": "United Arab Emirates",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6528",
+   "source": "oracle:PureHealth",
+   "source_type": "employer",
+   "seen_on": [
+    "oracle:PureHealth"
+   ],
+   "posted": "2026-12-24",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-24",
+   "is_new": false,
+   "score": 3.8,
+   "snippet": "",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
   },
   {
    "key": "dc43e9d32d650dd9",
@@ -741,7 +754,6 @@
    "source": "oracle:Hilton",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:indeed",
     "oracle:Hilton"
    ],
    "posted": "2026-12-23",
@@ -851,36 +863,6 @@
    "named_employer": true
   },
   {
-   "key": "ec739b6bfa8eaf79",
-   "title": "Production Planning Officer",
-   "employer": "The Emirates Group",
-   "sector": "",
-   "city": "Dubai",
-   "location": "Dubai, DU, United Arab Emirates",
-   "family": "operations",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://ae.indeed.com/viewjob?jk=ee912c1a4e2d9006",
-   "source": "jobspy:indeed",
-   "source_type": "indeed",
-   "seen_on": [
-    "jobspy:indeed"
-   ],
-   "posted": "2026-12-23",
-   "age_days": 1,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "is_new": true,
-   "score": 4.2,
-   "snippet": "##### **Job Purpose**\n\nThe **Production Planning** department at Emirates Engineering plays a pivotal role in getting all the required maintenance done in the most efficient manner. Utilizing advanced planning tools, in depth technical reviews and collaborating closely with vario",
-   "apply_url": "https://www.emiratesgroupcareers.com/search-and-apply/23200",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "677d4867e688264e",
    "title": "Digital Assets Test Engineer - CSD",
    "employer": "GSSTech Group",
@@ -984,8 +966,6 @@
    "source": "oracle:Hilton",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:indeed",
-    "jobspy:linkedin",
     "oracle:Hilton"
    ],
    "posted": "2026-12-23",
@@ -2009,7 +1989,6 @@
    "source": "teamtailor:careers.chalhoubgroup.com",
    "source_type": "ats",
    "seen_on": [
-    "jobspy:indeed",
     "teamtailor:careers.chalhoubgroup.com"
    ],
    "posted": "2026-12-22",
@@ -3842,7 +3821,6 @@
    "source": "successfactors:Al-Futtaim",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:linkedin",
     "successfactors:Al-Futtaim"
    ],
    "posted": "2026-12-21",
@@ -3905,8 +3883,6 @@
    "source": "oracle:Hilton",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:indeed",
-    "jobspy:linkedin",
     "oracle:Hilton"
    ],
    "posted": "2026-12-21",
@@ -3967,7 +3943,6 @@
    "source": "oracle:Hilton",
    "source_type": "employer",
    "seen_on": [
-    "jobspy:indeed",
     "oracle:Hilton"
    ],
    "posted": "2026-12-21",
@@ -7025,36 +7000,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "8626b054797d20bc",
-   "title": "Assistant-Patient Care",
-   "employer": "PureHealth",
-   "sector": "healthcare",
-   "city": "UAE",
-   "location": "United Arab Emirates",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6465",
-   "source": "oracle:PureHealth",
-   "source_type": "employer",
-   "seen_on": [
-    "oracle:PureHealth"
-   ],
-   "posted": "2026-12-18",
-   "age_days": 6,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-07",
-   "last_seen": "2026-12-24",
-   "is_new": false,
-   "score": 3.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
   },
   {
    "key": "463a3820c7b6938c",
@@ -12307,7 +12252,6 @@
    "source": "teamtailor:careers.chalhoubgroup.com",
    "source_type": "ats",
    "seen_on": [
-    "jobspy:indeed",
     "teamtailor:careers.chalhoubgroup.com"
    ],
    "posted": "2026-12-07",
@@ -12714,7 +12658,7 @@
    "last_seen": "2026-12-24",
    "is_new": false,
    "score": 3.3,
-   "snippet": "As a Cluster Reservations Agent, you’re not just handling booking inquiries – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest. Exceptional Hospitality Starts with You Picture yourself brightening someone’",
+   "snippet": "As a Cluster Reservations Agent, you’re not just handling booking inquiries – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -13168,7 +13112,7 @@
    "family": "admin",
    "cv": "General",
    "seniority": "unspecified",
-   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12767",
+   "url": "https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13414",
    "source": "oracle:NMC Healthcare",
    "source_type": "employer",
    "seen_on": [
@@ -13182,7 +13126,7 @@
    "last_seen": "2026-12-24",
    "is_new": false,
    "score": 2.1,
-   "snippet": "Responsible to provide a range of duties including greeting patients when they enter the medical facility, confirming and registration of new patients, billing, insurance, answering calls and checking emails on a regular basis.",
+   "snippet": "Patient Admin Executive Responsible to provide a range of duties including greeting patients when they enter the medical facility, confirming and registration of new patients, billing, insurance, answering calls and checking emails on a regular basis. Greet patients, direct them ",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -13384,8 +13328,7 @@
    "source": "ashby:easygenerator",
    "source_type": "ats",
    "seen_on": [
-    "ashby:easygenerator",
-    "jobspy:linkedin"
+    "ashby:easygenerator"
    ],
    "posted": "2026-10-19",
    "age_days": 66,

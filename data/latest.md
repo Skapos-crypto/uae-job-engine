@@ -1,18 +1,16 @@
-# UAE junior roles: 437 open, 37 new today
+# UAE junior roles: 436 open, 36 new today
 
-Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 24 Dec 2026 20:48 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 82 of 108 answered
-- **Failing this run:** ashby:mexdigital (ashby mexdigital: 404); jibe:M42 (ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:); jibe:Schneider Electric (ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur); workday:Cleveland Clinic Abu Dhabi (SourceError: workday ccf: HTTP 429, too many requests)
+- **Sources:** 80 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
+- **Failing this run:** ashby:mexdigital (ashby mexdigital: 404); jibe:M42 (ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:); jibe:Schneider Electric (ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur); workday:Mastercard (SourceError: workday mastercard: HTTP 429, too many requests)
 - **Not asked this run:** 22 sources whose host had refused three times in a row (workday)
 - **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-12-23 12:49
-- **Bayt:** it refuses the servers this run is on, so its roles are read from a PC into [latest_bayt.md](latest_bayt.md), last on 2026-12-09 23:45
-- **Blocked:** jobspy:linkedin, 2 of 6 queries blocked, 2 skipped
-- **⚠️ Failing 3 or more runs in a row:** ashby:mexdigital (25), jibe:M42 (14), jibe:Schneider Electric (14), 4 workday sources (75)
-- **LinkedIn pages:** none read (LinkedIn refused the searches this run)
-- **New roles in the last 7 days:** 242 from Indeed and LinkedIn; 23 from employer sites and boards
+- **Bayt:** not searched: it refuses the servers this run is on and, since 11 December 2026, the PC too (`pc_bayt` in config/search.yaml is empty). The last roles read from the PC are in [latest_bayt.md](latest_bayt.md), last on 2026-12-09 23:45
+- **⚠️ Failing 3 or more runs in a row:** ashby:mexdigital (26), jibe:M42 (15), jibe:Schneider Electric (15), 4 workday sources (76)
+- **New roles in the last 7 days:** 241 from Indeed and LinkedIn; 23 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes (206, 13 new today)
 
@@ -44,7 +42,7 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | 24 |  | [Engineer, PEG AI and Machine Learning Engineering](https://www.linkedin.com/jobs/view/4505972857) | Bain & Company | Abu Dhabi | AI / ML | 2026-12-23 | linkedin | description not read |
 | 25 |  | [Member of Technical Staff, Data Engineering (Remote)](https://www.linkedin.com/jobs/view/4505168190) | Crewlia | UAE | Data engineering | 2026-12-23 | linkedin | description not read |
 | 26 |  | [Product Analyst](https://www.linkedin.com/jobs/view/4505635025) | AMS International UAE | Abu Dhabi | Product | 2026-12-23 | linkedin | LinkedIn says mid-senior |
-| 27 |  | [Master Data Management Trainee (MDM) - Level Shoes](https://careers.chalhoubgroup.com/jobs/8933820-master-data-management-trainee-mdm-level-shoes) | Chalhoub Group | Dubai | Data analyst | 2026-12-22 | teamtailor + indeed |  |
+| 27 |  | [Master Data Management Trainee (MDM) - Level Shoes](https://careers.chalhoubgroup.com/jobs/8933820-master-data-management-trainee-mdm-level-shoes) | Chalhoub Group | Dubai | Data analyst | 2026-12-22 | teamtailor |  |
 | 28 |  | [Junior SAP Analyst Developer](https://ae.indeed.com/viewjob?jk=f0dbc35c7c149141) | La Marzocco | Dubai | Analyst (other) | 2026-12-22 | indeed | asks 1 yr; [employer site](https://lamarzocco.intervieweb.it/annunci.php?l=junior-sap-analyst-developer-165519&lang=en&d=indeed) |
 | 29 |  | [AI Engineer](https://ae.indeed.com/viewjob?jk=955a55b83b89f6b0) | Cavend Construction | Dubai | AI / ML | 2026-12-22 | indeed | asks 1 yr; last seen 2 days ago |
 | 30 |  | [Data Remediation & Verification Consultant (Data Entry)](https://ae.indeed.com/viewjob?jk=b70a3e1b9cb54791) | DICETEK LLC | Sharjah | Data analyst | 2026-12-22 | indeed | agency or unnamed employer; [employer site](https://dicetek.talentrecruit.com/career-page/apply/U2FsdGVkX1%252FCrgm2sV%252FEud8sRulYrzEMO2VqjLFSX4E%253D?viewJD=true) |
@@ -206,7 +204,7 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | 186 |  | [Salesforce Developer - Field Service](https://ae.indeed.com/viewjob?jk=58062e40d108ba6c) | Mila International Group L.L.C-Fz | Dubai | Software / backend | 2026-12-14 | indeed | last seen 7 days ago |
 | 187 |  | [Analyst - Client Experience and Projects Delivery](https://adcbcareers.com/gb/en/job/5072) | ADCB | Abu Dhabi | Analyst (other) | 2026-12-10 | phenom | asks 2 yrs |
 | 188 |  | [SimCorp Application Support Specialist](https://ehjd.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/3475) | First Abu Dhabi Bank | Abu Dhabi | IT | 2026-12-10 | oracle |  |
-| 189 |  | [Buying Trainee - Tryano Women's](https://careers.chalhoubgroup.com/jobs/8847068-buying-trainee-tryano-women-s) | Chalhoub Group | Dubai | Graduate programme | 2026-12-07 | teamtailor + indeed |  |
+| 189 |  | [Buying Trainee - Tryano Women's](https://careers.chalhoubgroup.com/jobs/8847068-buying-trainee-tryano-women-s) | Chalhoub Group | Dubai | Graduate programme | 2026-12-07 | teamtailor |  |
 | 190 |  | [Product Owner](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4996) | ADIB | UAE | Product | 2026-12-07 | oracle |  |
 | 191 |  | [Data Analysis Analyst (Growth/Marketing)](https://job-boards.eu.greenhouse.io/bybit/jobs/5059629101) | bybit | Abu Dhabi | Data analyst | 2026-12-07 | greenhouse |  |
 | 192 |  | [2027 Graduate Area/Shift Manager](https://www.amazon.jobs/en/jobs/10617537/2027-graduate-area-shift-manager) | Amazon Middle East and North Africa FZ-LLC | Dubai | Graduate programme | 2026-12-01 | amazon |  |
@@ -218,31 +216,31 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | 198 |  | [Change Analyst – Fresh Graduate](https://dxctechnology.wd1.myworkdayjobs.com/en-US/DXCJobs/job/ARE---DU---DUBAI/Change-Analyst---Fresh-Graduate_51594676-1) | DXC Technology | Dubai | Analyst (other) | 2026-11-23 | workday | entry level |
 | 199 |  | [Software Engineer l - Backend (DMarts Network Management)](https://careers.deliveryhero.com/job/software-engineer-l-backend-dmarts-network-management-in-dubai-uae-jid-11677) | talabat | Dubai | Software / backend | seen 2026-11-21 | attrax | description not read |
 | 200 |  | [Dubai Holding Leaders of Tomorrow Graduate Programme 2027](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Leaders-of-Tomorrow-2027-Job-Post/3308) | Dubai Holding | UAE | Graduate programme | 2026-10-23 | avature |  |
-| 201 |  | [Product Analyst](https://jobs.ashbyhq.com/Easygenerator/c168b84d-67ec-4b6f-882c-d70a4ebfb754) | Easygenerator | Dubai | Product | 2026-10-19 | ashby + linkedin |  |
+| 201 |  | [Product Analyst](https://jobs.ashbyhq.com/Easygenerator/c168b84d-67ec-4b6f-882c-d70a4ebfb754) | Easygenerator | Dubai | Product | 2026-10-19 | ashby |  |
 | 202 |  | [Trans Planning Data Analyst, Supply Chain Transportation Planning, Supply Chain Transportation Planning](https://www.amazon.jobs/en/jobs/10553319/trans-planning-data-analyst-supply-chain-transportation-planning-supply-chain-transportation-planning) | Q Express Documents Transport LLC - Dubai South Branch - L14 | Dubai | Data analyst | 2026-09-18 | amazon |  |
 | 203 |  | [Forward Deployed Engineer, Infrastructure Specialist (Middle East)](https://jobs.ashbyhq.com/cohere/291e5dee-dcda-49e6-a1b6-dae0d48f80af) | cohere | Dubai | Software / backend | 2026-09-10 | ashby |  |
 | 204 |  | [AI Product Owner](https://apply.workable.com/j/F398F48679) | Fuse Energy | Dubai | AI / ML | 2026-09-03 | workable |  |
 | 205 |  | [Commercial Graduate Scheme, Junior Data Scientist - Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772325003) | Cobblestone Energy | Dubai | Data science | 2026-06-12 | greenhouse |  |
 | 206 |  | [Commercial Graduate Scheme, Junior Market Analyst- Dubai, UAE](https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772326003) | Cobblestone Energy | Dubai | Analyst (other) | 2026-06-12 | greenhouse |  |
 
-## Wider net: customer service, operations, admin, collections (231, 24 new today)
+## Wider net: customer service, operations, admin, collections (230, 23 new today)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 🆕 | [Reconciliation Specialist - ICD](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5060) | ADIB | UAE | Collections / AR / AP | 2026-12-24 | oracle |  |
-| 2 | 🆕 | [Data Entry Operator](https://ae.indeed.com/viewjob?jk=39bb7dfc50ae0ddf) | Erbay Security And Logistic Services LLC | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
-| 3 | 🆕 | [Data Entry Operator](https://ae.indeed.com/viewjob?jk=eca5daed5047c884) | New era supermarket | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
-| 4 | 🆕 | [Office Assistant](https://ae.indeed.com/viewjob?jk=4ead55892712dfd5) | Al Mraikn tailoring | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
-| 5 | 🆕 | [Customer Experience Associate](https://www.linkedin.com/jobs/view/4506156387) | Expat Assist, Ethiopia | Dubai | Customer service / call centre | 2026-12-24 | linkedin | description not read |
-| 6 | 🆕 | [Patient Access Representative-Patient Access](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/5303) | SSMC | Abu Dhabi | Customer service / call centre | 2026-12-23 | oracle | asks 0 yrs |
-| 7 | 🆕 | [Customer Care Executive](https://ae.indeed.com/viewjob?jk=672cbb664ddfd830) | Al-Futtaim | Dubai | Customer service / call centre | 2026-12-23 | indeed | asks 1 yr; [employer site](https://www.afuturewithus.com/job/Dubai-Customer-Care-Executive-Financial-Services-Rental-&-Leasing-Al-Futtaim-Finance/1468230333/) |
-| 8 | 🆕 | [Reservation Agent](https://apply.workable.com/j/A75404CA06) | Rotana Hotels | Dubai | Customer service / call centre | 2026-12-23 | workable | entry level |
-| 9 | 🆕 | [Billing Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12890) | NMC Healthcare | Sharjah | Collections / AR / AP | 2026-12-23 | oracle |  |
-| 10 | 🆕 | [Cluster Reservations Agent - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236460) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-23 | oracle + indeed |  |
-| 11 | 🆕 | [Patient Relations Executive I Al Futtaim Health](https://ae.indeed.com/viewjob?jk=74d0259a348c3e28) | Al-Futtaim | UAE | Customer service / call centre | 2026-12-23 | indeed | [employer site](https://www.afuturewithus.com/job/Patient-Relations-Executive-I-Al-Futtaim-Health-Dubailand/1467685833/) |
-| 12 | 🆕 | [Production Planning Officer](https://ae.indeed.com/viewjob?jk=ee912c1a4e2d9006) | The Emirates Group | Dubai | Operations / logistics | 2026-12-23 | indeed | [employer site](https://www.emiratesgroupcareers.com/search-and-apply/23200) |
+| 2 |  | [Assistant-Patient Care](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6528) | PureHealth | UAE | Customer service / call centre | 2026-12-24 | oracle |  |
+| 3 | 🆕 | [Data Entry Operator](https://ae.indeed.com/viewjob?jk=39bb7dfc50ae0ddf) | Erbay Security And Logistic Services LLC | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
+| 4 | 🆕 | [Data Entry Operator](https://ae.indeed.com/viewjob?jk=eca5daed5047c884) | New era supermarket | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
+| 5 | 🆕 | [Office Assistant](https://ae.indeed.com/viewjob?jk=4ead55892712dfd5) | Al Mraikn tailoring | Dubai | Admin / coordination | 2026-12-24 | indeed |  |
+| 6 | 🆕 | [Customer Experience Associate](https://www.linkedin.com/jobs/view/4506156387) | Expat Assist, Ethiopia | Dubai | Customer service / call centre | 2026-12-24 | linkedin | description not read |
+| 7 | 🆕 | [Patient Access Representative-Patient Access](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/5303) | SSMC | Abu Dhabi | Customer service / call centre | 2026-12-23 | oracle | asks 0 yrs |
+| 8 | 🆕 | [Customer Care Executive](https://ae.indeed.com/viewjob?jk=672cbb664ddfd830) | Al-Futtaim | Dubai | Customer service / call centre | 2026-12-23 | indeed | asks 1 yr; [employer site](https://www.afuturewithus.com/job/Dubai-Customer-Care-Executive-Financial-Services-Rental-&-Leasing-Al-Futtaim-Finance/1468230333/) |
+| 9 | 🆕 | [Reservation Agent](https://apply.workable.com/j/A75404CA06) | Rotana Hotels | Dubai | Customer service / call centre | 2026-12-23 | workable | entry level |
+| 10 | 🆕 | [Billing Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12890) | NMC Healthcare | Sharjah | Collections / AR / AP | 2026-12-23 | oracle |  |
+| 11 | 🆕 | [Cluster Reservations Agent - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236460) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-23 | oracle |  |
+| 12 | 🆕 | [Patient Relations Executive I Al Futtaim Health](https://ae.indeed.com/viewjob?jk=74d0259a348c3e28) | Al-Futtaim | UAE | Customer service / call centre | 2026-12-23 | indeed | [employer site](https://www.afuturewithus.com/job/Patient-Relations-Executive-I-Al-Futtaim-Health-Dubailand/1467685833/) |
 | 13 |  | [Customer Care Officer](https://cigna.wd5.myworkdayjobs.com/en-US/cignacareers/job/UAE-Dubai---Nas-Neuron/Customer-Care-Officer_26013608) | Cigna | Dubai | Customer service / call centre | 2026-12-23 | workday |  |
-| 14 |  | [Guest Service Agent](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236425) | Hilton | Dubai | Customer service / call centre | 2026-12-23 | oracle + indeed + linkedin |  |
+| 14 |  | [Guest Service Agent](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236425) | Hilton | Dubai | Customer service / call centre | 2026-12-23 | oracle |  |
 | 15 |  | [Operations Specialist - Maker](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5030) | ADIB | UAE | Operations / logistics | 2026-12-23 | oracle |  |
 | 16 |  | [Junior Logistics Officer (Rotational Shift-Pref Male Candidate)](https://ae.indeed.com/viewjob?jk=1f451b8c78ea4cff) | Trofina Food (ME) FZC LLC | Sharjah | Operations / logistics | 2026-12-23 | indeed |  |
 | 17 | 🆕 | [Inventory Executive](https://ae.indeed.com/viewjob?jk=b2aabc834b56a27b) | GATE UAE | UAE | Operations / logistics | 2026-12-23 | indeed | entry level |
@@ -290,10 +288,10 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | 59 |  | [Guest Service Executive](https://www.linkedin.com/jobs/view/4503500231) | The Meydan Hotel | Dubai | Customer service / call centre | 2026-12-22 | linkedin | description not read |
 | 60 |  | [Guest Services Agent](https://www.linkedin.com/jobs/view/4469445564) | Velora Aviation | Abu Dhabi | Customer service / call centre | 2026-12-22 | linkedin | description not read |
 | 61 |  | [Associate - Guest Operations - Green Planet - Dubai Holding Entertainment](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Associate-Guest-Operations/4337) | Dubai Holding | UAE | Customer service / call centre | 2026-12-21 | avature | asks 1 yr |
-| 62 |  | [Customer Care Executive / Financial Services Rental & Leasing / Al Futtaim Finance](https://www.afuturewithus.com/job/Dubai-Customer-Care-Executive-Financial-Services-Rental-&-Leasing-Al-Futtaim-Finance/1468230333/) | Al-Futtaim | Dubai | Customer service / call centre | 2026-12-21 | successfactors + linkedin | asks 1 yr |
-| 63 |  | [Guest Relations Agent - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236132) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | oracle + indeed + linkedin |  |
+| 62 |  | [Customer Care Executive / Financial Services Rental & Leasing / Al Futtaim Finance](https://www.afuturewithus.com/job/Dubai-Customer-Care-Executive-Financial-Services-Rental-&-Leasing-Al-Futtaim-Finance/1468230333/) | Al-Futtaim | Dubai | Customer service / call centre | 2026-12-21 | successfactors | asks 1 yr |
+| 63 |  | [Guest Relations Agent - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236132) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | oracle |  |
 | 64 |  | [Outsource Operations Specialist](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/5043) | ADIB | UAE | Operations / logistics | 2026-12-21 | oracle |  |
-| 65 |  | [Telephone Operator - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236116) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | oracle + indeed |  |
+| 65 |  | [Telephone Operator - Hilton Abu Dhabi Yas Island](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/236116) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | oracle |  |
 | 66 |  | [Guest Relations Agent](https://ae.indeed.com/viewjob?jk=2649af11054a4930) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | indeed | [employer site](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/236132) |
 | 67 |  | [Telephone Operator](https://ae.indeed.com/viewjob?jk=2ffcd4938f228ca8) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-21 | indeed | [employer site](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/236116) |
 | 68 |  | [Customer Care Executive / Financial Services Rental & Leasing / Ak Futtaim Finance](https://www.linkedin.com/jobs/view/4504852057) | Al-Futtaim | Dubai | Customer service / call centre | 2026-12-21 | linkedin | description not read |
@@ -341,131 +339,129 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | 110 |  | [Office Admin cum Receptionist](https://ae.indeed.com/viewjob?jk=9cbd2be3405dac99) | Black Sea Business Center L.L.C | Dubai | Admin / coordination | 2026-12-19 | indeed | last seen 5 days ago |
 | 111 |  | [Guest Relations Agent](https://www.linkedin.com/jobs/view/4502587377) | Rixos Hotels Middle East, Europe & Asia | Dubai | Customer service / call centre | 2026-12-19 | linkedin | description not read; last seen 2 days ago |
 | 112 |  | [Office Administrator](https://ae.indeed.com/viewjob?jk=bfe5d793c4e57ed2) | NAVSAC Solution | Dubai | Admin / coordination | 2026-12-19 | indeed | prefers own visa; last seen 3 days ago |
-| 113 |  | [Assistant-Patient Care](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6465) | PureHealth | UAE | Customer service / call centre | 2026-12-18 | oracle |  |
-| 114 |  | [Guest Service Operator at Conrad Dubai](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234453) | Hilton | Dubai | Customer service / call centre | 2026-12-18 | oracle |  |
-| 115 |  | [Reservations Agent](https://ae.indeed.com/viewjob?jk=d18890b70ba82615) | Marriott International | Dubai | Customer service / call centre | 2026-12-18 | indeed | [employer site](https://careers.marriott.com/reservations-agent/job/PDX_MI_209DAC11-E717-47EB-8255-2F2A8A66D32F_22328552?utm_medium=jobboard&utm_source=indeed); last seen 3 days ago |
-| 116 |  | [Data Entry Clerk](https://ae.indeed.com/viewjob?jk=237ca73a90f143a2) | DAILY BASKET GENERAL TRADING | UAE | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 117 |  | [LOGISTICS COORDINATOR / ALL-ROUNDER](https://ae.indeed.com/viewjob?jk=11f01d1b11614495) | AERON CARGO SERVICES | Dubai | Operations / logistics | 2026-12-18 | indeed | entry level; last seen 5 days ago |
-| 118 |  | [Appointment Setter + Customer Service](https://ae.indeed.com/viewjob?jk=5e97bfc0524010e2) | BRITFIX Auto Repair LLC | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 3 days ago |
-| 119 |  | [Call Center Agent](https://ae.indeed.com/viewjob?jk=9e36fb6cec213c8a) | A&F Auto Repair | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 4 days ago |
-| 120 |  | [Call Center Agent](https://ae.indeed.com/viewjob?jk=0c3366fa515c245d) | Emirates Driving Institute | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 5 days ago |
-| 121 |  | [Call center for medical center](https://ae.indeed.com/viewjob?jk=a9b65afd1821666c) | PW Clinic | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 3 days ago |
-| 122 |  | [Customer Service Executive](https://ae.indeed.com/viewjob?jk=f82fa9367dbbcfdf) | ALHAJAF MEDICAL & LABORATORY EQUIPMENT REPAIRING EST | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 4 days ago |
-| 123 |  | [Logistics Coordinator](https://ae.indeed.com/viewjob?jk=4ace7cf3c6a90738) | IIQAF | Dubai | Operations / logistics | 2026-12-18 | indeed | [employer site](https://careerspage.io/iiqaf/logistics-coordinator-ii597?src=17); last seen 4 days ago |
-| 124 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=7f4c7ea03cfd1316) | KAB Amaya Trading | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 125 |  | [Admin Executive - Male Candidates](https://ae.indeed.com/viewjob?jk=9969198cc95880c8) | CESPRO FACILITY MANAGEMENT SERVICES & MAINTENANCE - L.L.C | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 126 |  | [Administrative Assistant](https://ae.indeed.com/viewjob?jk=8ae4bd2b87314967) | Orion Security Services | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 127 |  | [Back Office Executive](https://ae.indeed.com/viewjob?jk=d7963dd390156660) | Royal Creation Technical Services LLC | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 128 |  | [Office Assistant](https://ae.indeed.com/viewjob?jk=a0187e5dcaa4f758) | Waterfall Pumps Manufacturing | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 6 days ago |
-| 129 |  | [People and Culture Administrative Assistant](https://ae.indeed.com/viewjob?jk=7accf903d1cbb616) | Four Seasons | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | [employer site](https://careers.fourseasons.com/us/en/job/REQ10401513); last seen 3 days ago |
-| 130 |  | [Receptionist cum Admin Assistant](https://ae.indeed.com/viewjob?jk=f100afbcd4f24ebe) | Al Mira Real Estate | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 131 |  | [Secretary/Receptionist](https://ae.indeed.com/viewjob?jk=b9226afe17bdcaf9) | DEC Consultant | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
-| 132 |  | [Customer Support (Arabic)](https://www.linkedin.com/jobs/view/4502061659) | Wintara Solutions | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
-| 133 |  | [Guest Service Centre Agent](https://www.linkedin.com/jobs/view/4495288318) | Minor Hotels | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
-| 134 |  | [Guest Services Agent](https://www.linkedin.com/jobs/view/4495038278) | Avani Hotels and Resorts | Dubai | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 3 days ago |
-| 135 |  | [Guest Services Receptionist](https://www.linkedin.com/jobs/view/4502066622) | Roseland Resources | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
-| 136 |  | [Data Entry Clerk - Arabic speaker](https://apply.workable.com/j/50E3278826) | Rotana Hotels | Abu Dhabi | Admin / coordination | 2026-12-17 | workable | entry level |
-| 137 |  | [Customs Data Entry Agent](https://ae.indeed.com/viewjob?jk=8f049a6b367c1bc2) | DHL | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://careers.dhl.com/global/en/job/DPDHGLOBALAV392421ENGLOBALEXTERNAL/Customs-Data-Entry-Agent?utm_source=indeed&utm_medium=phenom-feeds&utm_campaign=organic_indeed); last seen 5 days ago |
-| 138 |  | [Administrative Coordinator (Outsource)](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4885) | ADIB | UAE | Admin / coordination | 2026-12-17 | oracle |  |
-| 139 |  | [I.T. Coordinator](https://ae.indeed.com/viewjob?jk=2dcd462e5cc78dab) | Hyatt | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://careers.hyatt.com/en-US/careers/details/10880/DUB007026); last seen 4 days ago |
-| 140 |  | [Customer Service Advisor - Arabic and English Speaker - Medical](https://www.linkedin.com/jobs/view/4372463740) | Concentrix | Abu Dhabi | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
-| 141 |  | [Guest Services Executive - Front Office - Jumeirah Al Naseem](https://www.linkedin.com/jobs/view/4501681694) | Jumeirah | Dubai | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
-| 142 |  | [Customer Service Executive](https://ae.indeed.com/viewjob?jk=732ca45285826b48) | PRTC GROUP | Sharjah | Customer service / call centre | 2026-12-17 | indeed | entry level; last seen 5 days ago |
-| 143 |  | [Administrative Coordinator](https://ae.indeed.com/viewjob?jk=8ea994f9c3d96c0a) | Webinar General Trading | UAE | Admin / coordination | 2026-12-17 | indeed | entry level; last seen 6 days ago |
-| 144 |  | [Insurance Policy Coordinator](https://ae.indeed.com/viewjob?jk=0f49d9190e67086f) | Rishi Pipes & Tubes Pvt. Ltd. | Sharjah | Admin / coordination | 2026-12-17 | indeed | asks 0 yrs; last seen 5 days ago |
-| 145 |  | [Accounts Clerk](https://ae.indeed.com/viewjob?jk=aab2c1041c7041ba) | syed Umer Tourism | Dubai | Collections / AR / AP | 2026-12-17 | indeed | last seen 5 days ago |
-| 146 |  | [Call Centre Executive](https://ae.indeed.com/viewjob?jk=291d0aa88c6174e4) | Aesthetic Clinic | Dubai | Customer service / call centre | 2026-12-17 | indeed | last seen 5 days ago |
-| 147 |  | [Credit Controller](https://ae.indeed.com/viewjob?jk=03b9ee068352c36a) | Data ONE Technologies LLC | Sharjah | Collections / AR / AP | 2026-12-17 | indeed | last seen 5 days ago |
-| 148 |  | [Guest Service Agent](https://ae.indeed.com/viewjob?jk=17d42f8e93554141) | Dukes The Palm Dubai Hotel | Dubai | Customer service / call centre | 2026-12-17 | indeed | [employer site](https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Dubai-United-Arab-Emirates/Guest-Service-Agent_JR117863-2); last seen 4 days ago |
-| 149 |  | [Logistics & Port Operations Coordinator](https://ae.indeed.com/viewjob?jk=6e21f70216776e10) | Atlacores Goods Wholesalers LLC | Sharjah | Operations / logistics | 2026-12-17 | indeed | last seen 6 days ago |
-| 150 |  | [Logistics Coordinator](https://ae.indeed.com/viewjob?jk=3622b53af705add1) | The Leather Doctor Upholstery | UAE | Operations / logistics | 2026-12-17 | indeed | last seen 5 days ago |
-| 151 |  | [Operation Executive](https://ae.indeed.com/viewjob?jk=23f1ec50040f4c1b) | BOB EXPRESS SEA CARGO SERVICES | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 6 days ago |
-| 152 |  | [Operations Assistant Executive (Male only)](https://ae.indeed.com/viewjob?jk=6a746f86628a4c57) | Educational Consultants | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 4 days ago |
-| 153 |  | [Operations Executive – Freight & Logistics](https://ae.indeed.com/viewjob?jk=ebb40efc926f7ad5) | AERION FREIGHT TRANSPORT LLC | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 7 days ago |
-| 154 |  | [Operations Officer](https://ae.indeed.com/viewjob?jk=55614d1cdb0b2706) | Al Rasa Pest Control & Bldg. Cleaning Services | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 4 days ago |
-| 155 |  | [Accounts and Administrative Assistant](https://ae.indeed.com/viewjob?jk=4b4621cae09966f1) | sak | Dubai | Admin / coordination | 2026-12-17 | indeed | last seen 7 days ago |
-| 156 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=2d791b17725c99c0) | PRIME MAGIC GROUP | Dubai | Admin / coordination | 2026-12-17 | indeed | last seen 5 days ago |
-| 157 |  | [Office Assistant / AT-PAC UAE](https://ae.indeed.com/viewjob?jk=dd37ea9b59218c96) | AT-PAC | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://jobs.smartrecruiters.com/UmdaschGroup/744000167588368-office-assistant-at-pac-uae); last seen 5 days ago |
-| 158 |  | [Receptionist cum Admin Assistant](https://ae.indeed.com/viewjob?jk=8aed59c60519aa7a) | Creative Look Hair Fixing Center | Sharjah | Admin / coordination | 2026-12-17 | indeed | last seen 4 days ago |
-| 159 |  | [Customer Service](https://ae.indeed.com/viewjob?jk=af939ef11ade818a) | Jumbo Electronics Dubai | Dubai | Customer service / call centre | 2026-12-17 | indeed | prefers own visa; last seen 5 days ago |
-| 160 |  | [Customer Service Officer](https://ae.indeed.com/viewjob?jk=f5db333e5f4812db) | Joudi Cargo | Ajman | Customer service / call centre | 2026-12-17 | indeed | prefers own visa; last seen 5 days ago |
-| 161 |  | [Guest Service Centre Agent](https://www.linkedin.com/jobs/view/4495276486) | Anantara Hotels & Resorts | Abu Dhabi | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
-| 162 |  | [Performance Management Coordinator](https://www.linkedin.com/jobs/view/4501669016) | Valtrans Transportation Systems & Services | Dubai | Admin / coordination | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
-| 163 |  | [Customer Success Executive](https://careers.qashio.com/jobs/8894655-customer-success-executive) | Qashio | Dubai | Customer service / call centre | 2026-12-16 | teamtailor | asks 1 yr |
-| 164 |  | [Concierge Guest Service Executive - Conrad Abu Dhabi Etihad Towers](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235631) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-16 | oracle |  |
-| 165 |  | [Guest Relations Agent - F&B / The Mangroves Abu Dhabi, LXR Hotels & Resorts](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235560) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-16 | oracle |  |
-| 166 |  | [EXECUTIVE DEPARTMENT COORDINATOR](https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28947) | DP World | Dubai | Admin / coordination | 2026-12-16 | oracle |  |
-| 167 |  | [Customer Service Advisor - Arabic and English Speaker - Insurance sector](https://www.linkedin.com/jobs/view/4372465740) | Concentrix | Abu Dhabi | Customer service / call centre | 2026-12-16 | linkedin | description not read; last seen 5 days ago |
-| 168 |  | [Accounts Assistant](https://ae.indeed.com/viewjob?jk=aa6cd7c1541799fc) | IHCL | Dubai | Collections / AR / AP | 2026-12-16 | indeed | [employer site](https://careers.ihcltata.com/job/Dubai-Accounts-Assistant-Duba-120810/54601380/); last seen 7 days ago |
-| 169 |  | [Call Center Specialist - Plastic Surgery](https://ae.indeed.com/viewjob?jk=c5536eedef1276e8) | Seline Clinic | Dubai | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
-| 170 |  | [Customer Relations Executive - Arabic Speaking](https://ae.indeed.com/viewjob?jk=90e325f1798244ad) | Ebury | Dubai | Customer service / call centre | 2026-12-16 | indeed | [employer site](https://grnh.se/j6ise3j2teu); last seen 7 days ago |
-| 171 |  | [Dispatch Coordinator – Concrete Products Manufacturing](https://ae.indeed.com/viewjob?jk=40da608737321d22) | Kizad Cocrete | Dubai | Operations / logistics | 2026-12-16 | indeed | last seen 6 days ago |
-| 172 |  | [Dispatch Coordinator – Concrete Products Manufacturing](https://ae.indeed.com/viewjob?jk=cfbf362cd41f58d9) | CONSENT GROUP | Abu Dhabi | Operations / logistics | 2026-12-16 | indeed | last seen 6 days ago |
-| 173 |  | [FitnGlam / Member Service Team, Dubai Hills](https://ae.indeed.com/viewjob?jk=38be72b7fc83d6ec) | Arada | Dubai | Customer service / call centre | 2026-12-16 | indeed | [employer site](https://careers.arada.com/jobs/8892490-fitnglam-member-service-team-dubai-hills); last seen 5 days ago |
-| 174 |  | [Operations Support Executive](https://ae.indeed.com/viewjob?jk=56ddfb922d2acbd8) | Sitters Child Care Services | Abu Dhabi | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
-| 175 |  | [Patient Coordinator](https://ae.indeed.com/viewjob?jk=d62ee2167bdc46b0) | Dhanwanthari Ayurvedic medical center llc | Dubai | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
-| 176 |  | [Admin Executive](https://ae.indeed.com/viewjob?jk=309bf9262d5c97f8) | Al Rayan IT Solutions | Fujairah | Admin / coordination | 2026-12-16 | indeed | last seen 6 days ago |
-| 177 |  | [Patient Admin Executive](https://ae.indeed.com/viewjob?jk=699d81de25a7efc7) | NMC Health plc | Dubai | Admin / coordination | 2026-12-16 | indeed | [employer site](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/12698); last seen 5 days ago |
-| 178 |  | [Secretary Arabic only](https://ae.indeed.com/viewjob?jk=fa0bc71349c97f0d) | International Network for Businessmen Services | Dubai | Admin / coordination | 2026-12-16 | indeed | last seen 5 days ago |
-| 179 |  | [Admin Coordinator](https://ae.indeed.com/viewjob?jk=26667bded911beb1) | DICETEK LLC | Abu Dhabi | Admin / coordination | 2026-12-16 | indeed | agency or unnamed employer; [employer site](https://dicetek.talentrecruit.com/career-page/apply/U2FsdGVkX19hbdQMV6abBdPliV5IPjgqS2ZAh01uv6M%253D?viewJD=true); last seen 6 days ago |
-| 180 |  | [IT and Admin Executive](https://ae.indeed.com/viewjob?jk=e0725acc9efdb846) | Greenland Market Research and Consultancy | Sharjah | Admin / coordination | 2026-12-16 | indeed | agency or unnamed employer; last seen 5 days ago |
-| 181 |  | [Guest Relations Executive - Sarood Hospitality](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Guest-Relations-Executive-Sarood-Hospitality/4333) | Dubai Holding | UAE | Customer service / call centre | 2026-12-15 | avature | asks 1 yr |
-| 182 |  | [Guest Service Officer at Conrad Dubai](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/227254) | Hilton | Dubai | Customer service / call centre | 2026-12-15 | oracle |  |
-| 183 |  | [RC RAK, Multi-Property Reservations Agent](https://ae.indeed.com/viewjob?jk=37eef37c6c6e5276) | Marriott International | Ras Al-Khaimah | Customer service / call centre | 2026-12-15 | indeed | [employer site](https://careers.marriott.com/rc-rak-multi-property-reservations-agent/job/PDX_MI_22CB3010-C255-4689-9C5B-A353F5F2C045_22328544?utm_medium=jobboard&utm_source=indeed); last seen 6 days ago |
-| 184 |  | [Customer Service Roles](https://www.linkedin.com/jobs/view/4449515469) | Emirates | Dubai | Customer service / call centre | 2026-12-15 | linkedin | description not read; last seen 6 days ago |
-| 185 |  | [Estimation & Operations Coordinator](https://ae.indeed.com/viewjob?jk=8cb60d4a789550af) | Luxtron Trading LLC | Dubai | Operations / logistics | 2026-12-15 | indeed | asks 0 yrs; last seen 7 days ago |
-| 186 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=63941f04262b68db) | Affordable group of companies | Dubai | Admin / coordination | 2026-12-15 | indeed | entry level; last seen 7 days ago |
-| 187 |  | [Accounts Assistant](https://ae.indeed.com/viewjob?jk=010c25cb78f09230) | BARBARIKA PACKAGING MATERIAL TRADING LLC | UAE | Collections / AR / AP | 2026-12-15 | indeed | last seen 7 days ago |
-| 188 |  | [Call Center](https://ae.indeed.com/viewjob?jk=94702fc308355bd7) | MAISON ABELANE AND DRALAA CLINIC | Dubai | Customer service / call centre | 2026-12-15 | indeed | last seen 7 days ago |
-| 189 |  | [Cluster Reservations Agent - InterContinental Hotel & Residences Abu Dhabi](https://ae.indeed.com/viewjob?jk=2b5ea439264167ec) | IHG Hotels & Resorts | Abu Dhabi | Customer service / call centre | 2026-12-15 | indeed | [employer site](https://careers.ihg.com/en/job-details/?jobref=Cluster+Reservations+Agent+-+InterContinental+Hotel+and+Residences+Abu+Dhabi%7cGB%7c172737); last seen 7 days ago |
-| 190 |  | [E-Commerce Operations Executive](https://ae.indeed.com/viewjob?jk=8286c1e19aa6620e) | Toy Station General Trading LLC | Dubai | Operations / logistics | 2026-12-15 | indeed | last seen 7 days ago |
-| 191 |  | [Document Controller](https://ae.indeed.com/viewjob?jk=1eb4943ca39a7b53) | Tabasco | Sharjah | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
-| 192 |  | [Operations & Admin Assistant](https://ae.indeed.com/viewjob?jk=8025676c409c1799) | Sitters Child Care Services | Abu Dhabi | Admin / coordination | 2026-12-15 | indeed | asks 0 yrs; last seen 7 days ago |
-| 193 |  | [Transport Coordinator](https://ae.indeed.com/viewjob?jk=aff80a5354723317) | ServHub | Dubai | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
-| 194 |  | [Yard Coordinator (Car Rental)](https://ae.indeed.com/viewjob?jk=9f547ad95a05e8df) | Dollar Car Rental - AAA Group | Dubai | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
-| 195 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=c11c7d71cf6913b8) | Zawaya Walk, Sharjah | Sharjah | Admin / coordination | 2026-12-15 | indeed | prefers own visa; entry level; last seen 7 days ago |
-| 196 |  | [Finance Admin Assistant](https://ae.indeed.com/viewjob?jk=9f7075784de3c6ac) | Marriott International | Dubai | Admin / coordination | 2026-12-14 | indeed | asks 1 yr; [employer site](https://careers.marriott.com/finance-admin-assistant/job/PDX_MI_C3D793D7-5BFA-4F6C-B92D-3ABD8B462F8A_22336624?utm_medium=jobboard&utm_source=indeed); last seen 7 days ago |
-| 197 |  | [Guest Relations Executive (Bar Operation) - Conrad Abu Dhabi Etihad Towers](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233990) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-14 | oracle |  |
-| 198 |  | [At Your Service Agent - Marriott Executive Apartments Sheikh Zayed Road](https://ae.indeed.com/viewjob?jk=46939a0ac241dc22) | Marriott International | Dubai | Customer service / call centre | 2026-12-14 | indeed | [employer site](https://careers.marriott.com/at-your-service-agent-marriott-executive-apartments-sheikh-zayed-road/job/PDX_MI_66712D5B-D067-4B4F-AE97-03FDDF5279D2_23182583?utm_medium=jobboard&utm_source=indeed); last seen 7 days ago |
-| 199 |  | [Academy Coordinator](https://apply.workable.com/j/3A90AB61BC) | DataOne | Dubai | Admin / coordination | 2026-12-14 | workable |  |
-| 200 |  | [Data Entry Executive](https://ae.indeed.com/viewjob?jk=f84a11544b73aa3f) | Trustbend Logistics | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://careers.trustbend.com/job/data-entry-executive-6/); last seen 7 days ago |
-| 201 |  | [Logistics Executive](https://ae.indeed.com/viewjob?jk=aec0a835286eedf2) | Trustbend Logistics | Dubai | Operations / logistics | 2026-12-14 | indeed | [employer site](https://careers.trustbend.com/job/logistics-executive-10/); last seen 7 days ago |
-| 202 |  | [WhatsApp Bookings, Customer Care & Admin Coordinator](https://ae.indeed.com/viewjob?jk=6fdeb14ce0f5625d) | Trusted Fix Technical Services | Dubai | Customer service / call centre | 2026-12-14 | indeed | last seen 7 days ago |
-| 203 |  | [Document Controller](https://ae.indeed.com/viewjob?jk=b4e3250c8e31d9a5) | Al Haktur IT Solutions | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://www.careers.alhaktur.com/job/document-controller-10/); last seen 7 days ago |
-| 204 |  | [Office Assistant](https://ae.indeed.com/viewjob?jk=2f2a64c048c55032) | Al Haktur IT Solutions | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://www.careers.alhaktur.com/job/office-assistant-12/); last seen 7 days ago |
-| 205 |  | [Patient Care Coordinator-Operations Management](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/5383) | SSMC | Abu Dhabi | Customer service / call centre | 2026-12-11 | oracle |  |
-| 206 |  | [Officer - Guest Experience](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6495) | PureHealth | UAE | Customer service / call centre | 2026-12-07 | oracle |  |
-| 207 |  | [Customer Care Specialist - Junior (Outsource)](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4992) | ADIB | UAE | Customer service / call centre | 2026-12-04 | oracle |  |
-| 208 |  | [Reservations Agent - Waldorf Astoria Ras Al Khaimah](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233660) | Hilton | Ras Al Khaimah | Customer service / call centre | 2026-12-04 | oracle |  |
-| 209 |  | [Telephone Operator - Arabic Speaker](https://apply.workable.com/j/8215860132) | Rotana Hotels | Abu Dhabi | Customer service / call centre | 2026-12-02 | workable | entry level |
-| 210 |  | [MCV Crewing Coordinator](https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28388) | DP World | Dubai | Admin / coordination | 2026-11-27 | oracle |  |
-| 211 |  | [Commercial Operations Specialist](https://tabby.pinpointhq.com/en/jobs/624322) | Tabby | UAE | Operations / logistics | seen 2026-11-27 | pinpoint |  |
-| 212 |  | [Call Center Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13236) | NMC Healthcare | Sharjah | Customer service / call centre | 2026-11-26 | oracle | entry level |
-| 213 |  | [FinOps Coordinator](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4970) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-26 | oracle | entry level |
-| 214 |  | [Cluster Reservations Agent](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231602) | Hilton | Dubai | Customer service / call centre | 2026-11-24 | oracle |  |
-| 215 |  | [Operations Coordinator](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13175) | NMC Healthcare | Abu Dhabi | Operations / logistics | 2026-11-24 | oracle |  |
-| 216 |  | [Technical Branding & Operations Specialist](https://job-boards.eu.greenhouse.io/bybit/jobs/5044187101) | bybit | Abu Dhabi | Operations / logistics | 2026-11-24 | greenhouse |  |
-| 217 |  | [Customer Service Coordinator](https://careers.majidalfuttaim.com/global/en/job/23385) | Majid Al Futtaim | Dubai | Customer service / call centre | 2026-11-23 | phenom | asks 1 yr |
-| 218 |  | [Customer Service Advisor - instashop](https://careers.deliveryhero.com/job/customer-service-advisor-instashop-in-dubai-uae-jid-11444) | talabat | Dubai | Customer service / call centre | seen 2026-11-16 | attrax | description not read |
-| 219 |  | [Telephone Operator - Doubletree by Hilton Fujairah City](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231576) | Hilton | Fujairah | Customer service / call centre | 2026-11-15 | oracle |  |
-| 220 |  | [Guest Service Agent](https://apply.workable.com/j/D6D50D4407) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-13 | workable | entry level |
-| 221 |  | [Reservations Agent](https://apply.workable.com/j/AA348595DF) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-12 | workable | entry level |
-| 222 |  | [Administration Assistant](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4757) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-11 | oracle | asks 0 yrs |
-| 223 |  | [Patient Admin Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/12767) | NMC Healthcare | Abu Dhabi | Admin / coordination | 2026-11-11 | oracle |  |
-| 224 |  | [Secretary - Food and Beverage](https://apply.workable.com/j/0120783A10) | Rotana Hotels | Dubai | Admin / coordination | 2026-11-11 | workable |  |
-| 225 |  | [Telephone Operator](https://apply.workable.com/j/A83AC391F5) | Rotana Hotels | Abu Dhabi | Customer service / call centre | 2026-11-10 | workable | entry level |
-| 226 |  | [Teller - Floater](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4796) | ADIB | UAE | Customer service / call centre | 2026-11-03 | oracle |  |
-| 227 |  | [Account Opening Officer - WBG and IBG customer onboarding](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4795) | ADIB | UAE | Customer service / call centre | 2026-10-27 | oracle |  |
-| 228 |  | [Customer Service Executive.Operations.Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36476) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-10-27 | oracle |  |
-| 229 |  | [Reservations Agent - Franchise](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/226057) | Hilton | Dubai | Customer service / call centre | 2026-10-05 | oracle |  |
-| 230 |  | [Customer Service Executive. Operations.Aster Pharmacy 145 - Br of Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36562) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-09-24 | oracle |  |
-| 231 |  | [Executive.Call Center.Aster Retail HO](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/37022) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-09-01 | oracle |  |
+| 113 |  | [Guest Service Operator at Conrad Dubai](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234453) | Hilton | Dubai | Customer service / call centre | 2026-12-18 | oracle |  |
+| 114 |  | [Reservations Agent](https://ae.indeed.com/viewjob?jk=d18890b70ba82615) | Marriott International | Dubai | Customer service / call centre | 2026-12-18 | indeed | [employer site](https://careers.marriott.com/reservations-agent/job/PDX_MI_209DAC11-E717-47EB-8255-2F2A8A66D32F_22328552?utm_medium=jobboard&utm_source=indeed); last seen 3 days ago |
+| 115 |  | [Data Entry Clerk](https://ae.indeed.com/viewjob?jk=237ca73a90f143a2) | DAILY BASKET GENERAL TRADING | UAE | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 116 |  | [LOGISTICS COORDINATOR / ALL-ROUNDER](https://ae.indeed.com/viewjob?jk=11f01d1b11614495) | AERON CARGO SERVICES | Dubai | Operations / logistics | 2026-12-18 | indeed | entry level; last seen 5 days ago |
+| 117 |  | [Appointment Setter + Customer Service](https://ae.indeed.com/viewjob?jk=5e97bfc0524010e2) | BRITFIX Auto Repair LLC | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 3 days ago |
+| 118 |  | [Call Center Agent](https://ae.indeed.com/viewjob?jk=9e36fb6cec213c8a) | A&F Auto Repair | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 4 days ago |
+| 119 |  | [Call Center Agent](https://ae.indeed.com/viewjob?jk=0c3366fa515c245d) | Emirates Driving Institute | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 5 days ago |
+| 120 |  | [Call center for medical center](https://ae.indeed.com/viewjob?jk=a9b65afd1821666c) | PW Clinic | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 3 days ago |
+| 121 |  | [Customer Service Executive](https://ae.indeed.com/viewjob?jk=f82fa9367dbbcfdf) | ALHAJAF MEDICAL & LABORATORY EQUIPMENT REPAIRING EST | Dubai | Customer service / call centre | 2026-12-18 | indeed | last seen 4 days ago |
+| 122 |  | [Logistics Coordinator](https://ae.indeed.com/viewjob?jk=4ace7cf3c6a90738) | IIQAF | Dubai | Operations / logistics | 2026-12-18 | indeed | [employer site](https://careerspage.io/iiqaf/logistics-coordinator-ii597?src=17); last seen 4 days ago |
+| 123 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=7f4c7ea03cfd1316) | KAB Amaya Trading | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 124 |  | [Admin Executive - Male Candidates](https://ae.indeed.com/viewjob?jk=9969198cc95880c8) | CESPRO FACILITY MANAGEMENT SERVICES & MAINTENANCE - L.L.C | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 125 |  | [Administrative Assistant](https://ae.indeed.com/viewjob?jk=8ae4bd2b87314967) | Orion Security Services | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 126 |  | [Back Office Executive](https://ae.indeed.com/viewjob?jk=d7963dd390156660) | Royal Creation Technical Services LLC | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 127 |  | [Office Assistant](https://ae.indeed.com/viewjob?jk=a0187e5dcaa4f758) | Waterfall Pumps Manufacturing | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 6 days ago |
+| 128 |  | [People and Culture Administrative Assistant](https://ae.indeed.com/viewjob?jk=7accf903d1cbb616) | Four Seasons | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | [employer site](https://careers.fourseasons.com/us/en/job/REQ10401513); last seen 3 days ago |
+| 129 |  | [Receptionist cum Admin Assistant](https://ae.indeed.com/viewjob?jk=f100afbcd4f24ebe) | Al Mira Real Estate | Abu Dhabi | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 130 |  | [Secretary/Receptionist](https://ae.indeed.com/viewjob?jk=b9226afe17bdcaf9) | DEC Consultant | Dubai | Admin / coordination | 2026-12-18 | indeed | last seen 4 days ago |
+| 131 |  | [Customer Support (Arabic)](https://www.linkedin.com/jobs/view/4502061659) | Wintara Solutions | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
+| 132 |  | [Guest Service Centre Agent](https://www.linkedin.com/jobs/view/4495288318) | Minor Hotels | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
+| 133 |  | [Guest Services Agent](https://www.linkedin.com/jobs/view/4495038278) | Avani Hotels and Resorts | Dubai | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 3 days ago |
+| 134 |  | [Guest Services Receptionist](https://www.linkedin.com/jobs/view/4502066622) | Roseland Resources | Abu Dhabi | Customer service / call centre | 2026-12-18 | linkedin | description not read; last seen 5 days ago |
+| 135 |  | [Data Entry Clerk - Arabic speaker](https://apply.workable.com/j/50E3278826) | Rotana Hotels | Abu Dhabi | Admin / coordination | 2026-12-17 | workable | entry level |
+| 136 |  | [Customs Data Entry Agent](https://ae.indeed.com/viewjob?jk=8f049a6b367c1bc2) | DHL | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://careers.dhl.com/global/en/job/DPDHGLOBALAV392421ENGLOBALEXTERNAL/Customs-Data-Entry-Agent?utm_source=indeed&utm_medium=phenom-feeds&utm_campaign=organic_indeed); last seen 5 days ago |
+| 137 |  | [Administrative Coordinator (Outsource)](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4885) | ADIB | UAE | Admin / coordination | 2026-12-17 | oracle |  |
+| 138 |  | [I.T. Coordinator](https://ae.indeed.com/viewjob?jk=2dcd462e5cc78dab) | Hyatt | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://careers.hyatt.com/en-US/careers/details/10880/DUB007026); last seen 4 days ago |
+| 139 |  | [Customer Service Advisor - Arabic and English Speaker - Medical](https://www.linkedin.com/jobs/view/4372463740) | Concentrix | Abu Dhabi | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
+| 140 |  | [Guest Services Executive - Front Office - Jumeirah Al Naseem](https://www.linkedin.com/jobs/view/4501681694) | Jumeirah | Dubai | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
+| 141 |  | [Customer Service Executive](https://ae.indeed.com/viewjob?jk=732ca45285826b48) | PRTC GROUP | Sharjah | Customer service / call centre | 2026-12-17 | indeed | entry level; last seen 5 days ago |
+| 142 |  | [Administrative Coordinator](https://ae.indeed.com/viewjob?jk=8ea994f9c3d96c0a) | Webinar General Trading | UAE | Admin / coordination | 2026-12-17 | indeed | entry level; last seen 6 days ago |
+| 143 |  | [Insurance Policy Coordinator](https://ae.indeed.com/viewjob?jk=0f49d9190e67086f) | Rishi Pipes & Tubes Pvt. Ltd. | Sharjah | Admin / coordination | 2026-12-17 | indeed | asks 0 yrs; last seen 5 days ago |
+| 144 |  | [Accounts Clerk](https://ae.indeed.com/viewjob?jk=aab2c1041c7041ba) | syed Umer Tourism | Dubai | Collections / AR / AP | 2026-12-17 | indeed | last seen 5 days ago |
+| 145 |  | [Call Centre Executive](https://ae.indeed.com/viewjob?jk=291d0aa88c6174e4) | Aesthetic Clinic | Dubai | Customer service / call centre | 2026-12-17 | indeed | last seen 5 days ago |
+| 146 |  | [Credit Controller](https://ae.indeed.com/viewjob?jk=03b9ee068352c36a) | Data ONE Technologies LLC | Sharjah | Collections / AR / AP | 2026-12-17 | indeed | last seen 5 days ago |
+| 147 |  | [Guest Service Agent](https://ae.indeed.com/viewjob?jk=17d42f8e93554141) | Dukes The Palm Dubai Hotel | Dubai | Customer service / call centre | 2026-12-17 | indeed | [employer site](https://minor.wd102.myworkdayjobs.com/en-US/Careers/job/Dubai-United-Arab-Emirates/Guest-Service-Agent_JR117863-2); last seen 4 days ago |
+| 148 |  | [Logistics & Port Operations Coordinator](https://ae.indeed.com/viewjob?jk=6e21f70216776e10) | Atlacores Goods Wholesalers LLC | Sharjah | Operations / logistics | 2026-12-17 | indeed | last seen 6 days ago |
+| 149 |  | [Logistics Coordinator](https://ae.indeed.com/viewjob?jk=3622b53af705add1) | The Leather Doctor Upholstery | UAE | Operations / logistics | 2026-12-17 | indeed | last seen 5 days ago |
+| 150 |  | [Operation Executive](https://ae.indeed.com/viewjob?jk=23f1ec50040f4c1b) | BOB EXPRESS SEA CARGO SERVICES | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 6 days ago |
+| 151 |  | [Operations Assistant Executive (Male only)](https://ae.indeed.com/viewjob?jk=6a746f86628a4c57) | Educational Consultants | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 4 days ago |
+| 152 |  | [Operations Executive – Freight & Logistics](https://ae.indeed.com/viewjob?jk=ebb40efc926f7ad5) | AERION FREIGHT TRANSPORT LLC | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 7 days ago |
+| 153 |  | [Operations Officer](https://ae.indeed.com/viewjob?jk=55614d1cdb0b2706) | Al Rasa Pest Control & Bldg. Cleaning Services | Dubai | Operations / logistics | 2026-12-17 | indeed | last seen 4 days ago |
+| 154 |  | [Accounts and Administrative Assistant](https://ae.indeed.com/viewjob?jk=4b4621cae09966f1) | sak | Dubai | Admin / coordination | 2026-12-17 | indeed | last seen 7 days ago |
+| 155 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=2d791b17725c99c0) | PRIME MAGIC GROUP | Dubai | Admin / coordination | 2026-12-17 | indeed | last seen 5 days ago |
+| 156 |  | [Office Assistant / AT-PAC UAE](https://ae.indeed.com/viewjob?jk=dd37ea9b59218c96) | AT-PAC | Dubai | Admin / coordination | 2026-12-17 | indeed | [employer site](https://jobs.smartrecruiters.com/UmdaschGroup/744000167588368-office-assistant-at-pac-uae); last seen 5 days ago |
+| 157 |  | [Receptionist cum Admin Assistant](https://ae.indeed.com/viewjob?jk=8aed59c60519aa7a) | Creative Look Hair Fixing Center | Sharjah | Admin / coordination | 2026-12-17 | indeed | last seen 4 days ago |
+| 158 |  | [Customer Service](https://ae.indeed.com/viewjob?jk=af939ef11ade818a) | Jumbo Electronics Dubai | Dubai | Customer service / call centre | 2026-12-17 | indeed | prefers own visa; last seen 5 days ago |
+| 159 |  | [Customer Service Officer](https://ae.indeed.com/viewjob?jk=f5db333e5f4812db) | Joudi Cargo | Ajman | Customer service / call centre | 2026-12-17 | indeed | prefers own visa; last seen 5 days ago |
+| 160 |  | [Guest Service Centre Agent](https://www.linkedin.com/jobs/view/4495276486) | Anantara Hotels & Resorts | Abu Dhabi | Customer service / call centre | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
+| 161 |  | [Performance Management Coordinator](https://www.linkedin.com/jobs/view/4501669016) | Valtrans Transportation Systems & Services | Dubai | Admin / coordination | 2026-12-17 | linkedin | description not read; last seen 5 days ago |
+| 162 |  | [Customer Success Executive](https://careers.qashio.com/jobs/8894655-customer-success-executive) | Qashio | Dubai | Customer service / call centre | 2026-12-16 | teamtailor | asks 1 yr |
+| 163 |  | [Concierge Guest Service Executive - Conrad Abu Dhabi Etihad Towers](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235631) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-16 | oracle |  |
+| 164 |  | [Guest Relations Agent - F&B / The Mangroves Abu Dhabi, LXR Hotels & Resorts](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235560) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-16 | oracle |  |
+| 165 |  | [EXECUTIVE DEPARTMENT COORDINATOR](https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28947) | DP World | Dubai | Admin / coordination | 2026-12-16 | oracle |  |
+| 166 |  | [Customer Service Advisor - Arabic and English Speaker - Insurance sector](https://www.linkedin.com/jobs/view/4372465740) | Concentrix | Abu Dhabi | Customer service / call centre | 2026-12-16 | linkedin | description not read; last seen 5 days ago |
+| 167 |  | [Accounts Assistant](https://ae.indeed.com/viewjob?jk=aa6cd7c1541799fc) | IHCL | Dubai | Collections / AR / AP | 2026-12-16 | indeed | [employer site](https://careers.ihcltata.com/job/Dubai-Accounts-Assistant-Duba-120810/54601380/); last seen 7 days ago |
+| 168 |  | [Call Center Specialist - Plastic Surgery](https://ae.indeed.com/viewjob?jk=c5536eedef1276e8) | Seline Clinic | Dubai | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
+| 169 |  | [Customer Relations Executive - Arabic Speaking](https://ae.indeed.com/viewjob?jk=90e325f1798244ad) | Ebury | Dubai | Customer service / call centre | 2026-12-16 | indeed | [employer site](https://grnh.se/j6ise3j2teu); last seen 7 days ago |
+| 170 |  | [Dispatch Coordinator – Concrete Products Manufacturing](https://ae.indeed.com/viewjob?jk=40da608737321d22) | Kizad Cocrete | Dubai | Operations / logistics | 2026-12-16 | indeed | last seen 6 days ago |
+| 171 |  | [Dispatch Coordinator – Concrete Products Manufacturing](https://ae.indeed.com/viewjob?jk=cfbf362cd41f58d9) | CONSENT GROUP | Abu Dhabi | Operations / logistics | 2026-12-16 | indeed | last seen 6 days ago |
+| 172 |  | [FitnGlam / Member Service Team, Dubai Hills](https://ae.indeed.com/viewjob?jk=38be72b7fc83d6ec) | Arada | Dubai | Customer service / call centre | 2026-12-16 | indeed | [employer site](https://careers.arada.com/jobs/8892490-fitnglam-member-service-team-dubai-hills); last seen 5 days ago |
+| 173 |  | [Operations Support Executive](https://ae.indeed.com/viewjob?jk=56ddfb922d2acbd8) | Sitters Child Care Services | Abu Dhabi | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
+| 174 |  | [Patient Coordinator](https://ae.indeed.com/viewjob?jk=d62ee2167bdc46b0) | Dhanwanthari Ayurvedic medical center llc | Dubai | Customer service / call centre | 2026-12-16 | indeed | last seen 6 days ago |
+| 175 |  | [Admin Executive](https://ae.indeed.com/viewjob?jk=309bf9262d5c97f8) | Al Rayan IT Solutions | Fujairah | Admin / coordination | 2026-12-16 | indeed | last seen 6 days ago |
+| 176 |  | [Patient Admin Executive](https://ae.indeed.com/viewjob?jk=699d81de25a7efc7) | NMC Health plc | Dubai | Admin / coordination | 2026-12-16 | indeed | [employer site](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/12698); last seen 5 days ago |
+| 177 |  | [Secretary Arabic only](https://ae.indeed.com/viewjob?jk=fa0bc71349c97f0d) | International Network for Businessmen Services | Dubai | Admin / coordination | 2026-12-16 | indeed | last seen 5 days ago |
+| 178 |  | [Admin Coordinator](https://ae.indeed.com/viewjob?jk=26667bded911beb1) | DICETEK LLC | Abu Dhabi | Admin / coordination | 2026-12-16 | indeed | agency or unnamed employer; [employer site](https://dicetek.talentrecruit.com/career-page/apply/U2FsdGVkX19hbdQMV6abBdPliV5IPjgqS2ZAh01uv6M%253D?viewJD=true); last seen 6 days ago |
+| 179 |  | [IT and Admin Executive](https://ae.indeed.com/viewjob?jk=e0725acc9efdb846) | Greenland Market Research and Consultancy | Sharjah | Admin / coordination | 2026-12-16 | indeed | agency or unnamed employer; last seen 5 days ago |
+| 180 |  | [Guest Relations Executive - Sarood Hospitality](https://careers.dubaiholding.com/en_US/newcareersmarketplace/JobDetail/Guest-Relations-Executive-Sarood-Hospitality/4333) | Dubai Holding | UAE | Customer service / call centre | 2026-12-15 | avature | asks 1 yr |
+| 181 |  | [Guest Service Officer at Conrad Dubai](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/227254) | Hilton | Dubai | Customer service / call centre | 2026-12-15 | oracle |  |
+| 182 |  | [RC RAK, Multi-Property Reservations Agent](https://ae.indeed.com/viewjob?jk=37eef37c6c6e5276) | Marriott International | Ras Al-Khaimah | Customer service / call centre | 2026-12-15 | indeed | [employer site](https://careers.marriott.com/rc-rak-multi-property-reservations-agent/job/PDX_MI_22CB3010-C255-4689-9C5B-A353F5F2C045_22328544?utm_medium=jobboard&utm_source=indeed); last seen 6 days ago |
+| 183 |  | [Customer Service Roles](https://www.linkedin.com/jobs/view/4449515469) | Emirates | Dubai | Customer service / call centre | 2026-12-15 | linkedin | description not read; last seen 6 days ago |
+| 184 |  | [Estimation & Operations Coordinator](https://ae.indeed.com/viewjob?jk=8cb60d4a789550af) | Luxtron Trading LLC | Dubai | Operations / logistics | 2026-12-15 | indeed | asks 0 yrs; last seen 7 days ago |
+| 185 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=63941f04262b68db) | Affordable group of companies | Dubai | Admin / coordination | 2026-12-15 | indeed | entry level; last seen 7 days ago |
+| 186 |  | [Accounts Assistant](https://ae.indeed.com/viewjob?jk=010c25cb78f09230) | BARBARIKA PACKAGING MATERIAL TRADING LLC | UAE | Collections / AR / AP | 2026-12-15 | indeed | last seen 7 days ago |
+| 187 |  | [Call Center](https://ae.indeed.com/viewjob?jk=94702fc308355bd7) | MAISON ABELANE AND DRALAA CLINIC | Dubai | Customer service / call centre | 2026-12-15 | indeed | last seen 7 days ago |
+| 188 |  | [Cluster Reservations Agent - InterContinental Hotel & Residences Abu Dhabi](https://ae.indeed.com/viewjob?jk=2b5ea439264167ec) | IHG Hotels & Resorts | Abu Dhabi | Customer service / call centre | 2026-12-15 | indeed | [employer site](https://careers.ihg.com/en/job-details/?jobref=Cluster+Reservations+Agent+-+InterContinental+Hotel+and+Residences+Abu+Dhabi%7cGB%7c172737); last seen 7 days ago |
+| 189 |  | [E-Commerce Operations Executive](https://ae.indeed.com/viewjob?jk=8286c1e19aa6620e) | Toy Station General Trading LLC | Dubai | Operations / logistics | 2026-12-15 | indeed | last seen 7 days ago |
+| 190 |  | [Document Controller](https://ae.indeed.com/viewjob?jk=1eb4943ca39a7b53) | Tabasco | Sharjah | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
+| 191 |  | [Operations & Admin Assistant](https://ae.indeed.com/viewjob?jk=8025676c409c1799) | Sitters Child Care Services | Abu Dhabi | Admin / coordination | 2026-12-15 | indeed | asks 0 yrs; last seen 7 days ago |
+| 192 |  | [Transport Coordinator](https://ae.indeed.com/viewjob?jk=aff80a5354723317) | ServHub | Dubai | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
+| 193 |  | [Yard Coordinator (Car Rental)](https://ae.indeed.com/viewjob?jk=9f547ad95a05e8df) | Dollar Car Rental - AAA Group | Dubai | Admin / coordination | 2026-12-15 | indeed | last seen 7 days ago |
+| 194 |  | [Admin Assistant](https://ae.indeed.com/viewjob?jk=c11c7d71cf6913b8) | Zawaya Walk, Sharjah | Sharjah | Admin / coordination | 2026-12-15 | indeed | prefers own visa; entry level; last seen 7 days ago |
+| 195 |  | [Finance Admin Assistant](https://ae.indeed.com/viewjob?jk=9f7075784de3c6ac) | Marriott International | Dubai | Admin / coordination | 2026-12-14 | indeed | asks 1 yr; [employer site](https://careers.marriott.com/finance-admin-assistant/job/PDX_MI_C3D793D7-5BFA-4F6C-B92D-3ABD8B462F8A_22336624?utm_medium=jobboard&utm_source=indeed); last seen 7 days ago |
+| 196 |  | [Guest Relations Executive (Bar Operation) - Conrad Abu Dhabi Etihad Towers](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233990) | Hilton | Abu Dhabi | Customer service / call centre | 2026-12-14 | oracle |  |
+| 197 |  | [At Your Service Agent - Marriott Executive Apartments Sheikh Zayed Road](https://ae.indeed.com/viewjob?jk=46939a0ac241dc22) | Marriott International | Dubai | Customer service / call centre | 2026-12-14 | indeed | [employer site](https://careers.marriott.com/at-your-service-agent-marriott-executive-apartments-sheikh-zayed-road/job/PDX_MI_66712D5B-D067-4B4F-AE97-03FDDF5279D2_23182583?utm_medium=jobboard&utm_source=indeed); last seen 7 days ago |
+| 198 |  | [Academy Coordinator](https://apply.workable.com/j/3A90AB61BC) | DataOne | Dubai | Admin / coordination | 2026-12-14 | workable |  |
+| 199 |  | [Data Entry Executive](https://ae.indeed.com/viewjob?jk=f84a11544b73aa3f) | Trustbend Logistics | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://careers.trustbend.com/job/data-entry-executive-6/); last seen 7 days ago |
+| 200 |  | [Logistics Executive](https://ae.indeed.com/viewjob?jk=aec0a835286eedf2) | Trustbend Logistics | Dubai | Operations / logistics | 2026-12-14 | indeed | [employer site](https://careers.trustbend.com/job/logistics-executive-10/); last seen 7 days ago |
+| 201 |  | [WhatsApp Bookings, Customer Care & Admin Coordinator](https://ae.indeed.com/viewjob?jk=6fdeb14ce0f5625d) | Trusted Fix Technical Services | Dubai | Customer service / call centre | 2026-12-14 | indeed | last seen 7 days ago |
+| 202 |  | [Document Controller](https://ae.indeed.com/viewjob?jk=b4e3250c8e31d9a5) | Al Haktur IT Solutions | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://www.careers.alhaktur.com/job/document-controller-10/); last seen 7 days ago |
+| 203 |  | [Office Assistant](https://ae.indeed.com/viewjob?jk=2f2a64c048c55032) | Al Haktur IT Solutions | Dubai | Admin / coordination | 2026-12-14 | indeed | [employer site](https://www.careers.alhaktur.com/job/office-assistant-12/); last seen 7 days ago |
+| 204 |  | [Patient Care Coordinator-Operations Management](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/5383) | SSMC | Abu Dhabi | Customer service / call centre | 2026-12-11 | oracle |  |
+| 205 |  | [Officer - Guest Experience](https://fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_8001/job/6495) | PureHealth | UAE | Customer service / call centre | 2026-12-07 | oracle |  |
+| 206 |  | [Customer Care Specialist - Junior (Outsource)](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4992) | ADIB | UAE | Customer service / call centre | 2026-12-04 | oracle |  |
+| 207 |  | [Reservations Agent - Waldorf Astoria Ras Al Khaimah](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233660) | Hilton | Ras Al Khaimah | Customer service / call centre | 2026-12-04 | oracle |  |
+| 208 |  | [Telephone Operator - Arabic Speaker](https://apply.workable.com/j/8215860132) | Rotana Hotels | Abu Dhabi | Customer service / call centre | 2026-12-02 | workable | entry level |
+| 209 |  | [MCV Crewing Coordinator](https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28388) | DP World | Dubai | Admin / coordination | 2026-11-27 | oracle |  |
+| 210 |  | [Commercial Operations Specialist](https://tabby.pinpointhq.com/en/jobs/624322) | Tabby | UAE | Operations / logistics | seen 2026-11-27 | pinpoint |  |
+| 211 |  | [Call Center Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13236) | NMC Healthcare | Sharjah | Customer service / call centre | 2026-11-26 | oracle | entry level |
+| 212 |  | [FinOps Coordinator](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4970) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-26 | oracle | entry level |
+| 213 |  | [Cluster Reservations Agent](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231602) | Hilton | Dubai | Customer service / call centre | 2026-11-24 | oracle |  |
+| 214 |  | [Operations Coordinator](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13175) | NMC Healthcare | Abu Dhabi | Operations / logistics | 2026-11-24 | oracle |  |
+| 215 |  | [Technical Branding & Operations Specialist](https://job-boards.eu.greenhouse.io/bybit/jobs/5044187101) | bybit | Abu Dhabi | Operations / logistics | 2026-11-24 | greenhouse |  |
+| 216 |  | [Customer Service Coordinator](https://careers.majidalfuttaim.com/global/en/job/23385) | Majid Al Futtaim | Dubai | Customer service / call centre | 2026-11-23 | phenom | asks 1 yr |
+| 217 |  | [Customer Service Advisor - instashop](https://careers.deliveryhero.com/job/customer-service-advisor-instashop-in-dubai-uae-jid-11444) | talabat | Dubai | Customer service / call centre | seen 2026-11-16 | attrax | description not read |
+| 218 |  | [Telephone Operator - Doubletree by Hilton Fujairah City](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231576) | Hilton | Fujairah | Customer service / call centre | 2026-11-15 | oracle |  |
+| 219 |  | [Guest Service Agent](https://apply.workable.com/j/D6D50D4407) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-13 | workable | entry level |
+| 220 |  | [Reservations Agent](https://apply.workable.com/j/AA348595DF) | Rotana Hotels | Dubai | Customer service / call centre | 2026-11-12 | workable | entry level |
+| 221 |  | [Administration Assistant](https://hchx.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4757) | Al Tayer Group | Dubai | Admin / coordination | 2026-11-11 | oracle | asks 0 yrs |
+| 222 |  | [Patient Admin Executive](https://eiby.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/13414) | NMC Healthcare | Abu Dhabi | Admin / coordination | 2026-11-11 | oracle |  |
+| 223 |  | [Secretary - Food and Beverage](https://apply.workable.com/j/0120783A10) | Rotana Hotels | Dubai | Admin / coordination | 2026-11-11 | workable |  |
+| 224 |  | [Telephone Operator](https://apply.workable.com/j/A83AC391F5) | Rotana Hotels | Abu Dhabi | Customer service / call centre | 2026-11-10 | workable | entry level |
+| 225 |  | [Teller - Floater](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4796) | ADIB | UAE | Customer service / call centre | 2026-11-03 | oracle |  |
+| 226 |  | [Account Opening Officer - WBG and IBG customer onboarding](https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4795) | ADIB | UAE | Customer service / call centre | 2026-10-27 | oracle |  |
+| 227 |  | [Customer Service Executive.Operations.Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36476) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-10-27 | oracle |  |
+| 228 |  | [Reservations Agent - Franchise](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/226057) | Hilton | Dubai | Customer service / call centre | 2026-10-05 | oracle |  |
+| 229 |  | [Customer Service Executive. Operations.Aster Pharmacy 145 - Br of Aster Pharmacies Group LLC](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/36562) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-09-24 | oracle |  |
+| 230 |  | [Executive.Call Center.Aster Retail HO](https://hcdtgccprod-iayeqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/37022) | Aster DM Healthcare | Dubai | Customer service / call centre | 2026-09-01 | oracle |  |
 
 ## Sources this run
 
 | Source | Status | Jobs fetched |
 |---|---|---|
-| _linkedin_pages | failed | 0 |
 | ashby:mexdigital | not found | 0 |
 | jibe:M42 | failed | 0 |
 | jibe:Schneider Electric | failed | 0 |
@@ -492,86 +488,84 @@ Updated 24 Dec 2026 12:55 Dubai time. Two lists, each sorted by date, newest fir
 | workday:Shell | failed | 0 |
 | workday:Snap | failed | 0 |
 | workday:Thomson Reuters | failed | 0 |
-| _details | ok | 3 |
+| _details | ok | 9 |
 | amazon | ok | 81 |
 | ashby:brainco | ok | 40 |
-| ashby:checkout.com | ok | 135 |
+| ashby:checkout.com | ok | 133 |
 | ashby:cohere | ok | 139 |
 | ashby:easygenerator | ok | 10 |
-| ashby:elevenlabs | ok | 70 |
+| ashby:elevenlabs | ok | 69 |
 | ashby:kraken.com | ok | 46 |
 | ashby:leantech | ok | 4 |
-| ashby:openai | ok | 885 |
+| ashby:openai | ok | 884 |
 | ashby:qlub | ok | 37 |
-| ashby:snowflake | ok | 397 |
+| ashby:snowflake | ok | 398 |
 | ashby:ziina | ok | 10 |
 | attrax:talabat | ok | 119 |
 | avature:Dubai Holding | ok | 148 |
 | deriv | ok | 37 |
-| emirates_group | ok | 108 |
-| greenhouse:bybit | ok | 174 |
+| emirates_group | ok | 111 |
+| greenhouse:bybit | ok | 172 |
 | greenhouse:careem | ok | 7 |
 | greenhouse:cobblestoneenergy | ok | 2 |
 | greenhouse:cobblestoneenergy1 | ok | 3 |
 | greenhouse:cobblestoneenergy4 | ok | 2 |
-| greenhouse:databricks | ok | 723 |
-| greenhouse:datadog | ok | 379 |
-| greenhouse:deliveroo | ok | 184 |
+| greenhouse:databricks | ok | 721 |
+| greenhouse:datadog | ok | 378 |
+| greenhouse:deliveroo | ok | 182 |
 | greenhouse:dmgevents | ok | 33 |
-| greenhouse:elastic | ok | 315 |
-| greenhouse:esri | ok | 408 |
-| greenhouse:mongodb | ok | 444 |
-| greenhouse:okx | ok | 422 |
-| greenhouse:scaleai | ok | 146 |
+| greenhouse:elastic | ok | 316 |
+| greenhouse:esri | ok | 406 |
+| greenhouse:mongodb | ok | 443 |
+| greenhouse:okx | ok | 424 |
+| greenhouse:scaleai | ok | 145 |
 | greenhouse:tamara | ok | 47 |
-| jobspy:indeed | ok | 1195 |
-| jobspy:linkedin | ok, 2 of 6 queries blocked, 2 skipped | 60 |
-| lever:Yassir | ok | 110 |
+| lever:Yassir | ok | 109 |
 | lever:aldar | ok | 17 |
 | lever:binance | ok | 4 |
 | lever:crypto | ok | 111 |
 | lever:weride | ok | 4 |
 | oracle:AD Ports Group | ok | 20 |
-| oracle:ADIB | ok | 120 |
-| oracle:Al Tayer Group | ok | 83 |
+| oracle:ADIB | ok | 119 |
+| oracle:Al Tayer Group | ok | 117 |
 | oracle:Aster DM Healthcare | ok | 704 |
-| oracle:DP World | ok | 544 |
-| oracle:Dell | ok | 662 |
+| oracle:DP World | ok | 553 |
+| oracle:Dell | ok | 663 |
 | oracle:Dubai Airports | ok | 5 |
-| oracle:Emaar | ok | 1 |
-| oracle:Emirates Islamic | ok | 34 |
-| oracle:Emirates NBD | ok | 39 |
+| oracle:Emaar | ok | 2 |
+| oracle:Emirates Islamic | ok | 35 |
+| oracle:Emirates NBD | ok | 41 |
 | oracle:First Abu Dhabi Bank | ok | 93 |
-| oracle:Hilton | ok | 221 |
+| oracle:Hilton | ok | 231 |
 | oracle:KPMG Lower Gulf | ok | 75 |
-| oracle:Mashreq | ok | 346 |
-| oracle:NMC Healthcare | ok | 246 |
+| oracle:Mashreq | ok | 350 |
+| oracle:NMC Healthcare | ok | 247 |
 | oracle:Oracle | ok | 13 |
-| oracle:PureHealth | ok | 33 |
+| oracle:PureHealth | ok | 34 |
 | oracle:SEHA | ok | 141 |
 | oracle:SSMC | ok | 200 |
-| oracle:Wood | ok | 123 |
+| oracle:Wood | ok | 124 |
 | oracle:du | ok | 15 |
 | oracle:e& | ok | 11 |
 | pc:workday | ok | 8 |
 | phenom:ADCB | ok | 27 |
-| phenom:ADNOC | ok | 66 |
-| phenom:G42 | ok | 54 |
-| phenom:Majid Al Futtaim | ok | 239 |
+| phenom:ADNOC | ok | 64 |
+| phenom:G42 | ok | 56 |
+| phenom:Majid Al Futtaim | ok | 237 |
 | pinpoint:tabby | ok | 19 |
-| successfactors:Al-Futtaim | ok | 86 |
-| successfactors:EY | ok | 13 |
+| successfactors:Al-Futtaim | ok | 89 |
+| successfactors:EY | ok | 12 |
 | successfactors:PwC Middle East | ok | 23 |
 | teamtailor:careers.chalhoubgroup.com | ok | 100 |
 | teamtailor:dubizzle | ok | 6 |
 | teamtailor:mumzworld | ok | 19 |
 | teamtailor:pemo | ok | 3 |
-| teamtailor:propertyfinder | ok | 38 |
+| teamtailor:propertyfinder | ok | 39 |
 | teamtailor:qashio | ok | 19 |
-| workable:bayutdubizzle | ok | 43 |
+| workable:bayutdubizzle | ok | 44 |
 | workable:beond | ok | 3 |
 | workable:blackstoneeit | ok | 0 |
 | workable:dataone | ok | 42 |
-| workable:fuseenergy | ok | 114 |
-| workable:rotana-hotels | ok | 402 |
+| workable:fuseenergy | ok | 115 |
+| workable:rotana-hotels | ok | 412 |
 | workable:smartcrowd | ok | 1 |
