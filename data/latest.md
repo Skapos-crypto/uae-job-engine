@@ -2,16 +2,16 @@
 
 **Another list:** [Egypt](egypt/latest.md)
 
-Updated 25 Dec 2026 02:36 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 25 Dec 2026 02:40 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 80 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
-- **Failing this run:** ashby:mexdigital (ashby mexdigital: 404); jibe:M42 (ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:); jibe:Schneider Electric (ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur); workday:Mastercard (SourceError: workday mastercard: HTTP 429, too many requests)
-- **Not asked this run:** 22 sources whose host had refused three times in a row (workday)
+- **Sources:** 73 of 106 answered (career systems only; Indeed and LinkedIn are searched once a day)
+- **Failing this run:** ashby:mexdigital (ashby mexdigital: 404); jibe:M42 (ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url:); jibe:Schneider Electric (ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with ur); workable:bayutdubizzle (SourceError: workable bayutdubizzle: HTTP 429, too many requests); workday:Rolls-Royce (SourceError: workday rollsroyce: HTTP 429, too many requests)
+- **Not asked this run:** 28 sources whose host had refused three times in a row (workable, workday)
 - **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-12-23 12:49
 - **Bayt:** not searched: it refuses the servers this run is on and, since 11 December 2026, the PC too (`pc_bayt` in config/search.yaml is empty). The last roles read from the PC are in [latest_bayt.md](latest_bayt.md), last on 2026-12-09 23:45
-- **⚠️ Failing 3 or more runs in a row:** ashby:mexdigital (28), jibe:M42 (17), jibe:Schneider Electric (17), workday:Cleveland Clinic Abu Dhabi (68), workday:Mastercard (78), workday:Rolls-Royce (69)
+- **⚠️ Failing 3 or more runs in a row:** ashby:mexdigital (29), jibe:M42 (18), jibe:Schneider Electric (18), workday:Cleveland Clinic Abu Dhabi (68), workday:Mastercard (78), workday:Rolls-Royce (70)
 - **New roles in the last 7 days:** 211 from Indeed and LinkedIn; 21 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes (195, 0 new today)
@@ -433,6 +433,13 @@ Updated 25 Dec 2026 02:36 Dubai time. Two lists, each sorted by date, newest fir
 | ashby:mexdigital | not found | 0 |
 | jibe:M42 | failed | 0 |
 | jibe:Schneider Electric | failed | 0 |
+| workable:bayutdubizzle | failed | 0 |
+| workable:beond | failed | 0 |
+| workable:blackstoneeit | failed | 0 |
+| workable:dataone | failed | 0 |
+| workable:fuseenergy | failed | 0 |
+| workable:rotana-hotels | failed | 0 |
+| workable:smartcrowd | failed | 0 |
 | workday:Accenture | failed | 0 |
 | workday:AstraZeneca | failed | 0 |
 | workday:Baker Hughes | failed | 0 |
@@ -530,10 +537,3 @@ Updated 25 Dec 2026 02:36 Dubai time. Two lists, each sorted by date, newest fir
 | teamtailor:pemo | ok | 3 |
 | teamtailor:propertyfinder | ok | 39 |
 | teamtailor:qashio | ok | 19 |
-| workable:bayutdubizzle | ok | 44 |
-| workable:beond | ok | 3 |
-| workable:blackstoneeit | ok | 0 |
-| workable:dataone | ok | 42 |
-| workable:fuseenergy | ok | 115 |
-| workable:rotana-hotels | ok | 412 |
-| workable:smartcrowd | ok | 1 |
