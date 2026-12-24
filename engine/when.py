@@ -7,7 +7,8 @@ and this script decides from the clock: the first wake-up after each target time
 that run, and any other wake-up exits within seconds.
 
 Prints "mode=full", "mode=systems" or "mode=skip" (the workflow appends it to $GITHUB_OUTPUT).
-Standard library only: it runs before anything is installed.
+COUNTRY says whose last runs to look at (data/latest.json, or data/<country>/latest.json); the target
+times are in Dubai time for every country. Standard library only: it runs before anything is installed.
 """
 import json
 import os
@@ -31,6 +32,13 @@ def parse(stamp):
         return datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=DUBAI)
     except (TypeError, ValueError):
         return None
+
+
+def latest_path(country):
+    """Where a country's last run left its list: the UAE's in data/, any other's in a folder of its own
+    (as engine/country.py has it; not imported here, since this folder also holds a module named http)."""
+    folder = [] if country in ("", "uae") else [country]
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", *folder, "latest.json")
 
 
 def decide(now, last_run, last_full, full_after, systems_after):
@@ -58,15 +66,15 @@ def main():
     else:
         generated = {}
         try:
-            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                   "data", "latest.json"), encoding="utf-8") as fh:
+            with open(latest_path(os.environ.get("COUNTRY", "").strip().lower()), encoding="utf-8") as fh:
                 generated = json.load(fh).get("generated") or {}
         except (OSError, ValueError):
             pass
         last_run = parse(generated.get("dubai"))
         # data written before last_full existed: take the last run of any kind, so that the first
-        # wake-up after an upgrade does not search the job sites a second time that day
-        last_full = parse(generated.get("last_full")) or last_run
+        # wake-up after an upgrade does not search the job sites a second time that day. A last_full
+        # that is there and empty is a new country whose job sites were never searched: due at once
+        last_full = parse(generated["last_full"]) if "last_full" in generated else last_run
         full_after = os.environ.get("FULL_AFTER", "12:00")
         systems_after = os.environ.get("SYSTEMS_AFTER", "00:30")
         mode = decide(now, last_run, last_full, full_after, systems_after)

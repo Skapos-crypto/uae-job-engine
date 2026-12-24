@@ -1,0 +1,46 @@
+name: collect-egypt
+
+# Egypt's list (data/egypt/, from config/egypt/). It runs apart from the UAE's (collect.yml): a failure
+# in one never costs the other, and either can be stopped by itself in the Actions tab ("Disable
+# workflow"). The steps are the same ones, in run-country.yml.
+on:
+  # As for the UAE, each line is one wake-up a day and starts hours late: placed for a career-systems
+  # run before dawn and a full run in the early afternoon (engine/when.py decides from the clock).
+  schedule:
+    - cron: "53 20 * * *"  # expected around 05:00 Dubai: the career-systems run
+    - cron: "53 3 * * *"   # expected around 14:25 Dubai: the full run
+    - cron: "23 4 * * *"   # two spare starts for the full run
+    - cron: "23 5 * * *"
+    - cron: "53 10 * * *"  # 14:53 Dubai on the dot: the full run, if GitHub ever starts runs on time
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "1 = full run including the job sites (LinkedIn, Indeed); 0 = career systems only"
+        default: "1"
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "config/egypt/**"
+      - "run.py"
+      - "requirements.txt"
+      - ".github/workflows/collect-egypt.yml"
+      - ".github/workflows/run-country.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-egypt
+  cancel-in-progress: false
+
+jobs:
+  egypt:
+    uses: ./.github/workflows/run-country.yml
+    with:
+      country: egypt
+      # Dubai time, like everything here. 14:00 in Dubai is noon in Cairo in winter and 13:00 in summer:
+      # the same place in the local day as the UAE's full run, and an hour clear of it.
+      full_after: "14:00"
+      systems_after: "00:30"
+      full: ${{ github.event.inputs.full || '1' }}

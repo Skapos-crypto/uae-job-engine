@@ -1,7 +1,8 @@
 """Which wake-up does the work. Run: python -m tests.test_when"""
 from datetime import datetime
 
-from engine.when import DUBAI, decide, moment, parse
+from engine.country import COUNTRIES
+from engine.when import DUBAI, decide, latest_path, moment, parse
 
 
 def at(stamp):
@@ -60,7 +61,14 @@ def main():
     # the early-morning variant used until November 2026: full after 04:30, career systems after 12:30
     assert decide(at("2026-11-14 04:37"), at("2026-11-13 12:50"), at("2026-11-13 05:13"), "04:30", "12:30") == "full"
     assert decide(at("2026-11-14 12:37"), at("2026-11-14 05:13"), at("2026-11-14 05:13"), "04:30", "12:30") == "systems"
-    print("all %d wake-up cases pass" % (len(cases) + 16))
+    # Egypt's workflow: the full run after 14:00 Dubai (noon in Cairo in winter). Its lines start around
+    # 14:25; the UAE's runs of the same day are not looked at, each country has its own latest.json
+    assert decide(at("2026-12-26 14:25"), at("2026-12-26 04:40"), at("2026-12-25 14:40"), "14:00", "00:30") == "full"
+    assert decide(at("2026-12-26 13:40"), at("2026-12-26 04:40"), at("2026-12-25 14:40"), "14:00", "00:30") == "skip"
+    for country in COUNTRIES.values():  # the same folder as the engine's
+        assert latest_path(country.key).replace("\\", "/").endswith("/%s/latest.json" % country.data_label), country.key
+    assert latest_path("") == latest_path("uae") != latest_path("egypt")
+    print("all %d wake-up cases pass" % (len(cases) + 21))
 
 
 if __name__ == "__main__":

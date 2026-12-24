@@ -1,0 +1,91 @@
+name: run-country
+
+# The steps both collect-jobs (the UAE) and collect-egypt run, so that they cannot drift apart. It
+# never starts by itself: the two workflows call it, each with its own country and times.
+on:
+  workflow_call:
+    inputs:
+      country:
+        description: "uae or egypt (engine/country.py)"
+        type: string
+        required: true
+      full_after:
+        description: "Dubai time after which the day's full run may happen"
+        type: string
+        required: true
+      systems_after:
+        description: "Dubai time after which the day's career-systems run may happen"
+        type: string
+        required: true
+      full:
+        description: "for a run started by hand: 1 = with the job sites, 0 = career systems only"
+        type: string
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # The two countries take turns: the collector asks a site one thing at a time, and it can only keep that
+    # promise inside one run. "queue: max" lets both wait; by default a newer run cancels the one waiting.
+    concurrency:
+      group: one-collector-at-a-time
+      queue: max
+      cancel-in-progress: false
+    env:
+      COUNTRY: ${{ inputs.country }}
+    steps:
+      # the branch as it is when this run starts, not when it was queued: a run that waited for another must
+      # see what that one wrote, or engine/when.py would search the job sites a second time that day
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Decide what this wake-up does
+        id: when
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_FULL: ${{ inputs.full }}
+          FULL_AFTER: ${{ inputs.full_after }}
+          SYSTEMS_AFTER: ${{ inputs.systems_after }}
+        run: python3 engine/when.py >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v6
+        if: steps.when.outputs.mode != 'skip'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: steps.when.outputs.mode != 'skip'
+        run: pip install -r requirements.txt
+
+      - name: Collect
+        if: steps.when.outputs.mode != 'skip'
+        env:
+          # The job sites are searched on the full run only, so a code push or the morning run
+          # never adds a second day's worth of LinkedIn and Indeed queries.
+          FULL_RUN: ${{ steps.when.outputs.mode == 'full' && '1' || '0' }}
+        run: python run.py
+
+      - name: Commit results
+        if: steps.when.outputs.mode != 'skip'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          [ "$COUNTRY" = "uae" ] && what="jobs" || what="jobs $COUNTRY"
+          git commit -m "$what: $(TZ=Asia/Dubai date '+%Y-%m-%d %H:%M') Dubai"
+          # The other country's run or the owner's PC may push at the same moment. Each writes only its
+          # own files, so putting this commit on top of theirs never conflicts.
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true  # a rebase that stopped half way would fail every later try
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "could not push the results after 6 tries" >&2
+          exit 1

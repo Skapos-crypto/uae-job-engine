@@ -20,7 +20,7 @@ REFUSALS_BEFORE_LEAVING = 3  # 429 answers in a row before a host is left alone 
 
 
 class LeftAlone(Exception):
-    """A host kept answering 429: it is not asked again in this run."""
+    """A host kept answering 429, or the read's time is up: it is not asked again in this run."""
 
 
 class Http:
@@ -32,6 +32,7 @@ class Http:
         self._gaps = {}
         self._wait_until = {}
         self._refusals = {}
+        self.deadline = None  # time.time() after which nothing more is asked (a read with a time limit)
         self._guard = threading.Lock()
         self._local = threading.local()
         self.calls = 0
@@ -70,6 +71,8 @@ class Http:
         attempt = 0
         while True:
             with lock:
+                if self.deadline and time.time() > self.deadline:
+                    raise LeftAlone("%s not asked: this read's time is up" % lane.lstrip("."))
                 if self._refusals.get(lane, 0) >= REFUSALS_BEFORE_LEAVING:
                     raise LeftAlone("%s answered 429 %d times in a row: left alone for the rest of this run"
                                     % (lane.lstrip("."), REFUSALS_BEFORE_LEAVING))

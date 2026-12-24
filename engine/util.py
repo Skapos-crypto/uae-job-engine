@@ -1,4 +1,7 @@
-"""Shared helpers: dates, text cleaning, classification, filters, scoring, dedupe keys."""
+"""Shared helpers: dates, text cleaning, classification, filters, scoring, dedupe keys.
+
+What depends on the country (its places, its words, the rules that do not apply there) comes from
+engine/country.py as HERE; the rules themselves are here and are the same for every country."""
 import hashlib
 import html
 import math
@@ -6,7 +9,9 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
-DUBAI = timezone(timedelta(hours=4))
+from .country import ACTIVE as HERE
+
+DUBAI = timezone(timedelta(hours=4))  # the reader's clock, whichever country is collected
 
 
 def today_dubai():
@@ -94,29 +99,15 @@ def relative_posted(text):
 
 # ---------------------------------------------------------------- location
 
-UAE_RE = re.compile(
-    r"united arab emirates|\bu\.?a\.?e\b|\bae-[a-z]|dubai|abu ?dhabi|sharjah|\bajman\b|ras al[ -]?khaimah|"
-    r"fujairah|umm al[ -]?quwain|\bal ain\b|jebel ali|musaffah|mussafah|ruwais|\bdifc\b|\badgm\b|"
-    r"دبي|أبوظبي|ابوظبي|الإمارات|الامارات|الشارقة",
-    re.I,
-)
-CITY_RE = re.compile(
-    r"dubai|abu ?dhabi|sharjah|\bajman\b|ras al[ -]?khaimah|fujairah|umm al[ -]?quwain|\bal ain\b",
-    re.I,
-)
+PLACE_RE, CITY_RE = HERE.place_re, HERE.city_re
 
 
-def is_uae(location):
-    return bool(UAE_RE.search(clean(location)))
+def in_country(location):
+    return bool(PLACE_RE.search(clean(location)))
 
 
 def city_of(location):
-    m = CITY_RE.search(clean(location))
-    if not m:
-        return "UAE"
-    c = m.group(0).lower().replace(" ", "")
-    return {"abudhabi": "Abu Dhabi", "dubai": "Dubai", "sharjah": "Sharjah", "ajman": "Ajman",
-            "alain": "Al Ain", "fujairah": "Fujairah"}.get(c, m.group(0).title())
+    return HERE.city_of(clean(location))
 
 
 # ---------------------------------------------------------------- classification
@@ -236,7 +227,7 @@ FAMILIES = [
     ("graduate", "Data_Analyst",
      r"graduate|trainee|fresh(er)? grad|entry[- ]level|early (careers?|talent)|rotational|campus|apprentice"),
 ]
-FAMILIES = [(f, cv, re.compile(rx, re.I)) for f, cv, rx in FAMILIES]
+FAMILIES = [(f, cv, re.compile(rx + HERE.lane_words.get(f, ""), re.I)) for f, cv, rx in FAMILIES]
 WIDE_FAMILIES = {"collections", "customer", "operations", "admin"}
 
 
@@ -310,12 +301,13 @@ SALES_RE = re.compile(
 )
 
 # Wider net only. Out: the shop floor, field and commission-only work, short contracts and remote
-# roles (no work visa comes with those), errand jobs, and roles that need training in their field.
+# roles (no work visa comes with those; where none is needed, remote roles stay), errand jobs, and
+# roles that need training in their field.
 WIDE_EXCLUDE_RE = re.compile(
     r"boutique|showroom|\bstore\b|\bmall\b|\bshop\b|fashion|beauty|fragrance|perfume|cosmetic|make ?up|jewel|"
     r"watch(es)?\b|luxury|retail (associate|assistant)|"
     r"\bfield\b|outdoor|door[- ]to[- ]door|commission|freelanc|part[- ]?time|temporary|\btemp\b|"
-    r"maternity cover|\bremote\b|work from home|\bwfh\b|"
+    r"maternity cover|" + ("" if HERE.remote else r"\bremote\b|work from home|\bwfh\b|") +
     r"promoter|hostess|\bspa\b|salon|\bgym\b|fitness|office boy|tea boy|\bhelper\b|cleaner|messenger|"
     r"care assistant|caregiver|site coordinator|construction|clinical|nursing|academic|school|admissions?|"
     r"\b([1-9]|1[0-2]) ?-?months?\b|"  # a contract of a few months ("Data Entry (6months contract)")
@@ -360,11 +352,28 @@ ARABIC_RE = re.compile(r"\barabic\b", re.I)
 ARABIC_AS_WELL_RE = re.compile(r"(\band\b|&|\+)\s*arabic\b|\barabic( speak\w*| language)?\s*(\band\b|&|\+)", re.I)
 
 
+LANGUAGE_REACH = 6000  # how much of a description is read for a required language
+
+
 def other_language(title):
     """True when a title asks for a language the search does not cover. Arabic as the alternative
     ("Arabic Speaker / Malayalam Speaker") is enough; Arabic on top of another language is not."""
-    return bool(OTHER_LANGUAGE_RE.search(title)) and (
-        not ARABIC_RE.search(title) or bool(ARABIC_AS_WELL_RE.search(title)))
+    if HERE.language_choice_re and HERE.language_choice_re.search(title):
+        return False
+    asks = OTHER_LANGUAGE_RE.search(title) or (HERE.language_title_re and HERE.language_title_re.search(title))
+    return bool(asks) and (not ARABIC_RE.search(title) or bool(ARABIC_AS_WELL_RE.search(title)))
+
+
+def language_match(desc):
+    """The words with which a description requires a language the search does not cover ("fluent in
+    German", "C1 French"), as a match, or None. Only where the country's ads call for it (HERE)."""
+    if not HERE.language_desc_re:
+        return None
+    for m in HERE.language_desc_re.finditer(desc):
+        around = desc[max(0, m.start() - 60): m.end() + 60]
+        if not (HERE.language_plus_re and HERE.language_plus_re.search(around)):
+            return m
+    return None
 
 
 # Not employers: sites that repost other companies' vacancies under their own name, most of them
@@ -374,7 +383,7 @@ REPOSTER_RE = re.compile(
     r"\bjoblet\b|\bjobgether\b|^stylo$|"
     # 30 November 2026: a job portal that reposts employers' vacancies (talentmate.com), and a poster
     # whose generic remote roles appear across many countries' boards
-    r"\btalentmate\b|\bpulse ?media ?nl\b",
+    r"\btalentmate\b|\bpulse ?media ?nl\b" + HERE.reposters,
     re.I,
 )
 
@@ -395,8 +404,9 @@ TECH_CORE_RE = re.compile(
     re.I,
 )
 
-# Internships and other student placements: out, because employers in the UAE do not sponsor a
-# work visa for them. Graduate programmes and trainee roles stay: some of those do.
+# Internships and other student placements: out in the UAE, because employers there do not sponsor a
+# work visa for them (HERE.internships keeps them elsewhere). Graduate programmes and trainee roles
+# stay everywhere.
 INTERN_RE = re.compile(
     r"\bintern(s|ship|ships)?\b|\bsummer (analyst|associate|placement)\b|"
     r"\b(industrial|work|student) placement\b|\bplacement student\b|\bworking student\b",
@@ -415,25 +425,19 @@ GRAD_EXCLUDE_RE = re.compile(
     r"retail|store|fashion|design|interior|quantity|survey|geolog|reservoir|drilling|welding|construction|"
     r"site engineer|planning engineer|medic|shari|fulfil+ment|warehouse|\bfc\b|area manager|"
     r"instrument|\bi&c\b|control systems?|"
-    r"people (and|&) (organi[sz]ation|culture)",
+    r"people (and|&) (organi[sz]ation|culture)" + HERE.grad_exclude,
     re.I,
 )
-
-# A place outside the UAE named in the title ("IAM Business Analyst - Riyadh, KSA") when the
-# listing's location field says Dubai: aggregators often attach the poster's office instead.
-# Cities count only in location position, since some are also first names ("Lab of Dr. Riyadh A.").
-ELSEWHERE_RE = re.compile(
-    r"\b(ksa|saudi|qatar|bahrain|kuwait|oman|egypt|lebanon|morocco|pakistan|india)\b|"
-    r"\b(riyadh|jeddah|dammam|khobar|doha|manama|muscat|cairo|amman|jordan|beirut|karachi|lahore|"
-    r"bengaluru|bangalore|hyderabad|mumbai|london|singapore)\b(?=\s*([-–,)/&|]|$))",
-    re.I,
-)
-
 
 def elsewhere(title):
-    """True when the title names a place outside the UAE and no place inside it."""
+    """True when the title names a place outside the country and no place inside it: a job site often
+    attaches the poster's office as the location instead. Another country named as the market a role
+    serves ("KSA account") is not a place, where the country's ads do that (HERE.market_re)."""
     t = clean(title)
-    return bool(ELSEWHERE_RE.search(t)) and not UAE_RE.search(t)
+    if HERE.market_re and HERE.market_re.search(t):
+        return False
+    return bool(HERE.elsewhere_re.search(t)) and not PLACE_RE.search(t)
+
 
 CV_HINTS = [
     (re.compile(r"software|developer|backend|python|devops|cloud|platform", re.I), "Backend_Engineer"),
@@ -451,7 +455,10 @@ def classify(title):
         return None, "no-title"
     if EXCLUDE_RE.search(t):
         return None, "excluded-title"
-    if INTERN_RE.search(t):
+    for reason, rx in HERE.title_drops:
+        if rx.search(t):
+            return None, reason
+    if INTERN_RE.search(t) and not HERE.internships:
         return None, "internship"
     if other_language(t):
         return None, "other-language"
@@ -506,7 +513,8 @@ def wider_net(family, cv, t):
 
 
 SENIOR_HARD_RE = re.compile(
-    r"\b(director|head|vp|vice president|chief|principal|principle|partner|avp|svp|evp|architect|distinguished|"
+    r"\b(director|head|vp|vice president|chief|principal|principle|partner"
+    + (r"(?! (care|support|success|service|experience|operations|onboarding))" if HERE.partner_desk else "") + r"|avp|svp|evp|architect|distinguished|"
     r"executive director|general manager|deputy|ceo|cto|cio|cfo|coo|cdo|ciso|"
     r"staff (engineer|scientist|software|data|analyst|developer)|"
     r"associate (manager|director|principal|partner|vice president))\b",
@@ -578,7 +586,9 @@ NAT_DESC_RE = re.compile(
 
 
 def nationals(title, desc):
-    """'preferred', 'only' or None."""
+    """'preferred', 'only' or None. The patterns are the UAE's; a country without such rules has None."""
+    if not HERE.nationals:
+        return None
     title, desc = clean(title), clean(desc)
     if NAT_PREF_RE.search(title) or NAT_PREF_RE.search(desc[:3000]):
         return "preferred"
@@ -620,7 +630,45 @@ REQUIRED_BEFORE_RE = re.compile(r"minimum|\bmin\b|at least|experience\s*[:\-–]
 
 
 def _experience_years(desc):
-    """(years, match) for each 'N years ... experience' statement in a cleaned description."""
+    """(years, match) for each 'N years ... experience' statement in a cleaned description, in the order
+    they stand in it. The match's group 2 is the top of a range."""
+    if HERE.local_years_re:  # years in words and in the country's language too ("خبرة لا تقل عن 3 سنوات")
+        yield from sorted(list(_digit_years(desc)) + list(_local_years(desc)), key=lambda nm: nm[1].start())
+    else:
+        yield from _digit_years(desc)
+
+
+def _local_years(desc):
+    """The same for HERE.local_years_re: its first group that matched is the number, the next one the top
+    of a range. Each match is handed on with those two as its groups 1 and 2."""
+    def number(word):
+        return int(word) if word.isdigit() else HERE.local_numbers[word.lower()]
+
+    for m in HERE.local_years_re.finditer(desc):
+        said = [number(g) for g in m.groups() if g]
+        if said[0] >= 15 or not HERE.local_experience_re.search(desc[max(0, m.start() - 60): m.end() + 60]) \
+                or YEARS_CEILING_RE.search(desc[max(0, m.start() - 16): m.start()]):
+            continue
+        yield said[0], _Years(m.start(), m.end(), said[0], said[1] if len(said) > 1 else None)
+
+
+class _Years:
+    """Stands in for a match of YEARS_RE: where the words are, and the numbers they say."""
+
+    def __init__(self, start, end, low, top):
+        self._at, self._said = (start, end), {1: low, 2: top}
+
+    def start(self):
+        return self._at[0]
+
+    def end(self):
+        return self._at[1]
+
+    def group(self, n):
+        return self._said[n]
+
+
+def _digit_years(desc):
     for m in YEARS_RE.finditer(desc):
         n = int(m.group(1))
         if n >= 15:  # company boilerplate such as 'for over 20 years'
@@ -665,19 +713,19 @@ def newcomer_years(years, top):
 
 # An ad open to one gender only, as many small employers' are in the UAE. These are the ads for women;
 # edit the words for the ads you cannot answer. "Male or Female" stays.
-FEMALE_RE = re.compile(r"\b(females?|lad(y|ies))\b", re.I)
+FEMALE_RE = re.compile(r"\b(females?|lad(y|ies))\b" + HERE.female_words, re.I)
 FEMALE_STATED_RE = re.compile(
     r"gender\s*[:\-–]\s*\**\s*female|females? only|only (for )?females?|"
-    r"female (candidates?|applicants?) (only|preferred|are preferred)|must be (a )?female", re.I)
+    r"female (candidates?|applicants?) (only|preferred|are preferred)|must be (a )?female" + HERE.female_stated, re.I)
 ANY_GENDER_RE = re.compile(
-    r"\bmales?\b|\bmen\b|any gender|all genders|regardless of gender|gentlem[ae]n|gender\s*[:\-–]\s*\**\s*(any|both|all)\b",
-    re.I)
+    r"\bmales?\b|\bmen\b|any gender|all genders|regardless of gender|gentlem[ae]n|gender\s*[:\-–]\s*\**\s*(any|both|all)\b"
+    + HERE.any_gender_words, re.I)
 # A mention that asks for nobody: encouragement or a company's make-up ("female candidates are
 # particularly encouraged", "45% of our workforce is female", "a female-led fintech"). Read in the
 # female word's own clause only: "Female Admin Assistant (Freshers are welcome)" asks for women.
 FEMALE_NOT_ASKED_RE = re.compile(
     r"encourag|-led\b|\bled by\b|female[- ]founded|founded by|entrepreneur|empower|\d\s*%\s*(of\b|female)|"
-    r"workforce|diversity|inclusi|equal opportunit", re.I)
+    r"workforce|diversity|inclusi|equal opportunit" + HERE.female_not_asked, re.I)
 CLAUSE_END_RE = re.compile(r"[.;:!?()\[\]|\n]|\s[-–—]\s")
 GENDER_LEAD = 600  # the ad's own opening words: "We are hiring a Female Office Coordinator"
 
@@ -797,7 +845,7 @@ TITLE_NO_VISA_RE = re.compile(
 # ("freshers please excuse", "this is not an entry-level position").
 FRESH_RE = re.compile(
     r"\bfresh(er)?[- ]?grad(uate)?s?\b|\bfreshers?\b|\b(recent|new) graduates?\b|\bentry[- ]level\b|"
-    r"\bno (prior |previous |work |professional )?experience (is )?(required|needed|necessary)\b",
+    r"\bno (prior |previous |work |professional )?experience (is )?(required|needed|necessary)\b" + HERE.fresh_words,
     re.I,
 )
 FRESH_NOT_RE = re.compile(r"\b(not|no|non|never|without|except|excluding|excuse|don'?t|won'?t|cannot|can'?t)\b", re.I)
@@ -814,6 +862,16 @@ def fresh_ok(desc):
         if not FRESH_NOT_RE.search(desc[start: min(ends) if ends else len(desc)]):
             return True
     return False
+
+
+# Recruiters write their mobile number and address into the text of an ad; the public files leave them out.
+PHONE_RE = re.compile(r"(?<!\w)(?:\+|00)\d[\d\s().-]{7,15}\d(?!\w)|(?<![\w.,/-])[0٠]\d(?:[\s-]?\d){7,10}(?![\w/])")
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+
+
+def public_text(text):
+    """A posting's words as they may stand in the public files: without phone numbers and email addresses."""
+    return PHONE_RE.sub("[phone]", EMAIL_RE.sub("[email]", text or ""))
 
 
 def evidence(title, desc, reason):
@@ -839,17 +897,21 @@ def evidence(title, desc, reason):
         m = next(iter(_selling_matches(desc[:SELLING_LEAD])), None)
     elif reason == "other-discipline":
         m = DISCIPLINE_DESC_RE.search(desc[:DISCIPLINE_LEAD])
+    elif reason == "other-language":
+        m = language_match(desc[:LANGUAGE_REACH])
     return desc[max(0, m.start() - 80): m.end() + 80].strip() if m else ""
 
 
 # Facts cached from full descriptions are tagged with this; when any of these patterns or limits
-# changes, cached facts are stale and those descriptions are fetched again.
+# changes, cached facts are stale and those descriptions are fetched again. Every country but the
+# first adds its own words to it, so the UAE's version is what it was before there were others.
 FACTS_VERSION = hashlib.sha1(("\n".join(rx.pattern for rx in (
     NAT_PREF_RE, NAT_TITLE_RE, NAT_DESC_RE, YEARS_RE, YEARS_CEILING_RE, UP_TO_RE, YEARS_AFTER_RE, REQUIRED_BEFORE_RE,
     NO_SPONSOR_RE, OWN_VISA_RE, FRESH_RE, FRESH_NOT_RE, FEMALE_RE, FEMALE_STATED_RE, ANY_GENDER_RE,
     FEMALE_NOT_ASKED_RE, CLAUSE_END_RE, SELLING_DESC_RE, NOT_SELLING_RE, DISCIPLINE_DESC_RE, PLAIN_TECH_RE,
     GRAD_TITLE_RE, TECH_DISCIPLINE_RE)) +
     "\n%s %s %d %d %d %d" % (TRADE_TITLE, SECTOR_TITLE, UP_TO_MEANS_FROM, GENDER_LEAD, SELLING_LEAD, DISCIPLINE_LEAD)
+    + ("" if HERE.key == "uae" else "\n" + HERE.facts_text())
 ).encode("utf-8")).hexdigest()[:8]
 
 
@@ -885,6 +947,7 @@ COMPANY_ALIASES = {
     "cigna healthcare": "cigna",
     "abu dhabi ports": "ad ports",
 }
+COMPANY_ALIASES.update(HERE.aliases)
 
 
 def norm_company(name):
@@ -900,7 +963,7 @@ def norm_company(name):
 def norm_title(title):
     t = html.unescape(clean(title)).lower()
     t = CITY_RE.sub(" ", t)
-    t = re.sub(r"\b(uae|united arab emirates|remote|hybrid|on-?site)\b", " ", t)
+    t = HERE.title_noise_re.sub(" ", t)
     t = re.sub(r"[^\w\s]", " ", t)
     return WS_RE.sub(" ", t).strip()
 
@@ -913,7 +976,7 @@ EMPLOYER_QUALIFIERS = {
     "worldwide", "solutions", "services", "technologies", "technology", "tech", "consulting", "consultancy",
     "consultants", "recruitment", "recruiting", "careers", "uae", "dubai", "abu", "dhabi", "emirates", "mena",
     "gcc", "pvt",
-}
+} | HERE.qualifiers
 TITLE_FILLER = {"and", "of", "the", "for", "in", "with", "to", "a", "an", "at", "m", "f", "d", "w"}
 TITLE_NOISE_RE = re.compile(r"\b(immediate joiners?|urgent(ly)? hiring|urgent|now hiring|we are hiring|hiring)\b")
 
@@ -945,8 +1008,8 @@ def job_key(company, title):
 def employer_names(cfg):
     """The employers config/employers.yaml names: those whose own job system is collected, and the
     large ones listed under known_employers. As employer_sig, so job sites' spellings match."""
-    names = [e.get("name") for kind in ("oracle", "workday", "phenom", "successfactors", "jibe", "avature", "attrax")
-             for e in cfg.get(kind) or []]
+    names = [e.get("name") for kind, entries in cfg.items() if kind not in ("boards", "known_employers", "probe")
+             and isinstance(entries, list) for e in entries]
     names += [b.get("name") for b in cfg.get("boards") or []] + list(cfg.get("known_employers") or [])
     names += ["Amazon"] * bool(cfg.get("amazon")) + ["Emirates"] * bool(cfg.get("emirates_group"))
     sigs = {employer_sig(n) for n in names if n} - {""}
@@ -959,9 +1022,7 @@ def full_name(name):
     return "full:" + norm_company(re.split(r"\s[-–—]\s", clean(name))[0])
 
 
-# Signatures that are only a place word: "Dubai Holding" signs as "dubai", "Emirates" as "emirates", and so
-# would "Dubai Global Services LLC" and "Emirates Tech Services". For these the whole name must match.
-PLACE_SIGS = {"dubai", "emirates", "abu", "sharjah", "ajman", "uae", "gulf", "arabian", "al"}
+PLACE_SIGS = HERE.place_sigs  # signatures that are only a place word: for these the whole name must match
 
 
 def named_employer(job, known):
@@ -1002,14 +1063,16 @@ AGENCY_RE = re.compile(
     r"discovered mena|pyramid consulting|mcg asia|akkodis|^salt$|"
     # 30 November 2026: an IT staffing firm, and posters whose roles span unrelated fields through
     # third-party boards
-    r"hire ?alpha|tech spectrum|kilonewtons",
+    r"hire ?alpha|tech spectrum|kilonewtons" + HERE.agencies,
     re.I,
 )
 
 
 def is_agency(employer):
     return bool(AGENCY_RE.search(clean(employer)))
-SOURCE_RANK = {"employer": 0, "ats": 1, "indeed": 2, "linkedin": 3, "google": 4, "bayt": 5}
+# whose copy of a job is listed when several sites have it: the lowest
+SOURCE_RANK = {"employer": 0, "ats": 1, "indeed": 2, "linkedin": 3, "google": 4, "bayt": 5,
+               "freehire": 2, "wuzzuf": 3, "egyincs": 4}
 
 
 def score(job):
@@ -1042,4 +1105,5 @@ def score(job):
         s -= 1.0
     if "unverified" in flags:   # nobody read the posting's own words: nationals, years and visa unchecked
         s -= 1.5
+    s += sum(mark.weight for mark in HERE.marks if mark.flag in flags)
     return round(s, 2)

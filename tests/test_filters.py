@@ -3,7 +3,7 @@ from datetime import date
 
 from engine.util import (employer_names, gender_restricted, named_employer, newcomer_years, other_discipline, score,
                          selling_role, years_top)
-from engine.util import (REPOSTER_RE, TITLE_NO_VISA_RE, classify, elsewhere, evidence, fresh_ok, is_agency, is_uae, job_key, min_years,
+from engine.util import (REPOSTER_RE, TITLE_NO_VISA_RE, classify, elsewhere, evidence, fresh_ok, in_country as is_uae, is_agency, job_key, min_years,
                          nationals, norm_company, other_language, parse_date, seniority, track_of)
 
 KEEP = [

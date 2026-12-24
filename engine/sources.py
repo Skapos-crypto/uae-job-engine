@@ -10,7 +10,8 @@ import time
 from urllib.parse import quote, urljoin, urlparse
 from xml.etree import ElementTree
 
-from .util import UAE_RE, clean, parse_date, relative_posted, strip_html
+from .country import ACTIVE as HERE
+from .util import PLACE_RE, clean, parse_date, relative_posted, strip_html
 
 
 class SourceError(Exception):
@@ -132,8 +133,8 @@ LOCATION_PARAM_PRIORITY = ("locationCountry", "locationRegionStateProvince", "lo
                            "locationMainGroup", "Location_Country", "primaryLocation")
 
 
-def _uae_facets(facets):
-    """The site's own UAE location facet: ({param: [ids]}, [descriptors]), or ({}, [])."""
+def _country_facets(facets):
+    """The site's own location facet for the country: ({param: [ids]}, [descriptors]), or ({}, [])."""
     found, names = {}, {}
 
     def walk(items, parent_param):
@@ -142,7 +143,7 @@ def _uae_facets(facets):
             for v in f.get("values") or []:
                 if v.get("values"):
                     walk([v], v.get("facetParameter") or param)
-                elif UAE_RE.search(clean(v.get("descriptor"))) and v.get("id"):
+                elif PLACE_RE.search(clean(v.get("descriptor"))) and v.get("id"):
                     found.setdefault(param, []).append(v["id"])
                     names.setdefault(param, []).append(clean(v.get("descriptor")))
 
@@ -153,6 +154,12 @@ def _uae_facets(facets):
     return {}, []
 
 
+def _names_countries(facets):
+    """Whether a Workday site filters by country at all: a facet named for it, with values."""
+    return any("country" in clean(f.get("facetParameter")).lower() and f.get("values")
+               or _names_countries([v for v in f.get("values") or [] if v.get("values")]) for f in facets or [])
+
+
 def workday(http, emp):
     tenant, wd, site = emp["tenant"], emp["wd"], emp["site"]
     host = "%s.%s.myworkdayjobs.com" % (tenant, wd)
@@ -160,30 +167,38 @@ def workday(http, emp):
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     first = _json(http.post(api, json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""},
                             headers=headers), "workday %s" % tenant)
-    applied, places = _uae_facets(first.get("facets"))
+    applied, places = _country_facets(first.get("facets"))
     meta = {"facets": applied, "all_jobs": first.get("total")}
-    uae_label = places[0] if len(places) == 1 else "United Arab Emirates"
+    label = places[0] if len(places) == 1 else HERE.place_name
     jobs, offset, total = [], 0, None
-    # No UAE facet (HP, Shell): ask by text instead, and keep only the postings whose own location
-    # says UAE ("AE-DUBAI-TECHNO PARK" counts). The same when a tenant ignores the facet it offers.
-    search = "" if applied else "United Arab Emirates"
-    for _ in range(25):
+    # No facet for the country (HP, Shell in the UAE): ask by text instead, and keep only the postings
+    # whose own location names it ("AE-DUBAI-TECHNO PARK" counts). The same when a tenant ignores the
+    # facet it offers.
+    search = "" if applied else HERE.place_name
+    pages = 25
+    if search and HERE.text_search_pages < 25:
+        # a site that lists its countries without this one has no job here today: paging a text search through
+        # every posting that mentions the country would cost a minute of the shared queue for nothing
+        if _names_countries(first.get("facets")):
+            return [], dict(meta, **{"%s_total" % HERE.key: 0, "no_facet_value": True})
+        pages = HERE.text_search_pages
+    for _ in range(pages):
         body = {"appliedFacets": applied, "limit": 20, "offset": offset, "searchText": search}
         data = _json(http.post(api, json=body, headers=headers), "workday %s page" % tenant)
         if total is None:
             total = data.get("total") or 0
             if not total and not search:  # the facet is offered but applying it finds nothing (Baker Hughes)
-                applied, search, total = {}, "United Arab Emirates", None
+                applied, search, total = {}, HERE.place_name, None
                 continue
-            meta.update(uae_total=total, by_text=bool(search))
+            meta.update({"%s_total" % HERE.key: total, "by_text": bool(search)})
         posts = data.get("jobPostings") or []
         for p in posts:
             path = clean(p.get("externalPath"))
             loc = clean(p.get("locationsText"))
-            if not UAE_RE.search(loc):
-                if search:  # "2 Locations" with no facet behind it: nothing says this one is in the UAE
+            if not PLACE_RE.search(loc):
+                if search:  # "2 Locations" with no facet behind it: nothing says this one is in the country
                     continue
-                loc = "%s; %s" % (loc, uae_label) if loc else uae_label  # the UAE facet placed it there
+                loc = "%s; %s" % (loc, label) if loc else label  # the country's facet placed it there
             jobs.append({
                 "source": "workday:%s" % emp["name"],
                 "source_type": "employer",
@@ -200,7 +215,8 @@ def workday(http, emp):
         if not posts or offset >= total:
             break
     if search:
-        meta["uae_total"] = len(jobs)  # the text search also matches descriptions; only these said UAE
+        # the text search also matches descriptions; only these name the country as their place
+        meta["%s_total" % HERE.key] = len(jobs)
     return jobs, meta
 
 
@@ -279,24 +295,24 @@ SF_TOTAL_RE = re.compile(r"Results <b>[^<]*</b> of <b>(\d+)</b>")
 
 def successfactors(http, emp):
     """SuccessFactors career sites' HTML search. Searching for the country lists its jobs first,
-    so paging stops at the first page without a UAE job (/services/ RSS is robots-disallowed)."""
+    so paging stops at the first page without one of them (/services/ RSS is robots-disallowed)."""
     base = emp["base"].rstrip("/")
     root = "{0.scheme}://{0.netloc}".format(urlparse(base))
     jobs, start, total = [], 0, 0
     for _ in range(SF_MAX_PAGES):
-        text = _page(http.get("%s/search/?q=&locationsearch=United%%20Arab%%20Emirates&startrow=%d"
-                              % (base, start)), "successfactors %s" % emp["name"])
+        text = _page(http.get("%s/search/?q=&locationsearch=%s&startrow=%d"
+                              % (base, quote(HERE.place_name), start)), "successfactors %s" % emp["name"])
         m = SF_TOTAL_RE.search(text)
         total = int(m.group(1)) if m else 0
         rows = SF_ROW_RE.findall(text)
-        uae = 0
+        here = 0
         for row in rows:
             link = SF_LINK_RE.search(row)
             href = re.search(r'href="([^"]+)"', link.group(1)) if link else None
             loc = SF_LOCATION_RE.search(row)
-            if not href or not loc or not UAE_RE.search(loc.group(1)):
+            if not href or not loc or not PLACE_RE.search(loc.group(1)):
                 continue
-            uae += 1
+            here += 1
             date = SF_DATE_RE.search(row)
             url = urljoin(root, html.unescape(href.group(1)))
             jobs.append({
@@ -312,7 +328,7 @@ def successfactors(http, emp):
                 "_detail": ("successfactors", url),
             })
         start += len(rows)
-        if not rows or not uae or start >= total:
+        if not rows or not here or start >= total:
             break
     return jobs, {"total": total}
 
@@ -587,12 +603,20 @@ BOARD_FETCHERS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "wor
 
 # ---------------------------------------------------------------- Amazon
 
+def _amazon_name(company):
+    """The local company a posting names ("Souq.com for E-Commerce LLC", "Payfort Egypt LLC") tells an applicant
+    nothing: outside the UAE's list, whose rows are matched by it, Amazon comes first."""
+    if HERE.key == "uae" or "amazon" in company.lower():
+        return company or "Amazon"
+    return "Amazon (%s)" % company if company else "Amazon"
+
+
 def amazon(http):
     jobs = []
     for offset in range(0, 400, 100):
         # loc_query does not filter (it returns all 10,000 jobs worldwide); the country code does
         url = ("https://www.amazon.jobs/en/search.json?offset=%d&result_limit=100&sort=recent"
-               "&normalized_country_code%%5B%%5D=ARE" % offset)
+               "&normalized_country_code%%5B%%5D=%s" % (offset, HERE.amazon_code))
         data = _json(http.get(url), "amazon")
         page = data.get("jobs") or []
         for j in page:
@@ -601,7 +625,7 @@ def amazon(http):
                 "description_short", "basic_qualifications", "preferred_qualifications")))
             jobs.append({
                 "source": "amazon", "source_type": "employer",
-                "employer": clean(j.get("company_name")) or "Amazon", "sector": "big tech",
+                "employer": _amazon_name(clean(j.get("company_name"))), "sector": "big tech",
                 "title": clean(j.get("title")), "location": loc,
                 "posted": parse_date(j.get("posted_date")),
                 "url": "https://www.amazon.jobs" + clean(j.get("job_path")),
@@ -663,7 +687,7 @@ def emirates_group(http):
 
 # ---------------------------------------------------------------- JobSpy (LinkedIn, Indeed, Google, Bayt)
 
-BLOCKED_RE = re.compile(r"\b(403|429)\b|blocked|captcha|too many requests", re.I)
+BLOCKED_RE = re.compile(r"\b(403|429|999)\b|blocked|captcha|too many requests", re.I)  # 999: LinkedIn's "request denied"
 
 
 class _LogCapture(logging.Handler):
@@ -686,32 +710,36 @@ QUERY_PAUSE = {"linkedin": (20, 40)}
 
 def jobspy_site(site, queries, log):
     """Runs one site's queries one at a time with pauses. Returns (jobs, meta). After
-    STOP_AFTER_BLOCKS blocked queries in a row the site's other queries are skipped this run."""
+    STOP_AFTER_BLOCKS blocked queries in a row the site's other queries are skipped this run. A query is a
+    text, or {name, q, results_wanted, hours_old}: a long text with ORs gets a short name for health.json."""
     from jobspy import scrape_jobs  # imported lazily: heavy, and only used on full runs
 
     capture = _LogCapture()
     logger = logging.getLogger("jobspy.%s" % site)
     logger.addHandler(capture)
     jobs, errors, ok, blocked, in_a_row, skipped = [], [], 0, 0, 0, 0
-    for n, q in enumerate(queries):
+    for n, asked in enumerate(queries):
+        asked = asked if isinstance(asked, dict) else {"q": asked}
+        text, q = asked["q"], asked.get("name") or asked["q"]
         if in_a_row >= STOP_AFTER_BLOCKS:
             skipped = len(queries) - n
             log("  jobspy %s: blocked %d times in a row, skipping its other %d queries" % (site, in_a_row, skipped))
             break
-        kw = {"site_name": [site], "search_term": q, "verbose": 0}
+        kw = {"site_name": [site], "search_term": text, "verbose": 0}
         if site == "indeed":
             # Indeed answers a search with one page of up to 100 results, so asking for all of
             # them is still one request per query
-            kw.update(location="United Arab Emirates", country_indeed="united arab emirates",
+            kw.update(location=HERE.place_name, country_indeed=HERE.place_name.lower(),
                       hours_old=72, results_wanted=100)
         elif site == "linkedin":
-            kw.update(location="United Arab Emirates", hours_old=72, results_wanted=25)
+            kw.update(location=HERE.place_name, hours_old=72, results_wanted=25)
         elif site == "google":
-            kw.update(google_search_term="%s jobs in United Arab Emirates since yesterday" % q,
+            kw.update(google_search_term="%s jobs in %s since yesterday" % (text, HERE.place_name),
                       results_wanted=20)
         elif site == "bayt":
             # no hours_old: Bayt's robots.txt disallows the date filter and sort parameters it adds
-            kw.update(location="UAE", results_wanted=25)
+            kw.update(location=HERE.bayt_place, results_wanted=25)
+        kw.update({k: asked[k] for k in ("results_wanted", "hours_old") if k in asked})
         del capture.messages[:]
         try:
             rows = scrape_jobs(**kw).to_dict("records")
@@ -767,7 +795,7 @@ def _linkedin_scraper():
     from jobspy.util import RequestsRotating, create_session
 
     scraper = LinkedIn()
-    scraper.scraper_input = ScraperInput(site_name=[Site.LINKEDIN], country_indeed=Country.UNITEDARABEMIRATES,
+    scraper.scraper_input = ScraperInput(site_name=[Site.LINKEDIN], country_indeed=getattr(Country, HERE.jobspy_country),
                                          description_format=DescriptionFormat.PLAIN)
     scraper.session = create_session(RequestsRotating([], clear_cookies=True), scraper.scraper_input, headers)
     return scraper

@@ -2,7 +2,8 @@
 
 The collector says what to apply to; this says what you applied to and what came back, so a
 source, lane or CV that never gets a reply can be seen as such. It reads data/latest.json from
-this checkout (or from --latest, a path or the file's raw URL) and a CSV of your own:
+this checkout (with --country egypt, data/egypt/latest.json; or --latest, a path or the file's raw
+URL) and a CSV of your own, one log for every country:
 
     python tools/applications.py todo                  the list, minus the roles already logged
     python tools/applications.py add KEY [--cv NAME] [--channel portal|referral|direct] [--note TEXT]
@@ -30,10 +31,13 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+from engine.country import COUNTRIES  # noqa: E402
+
 DEFAULT_LOG = os.path.join(os.path.expanduser("~"), "uae-job-applications", "applications.csv")
 __doc__ = __doc__ % DEFAULT_LOG
 FIELDS = ["key", "status", "applied", "cv", "channel", "outcome", "outcome_date", "title", "employer", "url",
-          "source", "family", "track", "first_seen", "posted", "note"]
+          "source", "family", "track", "first_seen", "posted", "note", "country"]
 OUTCOMES = ("reply", "interview", "rejected", "offer")
 ANSWERED = {"reply", "interview", "offer"}  # a rejection is an answer too, but not the one being counted
 CHANNELS = ("portal", "referral", "direct")
@@ -83,17 +87,19 @@ def find(key, rows, what):
     return hits[0]
 
 
-def todo(jobs, rows):
-    """The roles in the list that the log does not hold yet, in the list's own order."""
-    done = {r["key"] for r in rows} | {r["url"] for r in rows if r["url"]}
+def todo(jobs, rows, country="uae"):
+    """The roles in the country's list that the log does not hold yet, in the list's own order. A key leaves the
+    place out, so the same title at one employer has the same key in both countries."""
+    done = {r["key"] for r in rows if (r.get("country") or "uae") == country} | {r["url"] for r in rows if r["url"]}
     return [j for j in jobs if j["key"] not in done and j["url"] not in done]
 
 
-def record(job, status, cv="", channel="", note=""):
+def record(job, status, cv="", channel="", note="", country="uae"):
     return {"key": job["key"], "status": status, "applied": today(), "cv": cv or (job.get("cv") or ""),
             "channel": channel, "outcome": "", "outcome_date": "", "title": job["title"], "employer": job["employer"],
             "url": job["url"], "source": job["source"], "family": job["family"], "track": job.get("track", ""),
-            "first_seen": job.get("first_seen", ""), "posted": job.get("posted") or "", "note": note}
+            "first_seen": job.get("first_seen", ""), "posted": job.get("posted") or "", "note": note,
+            "country": country}
 
 
 def stats(rows):
@@ -120,7 +126,8 @@ def stats(rows):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="A private log of applications sent and what came back")
     ap.add_argument("--log", default=os.environ.get("UAE_JOBS_LOG") or DEFAULT_LOG)
-    ap.add_argument("--latest", default=os.path.join(REPO, "data", "latest.json"))
+    ap.add_argument("--country", choices=sorted(COUNTRIES), default="uae")
+    ap.add_argument("--latest", help="a latest.json by its path or address, instead of the country's in this checkout")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("todo")
     p.add_argument("--track", choices=("core", "wide"))
@@ -145,14 +152,17 @@ def main(argv=None):
         print("\n".join(stats(rows)))
         return 0
     if args.cmd == "outcome":
-        row = find(args.key, rows, "logged roles")
+        same = [r for r in rows if r["key"].startswith(args.key)]
+        if len(same) > 1:  # logged in both countries: --country says which
+            same = [r for r in same if (r.get("country") or "uae") == args.country]
+        row = find(args.key, same, "logged roles")
         row.update(outcome=args.outcome, outcome_date=today(), note=args.note or row["note"])
         save_log(args.log, rows)
         print("%s: %s, %s" % (args.outcome, row["title"], row["employer"]))
         return 0
-    jobs = load_latest(args.latest)
+    jobs = load_latest(args.latest or os.path.join(REPO, *COUNTRIES[args.country].data_label.split("/"), "latest.json"))
     if args.cmd == "todo":
-        left = [j for j in todo(jobs, rows) if not args.track or j.get("track") == args.track]
+        left = [j for j in todo(jobs, rows, args.country) if not args.track or j.get("track") == args.track]
         print("%d of %d roles not logged yet%s" % (len(left), len(jobs), "" if len(left) <= args.limit else
                                                     "; the first %d:" % args.limit))
         for j in left[:args.limit]:
@@ -160,11 +170,11 @@ def main(argv=None):
                 j["key"][:8], j.get("posted") or "seen " + j["first_seen"][5:], j.get("track", ""), j.get("cv", ""),
                 j["title"][:70], j["employer"][:40], j["url"]))
         return 0
-    job = find(args.key, todo(jobs, rows), "roles left in the list")
+    job = find(args.key, todo(jobs, rows, args.country), "roles left in the list")
     if args.cmd == "add":
-        rows.append(record(job, "applied", args.cv, args.channel, args.note))
+        rows.append(record(job, "applied", args.cv, args.channel, args.note, args.country))
     else:
-        rows.append(record(job, "skipped", note=args.note))
+        rows.append(record(job, "skipped", note=args.note, country=args.country))
     save_log(args.log, rows)
     print("%s: %s, %s (%s)" % (rows[-1]["status"], job["title"], job["employer"], rows[-1]["cv"] or "no cv named"))
     return 0

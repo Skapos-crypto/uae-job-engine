@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Collect UAE job postings from employer job systems and job sites, keep the junior
-data / analytics / software / AI / IT roles, dedupe them, and write data/latest.*.
+"""Collect one country's job postings from employer job systems and job sites, keep the junior
+data / analytics / software / AI / IT roles and the wider net's, dedupe them, and write latest.*.
 
+COUNTRY=uae (default): config/ and data/. COUNTRY=egypt: config/egypt/ and data/egypt/ (engine/country.py).
 FULL_RUN=1 (default): everything, including JobSpy sites and the weekly board probe.
 FULL_RUN=0: employer job systems and known boards only (the morning refresh and every code push).
 """
@@ -16,17 +17,23 @@ from urllib.parse import urlparse
 
 import yaml
 
-from engine import sources
+from engine import portals, sources
+from engine.country import ACTIVE as HERE
+from engine.country import COUNTRIES
 from engine.http import Http, LeftAlone
-from engine.util import (DUBAI, FACTS_VERSION, GRAD_TITLE_RE, NO_SPONSOR_RE, OWN_VISA_RE, REPOSTER_RE, SOURCE_RANK,
-                         TITLE_NO_VISA_RE,
-                         city_of, classify, elsewhere, employer_names, evidence, fresh_ok, gender_restricted, is_agency,
-                         is_uae, job_key, min_years, named_employer, nationals, newcomer_years, other_discipline, score,
-                         selling_role, seniority, today_dubai, track_of, years_top)
+from engine.job_boards import JOB_BOARDS
+from engine.util import (DUBAI, FACTS_VERSION, GRAD_TITLE_RE, INTERN_RE, LANGUAGE_REACH, NO_SPONSOR_RE, OWN_VISA_RE,
+                         REPOSTER_RE, SOURCE_RANK, TITLE_NO_VISA_RE,
+                         city_of, classify, elsewhere, employer_names, evidence, fresh_ok, gender_restricted, in_country,
+                         is_agency, job_key, language_match, min_years, named_employer, nationals, newcomer_years,
+                         other_discipline, parse_date, public_text, score, selling_role, seniority, today_dubai, track_of,
+                         years_top)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(ROOT, "data")
-AGGREGATOR_TYPES = {"indeed", "linkedin", "google", "bayt"}
+DATA = os.path.join(ROOT, "data", *HERE.folder)
+OUTSIDE = "not-%s" % HERE.key  # the rejection reason of a posting in another country ("not-uae")
+AGGREGATOR_TYPES = {"indeed", "linkedin", "google", "bayt"} | set(JOB_BOARDS)
+PRIVATE_TEXT = set(JOB_BOARDS)  # boards whose postings' words are read for the filters and never written to data/
 STALE_DAYS = 21          # aggregator postings older than this are dropped
 EMPLOYER_STALE_DAYS = 120  # employer and board postings older than this are dropped: evergreen ads, not openings
 KEEP_DAYS = 7            # a role stays in the list this long after it was last seen (the carry-over step in main)
@@ -46,12 +53,15 @@ WIDE_NAMED_TOO_MANY_YEARS = "%d+ years" % (WIDE_NAMED_MAX_YEARS + 1)
 MID_CAREER = "mid-career"  # the wider net: a role the site itself labels mid-career or mid-senior
 GENDER = "gender-restricted"    # an ad open to one gender only (engine.util.gender_restricted)
 DISCIPLINE = "other-discipline"  # a data or tech title that belongs to another engineering trade
+LANGUAGE = "other-language"     # a role that requires a language other than English and Arabic
 DESC_REASONS = {"nationals-only", TOO_MANY_YEARS, WIDE_TOO_MANY_YEARS, WIDE_NAMED_TOO_MANY_YEARS, MID_CAREER,
-                "no-sponsorship", GENDER, DISCIPLINE, "sales"}  # only a page gives these
+                "no-sponsorship", GENDER, DISCIPLINE, LANGUAGE, "sales"}  # only a page gives these
+SHARED_VERDICTS = {GENDER, LANGUAGE}  # what a description says against a role in either list
 PC_FILE = "pc_roles.json"  # the roles tools/workday_from_pc.py read from a PC, merged into the list
 PC_FRESH_DAYS = 3        # a PC read older than this is no longer merged: its rows age out like any carried row
 LINKS_KEEP_DAYS = 30     # how long an employer's job-system link seen on Indeed stays in direct_links.json
-SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google"}
+SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google", "wuzzuf": "Wuzzuf",
+              "egyincs": "Egyincs", "freehire": "freehire"}
 
 
 def log(msg):
@@ -86,7 +96,7 @@ def save_json(name, obj):
 
 
 def load_yaml(name):
-    with open(os.path.join(ROOT, "config", name), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "config", *HERE.folder, name), encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
 
@@ -129,6 +139,9 @@ def run_tasks(tasks, health, workers=WORKERS):
     return raw
 
 
+HERE_JOBS = "%s_jobs" % HERE.key  # in discovered.json: a board's jobs in the country ("uae_jobs")
+
+
 def probe_boards(http, slugs, known, health):
     """Try each slug on each startup ATS. Returns list of boards that answered."""
     tasks, hits = [], []
@@ -150,12 +163,22 @@ def probe_boards(http, slugs, known, health):
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         for ats, board, jobs, err in ex.map(lambda t: attempt(*t), tasks):
             if err is None and jobs:  # empty boards are often dormant accounts
-                uae = sum(1 for j in jobs if is_uae(j["location"]))
-                hits.append({"ats": ats, "token": board["token"], "jobs": len(jobs), "uae_jobs": uae})
+                here = sum(1 for j in jobs if in_country(j["location"]))
+                hits.append({"ats": ats, "token": board["token"], "jobs": len(jobs), HERE_JOBS: here})
                 found_jobs.extend(jobs)
                 health["%s:%s" % (ats, board["token"])] = {"ok": True, "fetched": len(jobs), "probe": True}
     log("probe: %d candidates tried, %d boards answered" % (len(tasks), len(hits)))
     return hits, found_jobs
+
+
+PORTAL_NAMES = {"phenom_country": "phenom", "avature_folders": "avature"}  # the system a reader reads, as shown
+
+
+def named(sid, found):
+    """A reader's (jobs, meta) with every job under the source's own id, the one health.json knows it by."""
+    for j in found[0]:
+        j["source"] = sid
+    return found
 
 
 def collect(http, cfg, search, full, health):
@@ -168,6 +191,12 @@ def collect(http, cfg, search, full, health):
         for emp in cfg.get(kind) or []:
             fetch = getattr(sources, kind)
             tasks.append(("%s:%s" % (kind, emp["name"]), lambda emp=emp, fetch=fetch: fetch(http, emp)))
+    for kind, fetch in portals.READERS.items():
+        for emp in cfg.get(kind) or []:
+            sid = "%s:%s" % (PORTAL_NAMES.get(kind, kind), emp["name"])
+            tasks.append((sid, lambda emp=emp, fetch=fetch, sid=sid: named(sid, fetch(http, emp))))
+    if cfg.get("ibm"):
+        tasks.append(("ibm", lambda: portals.ibm(http, cfg["ibm"])))
 
     discovered = load_json("discovered.json", {"checked": None, "boards": []})
     checked = discovered.get("checked")
@@ -176,12 +205,12 @@ def collect(http, cfg, search, full, health):
     boards = list(cfg.get("boards") or [])
     known = {(b["ats"], b["token"]) for b in boards}
     if not probe_due:
-        # between probes, fetch only discovered boards that actually had UAE jobs
+        # between probes, fetch only discovered boards that actually had jobs in the country
         for b in discovered.get("boards", []):
-            if b.get("uae_jobs", 0) > 0 and (b["ats"], b["token"]) not in known:
+            if b.get(HERE_JOBS, 0) > 0 and (b["ats"], b["token"]) not in known:
                 boards.append({"ats": b["ats"], "token": b["token"]})
     for b in boards:
-        fetch = sources.BOARD_FETCHERS[b["ats"]]
+        fetch = sources.BOARD_FETCHERS.get(b["ats"]) or portals.BOARDS[b["ats"]]
         tasks.append(("%s:%s" % (b["ats"], b["token"]), lambda b=b, fetch=fetch: fetch(http, b)))
     if cfg.get("amazon"):
         tasks.append(("amazon", lambda: sources.amazon(http)))
@@ -189,6 +218,10 @@ def collect(http, cfg, search, full, health):
         tasks.append(("deriv", lambda: sources.deriv(http)))
     if cfg.get("emirates_group"):
         tasks.append(("emirates_group", lambda: sources.emirates_group(http)))
+
+    if full:  # job boards with a reader of their own (engine/job_boards.py), searched once a day like the others
+        for name, options in boards_on(search).items():
+            tasks.append((name, lambda name=name, options=options: JOB_BOARDS[name](http, options)))
 
     # JobSpy's sites share no host with the employer systems, so it runs alongside them
     with ThreadPoolExecutor(max_workers=1) as background:
@@ -202,6 +235,17 @@ def collect(http, cfg, search, full, health):
         if jobspy:
             raw.extend(jobspy.result())
     return raw
+
+
+def boards_on(search):
+    """The job boards switched on in search.yaml (job_boards: {wuzzuf: true} or a dict of options), with their options."""
+    return {name: opts if isinstance(opts, dict) else {} for name, opts in (search.get("job_boards") or {}).items()
+            if opts and name in JOB_BOARDS}
+
+
+def from_job_site(r):
+    """Whether a role came from a job site, not from an employer's own system or board."""
+    return r["source"].startswith("jobspy") or r.get("source_type") in AGGREGATOR_TYPES
 
 
 def run_jobspy(sites, health):
@@ -260,13 +304,14 @@ def prefilter(job):
     """Cheap checks on title and location. Returns (family, cv, seniority) or (None, reason, None)."""
     if not job.get("title"):
         return None, "no-title", None
-    if not is_uae(job.get("location")):
-        return None, "not-uae", None
-    if elsewhere(job["title"]):
+    if not in_country(job.get("location")):
+        return None, OUTSIDE, None
+    own_site = job.get("source_type") in ("employer", "ats")  # whose location field is the employer's own
+    if elsewhere(job["title"]) and not (own_site and HERE.trust_own_sites):
         return None, "title-elsewhere", None
     if REPOSTER_RE.search(job.get("employer") or ""):
         return None, "reposting-site", None
-    if TITLE_NO_VISA_RE.search(job["title"]):  # "Mandatory: Own Visa": no sponsorship
+    if HERE.visa and TITLE_NO_VISA_RE.search(job["title"]):  # "Mandatory: Own Visa": no sponsorship
         return None, "no-sponsorship", None
     family, cv = classify(job["title"])
     if family is None:
@@ -298,19 +343,23 @@ def years_too_many(family, years, named=False):
 
 def too_old(job, age):
     """True for a posting past its source's age limit. A graduate programme or trainee role on an
-    employer's own site is exempt: one that is still listed is still open, however long ago it was posted."""
+    employer's own site is exempt: one that is still listed is still open, however long ago it was posted.
+    Not an internship, where a country keeps those: last summer's stay listed long after they are over."""
     if age is None:
         return False
     if job["source_type"] in AGGREGATOR_TYPES:
         return age > STALE_DAYS
-    return age > EMPLOYER_STALE_DAYS and not (job.get("family") == "graduate" or GRAD_TITLE_RE.search(job["title"]))
+    programme = job.get("family") == "graduate" or GRAD_TITLE_RE.search(job["title"])
+    return age > EMPLOYER_STALE_DAYS and not (programme and not INTERN_RE.search(job["title"]))
 
 
 def text_verdict(family, title, text):
-    """What a posting's own words say against it beyond years, nationals and visa: (gender, selling,
-    discipline) as a rejection reason, or None."""
+    """What a posting's own words say against it beyond years, nationals and visa: (gender, a required
+    language, selling, discipline) as a rejection reason, or None."""
     if gender_restricted(title, text):
         return GENDER
+    if language_match(text[:LANGUAGE_REACH]):  # only where the country's ads call for the check
+        return LANGUAGE
     if track_of(family) == "wide" and selling_role(text):
         return "sales"
     if track_of(family) == "core" and other_discipline(title, text):
@@ -388,6 +437,8 @@ def fetch_details(http, jobs, cache, health):
                 return j, sources.successfactors_detail(http, *j["_detail"][1:]), None
             if kind == "avature":
                 return j, sources.avature_detail(http, *j["_detail"][1:]), None
+            if kind in portals.DETAILS:
+                return j, portals.DETAILS[kind](http, *j["_detail"][1:]), None
         except Exception as e:
             return j, "", e
         return j, "", None
@@ -399,7 +450,9 @@ def fetch_details(http, jobs, cache, health):
                 failures += 1
             else:
                 j["_fresh_detail"] = True
-                text, where = found if isinstance(found, tuple) else (found, "")
+                text, where = found if isinstance(found, tuple) else (found, getattr(found, "location", ""))
+                if getattr(found, "posted", None) and not j.get("posted"):  # the date the list left out
+                    j["posted"] = j["_detail_posted"] = found.posted
                 if where:  # the job page states the location the list left out
                     j["location"] = j["_detail_location"] = where
                 if text:
@@ -432,7 +485,8 @@ def read_linkedin_pages(candidates, seen, cache, health, limit, today_s):
     if not picked:
         health["_linkedin_pages"] = entry
         return
-    if not searched.get("ok") or searched.get("meta", {}).get("skipped"):
+    asked = searched.get("meta") or {}
+    if not searched.get("ok") or asked.get("skipped") or searched.get("blocked", 0) >= asked.get("queries", 0) > 0:
         entry.update(ok=False, error="LinkedIn refused the searches this run")
         health["_linkedin_pages"] = entry
         log("linkedin pages: none read, LinkedIn refused the searches this run")
@@ -467,27 +521,34 @@ def final_checks(job, today, cache):
                  "ns": bool(NO_SPONSOR_RE.search(desc)), "ov": bool(OWN_VISA_RE.search(desc)),
                  "fr": fresh_ok(desc), "tx": text_verdict(job["family"], job["title"], desc),
                  "trk": track_of(job["family"])}  # selling and trade words are judged per list
+        if HERE.marks:
+            facts["mk"] = [mark.flag for mark in HERE.marks if mark.on(job["title"] + "\n" + desc)]
         if job.get("_level"):  # LinkedIn's own seniority label, read from the job page
             facts["lvl"] = job["_level"]
         if job.get("_detail_location"):
             facts["loc"] = job["_detail_location"]
+        if job.get("_detail_posted"):
+            facts["pd"] = str(job["_detail_posted"])
         if job.get("_fresh_detail"):  # only a job page's facts are worth keeping; lists are re-read
             cache[detail_key(job)] = dict(facts, d=str(today), v=FACTS_VERSION)
     else:
         facts["d"] = str(today)
     if facts.get("loc"):
         job["location"] = facts["loc"]
-    if not is_uae(job["location"]):  # only a job page can say so; the list passed the UAE check
-        return "not-uae"
+    if facts.get("pd") and not job.get("posted"):
+        job["posted"] = parse_date(facts["pd"])
+    if not in_country(job["location"]):  # only a job page can say so; the list passed the check
+        return OUTSIDE
     nat, yrs = facts.get("nat"), facts.get("yrs")
     if nationals(job["title"], "") == "only":
         nat = "only"
     if nat == "only":
         return "nationals-only"
     level = facts.get("lvl") or ""
-    if level == "internship" and GRAD_TITLE_RE.search(job["title"]):
+    intern = INTERN_RE.search(job["title"]) or (level == "internship" and not GRAD_TITLE_RE.search(job["title"]))
+    if level == "internship" and (HERE.internships or GRAD_TITLE_RE.search(job["title"])):
         level = ""  # LinkedIn files many graduate programmes under "Internship": the title decides
-    site = "Bayt" if job.get("source_type") == "bayt" else "LinkedIn"
+    site = SITE_NAMES.get(job.get("source_type"), "LinkedIn")
     if level == "internship" or level in ("director", "executive"):
         job["_why"] = "%s lists its seniority level as: %s" % (site, level)
         return "internship" if level == "internship" else "senior"
@@ -499,10 +560,11 @@ def final_checks(job, today, cache):
     too_many = years_too_many(job["family"], yrs, named_employer(job, known()))
     if too_many:
         return too_many
-    if facts.get("ns"):
+    if facts.get("ns") and HERE.visa:
         return "no-sponsorship"
-    # a verdict cached for the other list is not today's, except the gender one, which both lists share
-    if facts.get("tx") and (facts["tx"] == GENDER or facts.get("trk", track_of(job["family"])) == track_of(job["family"])):
+    # a verdict cached for the other list is not today's, except the ones both lists share
+    if facts.get("tx") and (facts["tx"] in SHARED_VERDICTS
+                            or facts.get("trk", track_of(job["family"])) == track_of(job["family"])):
         return facts["tx"]
     posted = job.get("posted")
     age = (today - posted).days if posted else None
@@ -513,8 +575,11 @@ def final_checks(job, today, cache):
         flags.append("agency")
     if nat == "preferred":
         flags.append("nationals_preferred")
-    if facts.get("ov"):
+    if facts.get("ov") and HERE.visa:
         flags.append("own_visa_preferred")
+    if intern:  # kept only where internships are (HERE.internships): the row says what it is
+        flags.append("internship")
+    flags += facts.get("mk") or []
     # what tells a junior-friendly role from one that only leaves the experience out
     if newcomer_years(yrs, facts.get("top")) or facts.get("fr") or level == "entry level":
         flags.append("entry_level")
@@ -594,10 +659,10 @@ def merge_pc(records, seen, judged_out, cache, health, today):
     try:
         parts = load_json(PC_FILE, {})
     except (OSError, ValueError) as e:
-        health["pc"] = {"ok": False, "fetched": 0, "error": "data/%s unreadable: %s" % (PC_FILE, str(e)[:120])}
+        health["pc"] = {"ok": False, "fetched": 0, "error": "%s/%s unreadable: %s" % (HERE.data_label, PC_FILE, str(e)[:120])}
         return 0, {}
     if not isinstance(parts, dict):
-        health["pc"] = {"ok": False, "fetched": 0, "error": "data/%s is not a JSON object" % PC_FILE}
+        health["pc"] = {"ok": False, "fetched": 0, "error": "%s/%s is not a JSON object" % (HERE.data_label, PC_FILE)}
         return 0, {}
     by_key, added, covered, today_s = {r["key"]: r for r in records}, 0, {}, str(today)
     # the employer's own copies first (Workday), then the job site's (Bayt)
@@ -703,7 +768,7 @@ def adopt_pc_copy(old, r, today):
 
 
 def query_yield(raw, candidates, accepted, merged, health):
-    """Per search query on a job site: its results, how many were UAE roles in a target lane, how
+    """Per search query on a job site: its results, how many were roles in a target lane, how
     many were kept, and how many of those are new today. A job two queries found counts for both.
     Written into data/health.json (meta.by_query), to tell a query worth its place from one that is not."""
     fit, kept = {id(j) for j in candidates}, {id(j) for j in accepted}
@@ -775,10 +840,10 @@ def run_status(health, streaks, records, today):
     week = {"jobspy": 0, "employer": 0}
     for back in range(1, 7):
         for r in load_json(os.path.join("history", "%s.json" % (today - timedelta(days=back))), []):
-            week["jobspy" if r["source"].startswith("jobspy") else "employer"] += 1
+            week["jobspy" if from_job_site(r) else "employer"] += 1
     for r in records:
         if r["is_new"]:
-            week["jobspy" if r["source"].startswith("jobspy") else "employer"] += 1
+            week["jobspy" if from_job_site(r) else "employer"] += 1
     status = {"sources": len(srcs), "ok": sum(1 for v in srcs.values() if v.get("ok")), "failing": failing,
               "blocked": blocked, "not_run": not_run,
               # a source switched off in the config drops out of the panel after a few days
@@ -840,7 +905,8 @@ def to_record(j):
         "posted": str(j["posted"]) if j.get("posted") else None, "age_days": j.get("age_days"),
         "min_years": j.get("min_years"), "flags": j.get("flags", []), "first_seen": j["first_seen"],
         "last_seen": j["last_seen"], "is_new": j["is_new"], "score": j["score"],
-        "snippet": (j.get("desc") or "")[:280], "apply_url": apply_url(j), "track": track_of(j["family"]),
+        "snippet": "" if j.get("_private_text") else public_text((j.get("desc") or "")[:280]), "apply_url": apply_url(j),
+        "track": track_of(j["family"]),
         # added 13 December 2026, beside the fields above
         "max_years": j.get("max_years"), "named_employer": bool(j.get("named_employer")),
     }
@@ -850,7 +916,7 @@ def apply_url(j):
     """The employer's own posting when a job site named it (Indeed's "apply on company site"),
     for a role whose `url` is the job site's page. Empty otherwise."""
     link = (j.get("url_direct") or "").strip()
-    return link[:600] if link.startswith("http") and link != j["url"] and j["source"].startswith("jobspy") else ""
+    return link[:600] if link.startswith("http") and link != j["url"] and from_job_site(j) else ""
 
 
 FAMILY_LABEL = {
@@ -860,6 +926,8 @@ FAMILY_LABEL = {
     "customer": "Customer service / call centre", "collections": "Collections / AR / AP",
     "operations": "Operations / logistics", "admin": "Admin / coordination",
 }
+if HERE.internships:
+    FAMILY_LABEL["graduate"] = "Graduate programme / internship"
 
 
 def md_escape(text):
@@ -968,30 +1036,46 @@ def linkedin_pages_line(p):
 
 def write_markdown(records, summary, health_rows, status, full):
     now = datetime.now(DUBAI).strftime("%d %b %Y %H:%M")
+    out = "Sales and HR roles, senior and second-level titles, "
+    if not HERE.internships:
+        out += "internships, "
+    if HERE.nationals:
+        out += "nationals-only and "
+    if HERE.language_desc_re:
+        out += "roles that need a language other than English or Arabic, and "
+    others = ["[%s](%s%s)" % (c.label, "../" * len(HERE.folder), "/".join(tuple(c.folder) + ("latest.md",)))
+              for c in COUNTRIES.values() if c.key != HERE.key]
     lines = [
-        "# UAE junior roles: %d open, %d new today" % (summary["total"], summary["new_today"]),
+        "# %s junior roles: %d open, %d new today" % (HERE.label, summary["total"], summary["new_today"]),
+        "",
+        "**Another list:** %s" % ", ".join(others),
         "",
         "Updated %s Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a "
         "posting without a date counts from the day it was first seen, shown as \"seen\"): data and tech "
         "roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, "
-        "IT, graduate programmes), then a wider net (customer service and call centre, operations and "
-        "logistics, admin, collections and accounts). Sales and HR roles, senior "
-        "and second-level titles, internships, nationals-only and frontend/mobile roles are filtered out, and "
+        "IT, graduate programmes%s), then a wider net (customer service and call centre, operations and "
+        "logistics, admin, collections and accounts). %sfrontend/mobile roles are filtered out, and "
         "so are roles asking for %s; in the wider net, roles asking for any years at all (more than one at a "
         "named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a "
         "day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists "
-        "too. A role stays for %d days after it was last seen." % (now, TOO_MANY_YEARS, KEEP_DAYS),
+        "too. A role stays for %d days after it was last seen."
+        % (now, ", internships" if HERE.internships else "", out, TOO_MANY_YEARS, KEEP_DAYS),
         "",
     ] + status_lines(status, full)
     today = today_dubai()
     core = newest_first(r for r in records if r.get("track", "core") == "core")
     wide = newest_first(r for r in records if r.get("track") == "wide")
-    for heading, rows in (("Data, AI, software, IT and graduate programmes", core),
+    for heading, rows in (("Data, AI, software, IT and graduate programmes%s"
+                           % (", internships included" if HERE.internships else ""), core),
                           ("Wider net: customer service, operations, admin, collections", wide)):
         lines += ["## %s (%d, %d new today)" % (heading, len(rows), sum(1 for r in rows if r["is_new"])), "",
                   "| # | New | Role | Employer | City | Lane | Posted | Found on | Notes |",
                   "|---|---|---|---|---|---|---|---|---|"]
-        lines += [table_row(i, r, today) for i, r in enumerate(rows, 1)] + [""]
+        shown, folded = fold(rows)
+        lines += [table_row(i, r, today) for i, r in enumerate(shown, 1)] + [""]
+        if folded:
+            lines += ["Not shown, to keep the table readable (all of them are in latest.json): %s." % "; ".join(
+                "%d more %s roles at %s" % (n, FAMILY_LABEL.get(f, f).lower(), md_escape(e)) for (e, f), n in folded), ""]
     lines += ["## Sources this run", "", "| Source | Status | Jobs fetched |", "|---|---|---|"]
     for sid, h in health_rows:
         status = "ok" if h.get("ok") else ("not found" if h.get("not_found") else "failed")
@@ -1006,6 +1090,18 @@ def write_markdown(records, summary, health_rows, status, full):
         fh.write("\n".join(lines) + "\n")
 
 
+def fold(rows):
+    """(the rows to show, [((employer, lane), how many more)]): at most HERE.fold of one lane at one employer, the
+    first ones in the list's order."""
+    seen, shown = {}, []
+    for r in rows:
+        k = (r["employer"], r["family"])
+        seen[k] = seen.get(k, 0) + 1
+        if not HERE.fold or seen[k] <= HERE.fold:
+            shown.append(r)
+    return shown, [(k, n - HERE.fold) for k, n in seen.items() if HERE.fold and n > HERE.fold]
+
+
 def table_row(i, r, today):
     """One role as a row of latest.md; Notes says what the posting itself gave away."""
     notes = []
@@ -1015,6 +1111,9 @@ def table_row(i, r, today):
         notes.append("prefers own visa")
     if "agency" in r["flags"]:
         notes.append("agency or unnamed employer")
+    if "internship" in r["flags"]:
+        notes.append("internship")
+    notes += [mark.note for mark in HERE.marks if mark.flag in r["flags"]]
     if r.get("min_years") is not None:
         notes.append("asks %d yr%s" % (r["min_years"], "" if r["min_years"] == 1 else "s"))
     if "entry_level" in r["flags"] and (r.get("min_years") is None or r["min_years"] > 1):
@@ -1022,7 +1121,8 @@ def table_row(i, r, today):
     if "unverified" in r["flags"]:
         notes.append("description not read")
     if "mid_senior" in r["flags"]:
-        notes.append("Bayt says mid career" if r.get("source_type") == "bayt" else "LinkedIn says mid-senior")
+        notes.append({"bayt": "Bayt says mid career", "wuzzuf": "Wuzzuf says experienced"}.get(
+            r.get("source_type"), "LinkedIn says mid-senior"))
     if r.get("apply_url"):
         notes.append("[employer site](%s)" % md_url(r["apply_url"]))
     unseen = (today - datetime.strptime(r["last_seen"], "%Y-%m-%d").date()).days
@@ -1055,11 +1155,13 @@ def main():
     for j in raw:
         family, cv_or_reason, level = prefilter(j)
         if family is None:
-            if cv_or_reason != "not-uae":
+            if cv_or_reason != OUTSIDE:
                 rejected.append({"title": j.get("title"), "employer": j.get("employer"),
                                  "source": j.get("source"), "reason": cv_or_reason, "url": j.get("url")})
             continue
         j.update(family=family, cv=cv_or_reason, seniority=level, key=job_key(j["employer"], j["title"]))
+        if j["source_type"] in PRIVATE_TEXT:
+            j["_private_text"] = True
         candidates.append(j)
 
     fetch_details(http, candidates, cache, health)
@@ -1077,7 +1179,8 @@ def main():
                  "url": j.get("url")}
         if reason in DESC_REASONS:
             facts = cached_facts(cache, j) or {}
-            entry["why"] = evidence(j["title"], j.get("desc"), reason) or facts.get("w", "")
+            words = "" if j.get("_private_text") else public_text(evidence(j["title"], j.get("desc"), reason))
+            entry["why"] = words or facts.get("w", "")
             if entry["why"] and facts and j.get("_fresh_detail"):
                 facts["w"] = entry["why"]  # kept with the page's facts, for the runs that use the cache
             if described_now(j, cache):
@@ -1119,7 +1222,8 @@ def main():
             m["posted"] = j["posted"]
         if not (m.get("desc") or "").strip() and (j.get("desc") or "").strip():
             # the snippet and facts of the one with words
-            m.update(desc=j["desc"], min_years=j.get("min_years"), max_years=j.get("max_years"))
+            m.update(desc=j["desc"], min_years=j.get("min_years"), max_years=j.get("max_years"),
+                     _private_text=j.get("_private_text"))
         m["flags"] = m.get("flags", []) + [f for f in j.get("flags", []) if f not in m.get("flags", [])]
         if j.get("url_direct") and not m.get("url_direct"):
             m["url_direct"] = j["url_direct"]
@@ -1184,14 +1288,14 @@ def main():
         summary["rejected"][x["reason"]] = summary["rejected"].get(x["reason"], 0) + 1
     streaks = update_streaks(health, today)
     summary["status"] = run_status(health, streaks, records, today)
-    summary["status"]["job_sites"] = [SITE_NAMES.get(s, s) for s in (search.get("jobspy") or {})]
+    summary["status"]["job_sites"] = [SITE_NAMES.get(s, s) for s in list(search.get("jobspy") or {}) + list(boards_on(search))]
 
     generated = {"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                  "dubai": datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M"), "full_run": full}
     # when the job sites were last searched: engine/when.py reads it to pick the next full run. Data
     # written before this field existed counts its last run of any kind, so no day is searched twice.
     before = last.get("generated") or {}
-    generated["last_full"] = generated["dubai"] if full else (before.get("last_full") or before.get("dubai"))
+    generated["last_full"] = generated["dubai"] if full else before.get("last_full", before.get("dubai"))
     save_json("latest.json", {"generated": generated, "summary": summary, "jobs": records})
     if full:
         save_json("direct_links.json", direct_links(candidates, today))

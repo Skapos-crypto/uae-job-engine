@@ -1,0 +1,36 @@
+# Egypt's job-site searches, once a day (the full run). The limit is 30 a day for BOTH countries together: the
+# UAE uses 26 (config/search.yaml), these are the other 4. tests/test_egypt.py adds the two files up.
+#
+# Indeed in Egypt is a small market that obeys OR and quotes strictly, so three long texts find what twenty short
+# searches would (24 December 2026: 143 postings in three days, 38 of them good, 37 of those by these three). Its
+# data roles are few, so the fourth search is LinkedIn's. name is what health.json calls a search (by_query).
+jobspy:
+  indeed:
+    - name: data, software and BI
+      q: '(analyst OR "data engineer" OR "data scientist" OR "data science" OR "business intelligence" OR "power bi" OR python OR sql OR "machine learning" OR "ai engineer" OR developer OR "software engineer" OR backend OR "full stack" OR devops OR odoo)'
+    - name: internships, graduates, juniors and IT
+      q: '(intern OR internship OR trainee OR junior OR "fresh graduate" OR "graduate program" OR "graduate programme" OR "it support" OR "it specialist" OR "help desk" OR "technical support" OR "system administrator" OR "product owner")'
+    - name: customer service, operations and admin
+      q: '("customer service" OR "customer care" OR "customer support" OR "call center" OR "data entry" OR "back office" OR "admin assistant" OR "order management" OR "logistics coordinator" OR "collection agent" OR "accounts payable" OR reservations)'
+  linkedin:
+    # whether LinkedIn's public search understands OR is not known yet: if by_query shows no result, use: data analyst
+    - name: data and AI
+      q: '"data analyst" OR "data engineer" OR "data scientist" OR "business intelligence" OR "power bi" OR "machine learning" OR "ai engineer"'
+      results_wanted: 50
+      hours_old: 48
+
+# New LinkedIn roles whose page is opened for its description, as in config/search.yaml: at most this many a day.
+linkedin_pages: 10
+
+# Job boards with a reader of their own (engine/job_boards.py), read once a day on the full run. Only a title, an
+# employer, a place, a date and a link are written to data/, never the posting's text.
+job_boards:
+  egyincs: true     # internships and graduate programmes picked by editors, 2 requests a day
+  # Wuzzuf, Egypt's largest board, about 9 requests a day: robots.txt allows its listing and nothing in its terms is
+  # about robots, but they forbid republishing its material, and this repository is public. The owner decides.
+  wuzzuf: false
+  # freehire.me, an open aggregator of employers' own systems: free for personal, non-commercial use. The owner decides.
+  freehire: false
+
+# Bayt refuses both GitHub's servers and the owner's PC (config/search.yaml says since when).
+pc_bayt: []

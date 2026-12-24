@@ -1,0 +1,341 @@
+# Egypt: employers' own job systems and boards, read directly. The kinds of system and how to add one are in
+# config/employers.yaml and the README. Found on 24 December 2026 from the employers' own careers pages and links;
+# every entry answered with jobs in Egypt that day, and robots.txt allows what is read.
+
+oracle:
+  - {name: ADES, sector: energy, host: epgv.fa.em3.oraclecloud.com, sites: ["CX_2001"], location_id: "300000000392633"}
+  - {name: Beltone Holding, sector: financial services, host: fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"]}
+  - {name: Chubb, sector: insurance, host: fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_2001"], location_id: "300000000467083"}
+  - {name: Emaar Misr, sector: real estate, host: fa-ewtd-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_7001"]}
+  - {name: Emerson, sector: industry, host: hdjq.fa.us2.oraclecloud.com, sites: ["CX_1"], location_id: "300000000228666"}
+  - {name: Fortinet, sector: cybersecurity, host: edel.fa.us2.oraclecloud.com, sites: ["CX_2001", "CX_1001"], location_id: "300000000361364"}
+  - {name: Hilton, sector: hospitality, host: efet.fa.us2.oraclecloud.com, sites: ["CX_1009"], location_id: "300000000228666"}
+  - {name: Honeywell, sector: industry, host: ibqbjb.fa.ocs.oraclecloud.com, sites: ["CX_1"], location_id: "300000000469365"}
+  - {name: IHG, sector: hospitality, host: fa-evax-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1001"], location_id: "300000000431766"}
+  - {name: Marriott International, sector: hospitality, host: ejwl.fa.us2.oraclecloud.com, sites: ["CX"], location_id: "300000000295653"}
+  - {name: Mashreq, sector: banking, host: hcld.fa.em2.oraclecloud.com, sites: ["CX_1"], location_id: "300000000281972"}
+  - {name: NOV, sector: energy, host: egay.fa.us6.oraclecloud.com, sites: ["CX_4001"], location_id: "300000000228666"}
+  - {name: Network International, sector: payments, host: fa-euqk-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"], location_id: "300000000446375"}
+  - {name: Nokia, sector: telecom, host: fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"], location_id: "300000000471625"}
+  - {name: Oracle, sector: big tech, host: eeho.fa.us2.oraclecloud.com, sites: ["CX_45001"], location_id: "300000000106827"}
+  - {name: Orascom Construction, sector: construction, host: fa-esco-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"]}
+  - {name: REDCON, sector: construction, host: eiej.fa.em2.oraclecloud.com, sites: ["CX_8001", "CX_10001", "CX_11001"]}
+  - {name: Raya Holding, sector: diversified, host: fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"]}
+  - {name: Save the Children, sector: NGO, host: hcri.fa.em2.oraclecloud.com, sites: ["CX_1"], location_id: "300000000345022"}
+  - {name: Travelport, sector: travel tech, host: ejzg.fa.us6.oraclecloud.com, sites: ["CX_1"], location_id: "300000000295653"}
+  - {name: UNDP, sector: UN, host: estm.fa.em2.oraclecloud.com, sites: ["CX_1"], location_id: "300000000440557"}
+  - {name: UN Women, sector: UN, host: estm.fa.em2.oraclecloud.com, sites: ["CX_1001"], location_id: "300000000440557"}
+  - {name: Weatherford, sector: energy, host: fa-exmi-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"], location_id: "300000000465229"}
+  - {name: eClerx, sector: business services, host: fa-ewji-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"], location_id: "300000000467083"}
+
+# Phenom sites asked for one country (portals.phenom_country); country is spelled as the site spells it
+phenom_country:
+  - {name: Orange, base: "https://orange.jobs/gb/en", country: EGYPT}
+  - {name: Allianz, base: "https://careers.allianz.com/global/en", country: Egypt}
+  - {name: Majid Al Futtaim, base: "https://careers.majidalfuttaim.com/global/en", country: Egypt}
+  - {name: DHL, base: "https://careers.dhl.com/global/en", country: Egypt}
+  - {name: "Procter & Gamble", base: "https://www.pgcareers.com/global/en", country: Egypt}
+  - {name: Givaudan, base: "https://careers.givaudan.com/global/en", country: Egypt}
+  - {name: Kerry, base: "https://jobs.kerry.com/gb/en", country: Egypt}
+  - {name: BCG, base: "https://careers.bcg.com/global/en", country: Egypt}
+  - {name: Signify, base: "https://www.careers.signify.com/global/en", country: Egypt}
+  - {name: Siemens Healthineers, base: "https://careers.siemens-healthineers.com/global/en", country: Egypt}
+  - {name: GSK, base: "https://jobs.gsk.com/gb/en", country: Egypt}
+  - {name: HPE, base: "https://careers.hpe.com/us/en", country: Egypt}
+  - {name: Cisco, base: "https://careers.cisco.com/global/en", country: Egypt}
+  - {name: GE HealthCare, base: "https://careers.gehealthcare.com/global/en", country: Egypt}
+  - {name: ABB, base: "https://careers.abb/global/en", country: Egypt}
+  - {name: "Kuehne+Nagel", base: "https://jobs.kuehne-nagel.com/global/en", country: Egypt}
+
+successfactors:
+  - {name: EY, base: "https://careers.ey.com/ey"}
+  - {name: PwC Middle East, base: "https://careers.pwc.com"}
+  - {name: Alstom, base: "https://jobsearch.alstom.com"}
+  - {name: Capgemini, base: "https://careers.capgemini.com"}
+  - {name: JTI, base: "https://jobs.jti.com"}
+  - {name: Nestle, base: "https://jobdetails.nestle.com"}
+  - {name: Foundever, base: "https://jobs.foundever.com"}
+  - {name: Al-Futtaim, base: "https://www.afuturewithus.com"}
+
+eightfold:
+  - {name: Vodafone, sector: telecom, base: "https://jobs.vodafone.com", domain: vodafone.com}
+  - {name: HSBC, sector: banking, base: "https://portal.careers.hsbc.com", domain: hsbc.com, api: apply}
+  - {name: Kraft Heinz, sector: consumer goods, base: "https://jobs.kraftheinz.com", domain: kraftheinz.com}
+  - {name: Ericsson, sector: telecom equipment, base: "https://jobs.ericsson.com", domain: ericsson.com}
+  - {name: Microsoft, sector: big tech, base: "https://apply.careers.microsoft.com", domain: microsoft.com}
+  - {name: Eaton, sector: industry, base: "https://eaton.eightfold.ai", domain: eaton.com}
+
+avature_folders:
+  - {name: Siemens, sector: industry and software, base: "https://jobs.siemens.com/en_US/externaljobs"}
+
+# IBM's own careers search. Its job pages answer automated readers with a challenge: linked to, never fetched.
+ibm: {name: IBM, sector: big tech}
+
+# Amazon's own job search, filtered to the country
+amazon: true
+
+# Taleo career sections. country: for employers of one country, whose places leave it out
+taleo:
+  - {name: CIB, sector: banking, host: cibeg.taleo.net, section: cib_ex, portal: "8105020225", country: Egypt}
+  - {name: GB Corp, sector: automotive, host: ghabbour.taleo.net, section: white_collar_external, portal: "8516756061", country: Egypt}
+  - {name: Elsewedy Electric, sector: industry, host: aa010.taleo.net, section: swd_external, portal: "8116760768", assume_location: Egypt}
+  - {name: National Bank of Egypt, sector: banking, host: nbe.taleo.net, section: ex, portal: "101430233", country: Egypt}
+  - {name: Credit Agricole Egypt, sector: banking, host: caegypt.taleo.net, section: ex, portal: "101430233", country: Egypt}
+  - {name: "e& Egypt", sector: telecom, host: etisalatmisr.taleo.net, section: ex, portal: "101430233", country: Egypt}
+
+# Recruitera, the hiring system of Wuzzuf's makers
+recruitera:
+  - {name: Hassan Allam Holding, sector: construction, site: hassanallamholding, country: Egypt}
+  - {name: Elsewedy Engineering Industries, sector: industry, site: elsewedyengineeringindustriessei, country: Egypt}
+  - {name: Arab African International Bank, sector: banking, site: arabafricaninternationalbank, country: Egypt}
+  - {name: Paymob, sector: fintech, site: paymob, country: Egypt}
+  - {name: Cartona, sector: tech, site: cartona, country: Egypt}
+  - {name: Spinneys Egypt, sector: retail, site: spinneys, country: Egypt}
+  - {name: Seoudi Supermarket, sector: retail, site: seoudisupermarket, country: Egypt}
+  - {name: Fort Capital Group, sector: agriculture, site: fcg, country: Egypt}
+  - {name: Prometeon, sector: industry, site: prometeon, country: Egypt}
+  - {name: Eden Facility Management, sector: facility management, site: edenfacilitymanagement, country: Egypt}
+
+# Outsourcing firms and technology houses with a career site of their own kind
+concentrix:
+  - {name: Concentrix, sector: outsourcing, base: "https://jobs.concentrix.com", crawl_delay: 10}
+shazamme:
+  - {name: Sutherland, sector: outsourcing, base: "https://www.jobs.sutherlandglobal.com", site_id: 76755cce, country: Egypt}
+talentbrew:
+  - {name: TTEC, sector: outsourcing, base: "https://www.ttecjobs.com/en", org: "44028"}
+  - {name: Synopsys, sector: chip design software, base: "https://careers.synopsys.com", org: "44408"}
+  - {name: Citi, sector: banking, base: "https://jobs.citi.com", org: "287"}
+talentera:
+  - {name: Giza Systems, sector: IT services, base: "https://www.pulse-careers.com", country: egypt}
+luxoft:
+  - {name: DXC Luxoft, sector: software, base: "https://career.luxoft.com", country: Egypt}
+
+# Workday refuses GitHub's servers (a few requests a run find out whether it still does), so these are read from the
+# owner's PC (tools/workday_from_pc.py), one request every 2 seconds.
+workday:
+  - {name: DXC Technology, tenant: dxctechnology, wd: wd1, site: DXCJobs}
+  - {name: PwC graduates, tenant: pwc, wd: wd3, site: Global_Campus_Careers}
+  - {name: PwC, tenant: pwc, wd: wd3, site: Global_Experienced_Careers}
+  - {name: Visa, tenant: visa, wd: wd5, site: Visa}
+  - {name: Visa early careers, tenant: visa, wd: wd5, site: Visa_Early_Careers}
+  - {name: NCR Atleos, tenant: ncratleos, wd: wd1, site: ext_non_usalteos}
+  - {name: NCR Atleos internships, tenant: ncratleos, wd: wd1, site: ext_intern_EMEA}
+  - {name: Valeo, tenant: valeo, wd: wd3, site: valeo_jobs}
+  - {name: Air Liquide, tenant: airliquidehr, wd: wd3, site: AirLiquideExternalCareer}
+  - {name: Coca-Cola, tenant: coke, wd: wd1, site: coca-cola-careers}
+  - {name: InteLogix, tenant: intelogix, wd: wd108, site: External}
+  - {name: Bupa, tenant: bupa, wd: wd3, site: EXT_CAREER}
+  - {name: Pfizer, tenant: pfizer, wd: wd1, site: PfizerCareers}
+  - {name: Samsung Electronics, tenant: sec, wd: wd3, site: Samsung_Careers}
+  - {name: Solenis, tenant: solenis, wd: wd1, site: Solenis}
+  - {name: TaskUs, tenant: taskus, wd: wd1, site: Careers}
+  - {name: Accenture, tenant: accenture, wd: wd103, site: AccentureCareers}
+  - {name: Unilever early careers, tenant: unilever, wd: wd3, site: Unilever_Early_Careers}
+  - {name: Mastercard, tenant: mastercard, wd: wd1, site: CorporateCareers}
+  - {name: GE Vernova, tenant: gevernova, wd: wd5, site: Vernova_ExternalSite}
+
+# Startup and small-business boards (sources.BOARD_FETCHERS, portals.BOARDS)
+boards:
+  - {ats: pinpoint, token: tabby, name: Tabby}
+  - {ats: greenhouse, token: tamara, name: Tamara}
+  - {ats: teamtailor, token: propertyfinder, name: Property Finder}
+  - {ats: lever, token: Yassir, name: Yassir}
+  - {ats: ashby, token: easygenerator, name: Easygenerator}
+  - {ats: teamtailor, token: mumzworld, name: mumzworld}
+  - {ats: ashby, token: thndr, name: Thndr}
+  - {ats: ashby, token: chatbase, name: Chatbase}
+  - {ats: lever, token: Bosta, name: Bosta}
+  - {ats: lever, token: klivvr, name: Klivvr}
+  - {ats: ashby, token: scale army careers, name: Scale Army}
+  - {ats: ashby, token: hirehangar, name: Hire Hangar}
+  - {ats: ashby, token: SearchApi, name: SearchApi}
+  - {ats: lever, token: tsmg, name: TSMG}
+  - {ats: lever, token: farfetch, name: Farfetch}
+  - {ats: lever, token: weloglobal, name: Welo Global}
+  - {ats: greenhouse, token: momentumegypt, name: Momentum Solutions Egypt}
+  - {ats: workable, token: cequens, name: CEQUENS}
+  - {ats: lever, token: strategicgears, name: Strategic Gears}
+  - {ats: teamtailor, token: koinz, name: Koinz}
+  - {ats: workable, token: dopay-8, name: Dopay}
+  - {ats: ashby, token: lilt-production, name: LILT}
+  - {ats: workable, token: orascom-development, name: Orascom Development Egypt}
+  - {ats: workable, token: bluecloud-technologies, name: BlueCloud Technologies}
+  - {ats: workable, token: on-hire-1, name: On-Hire}
+  - {ats: workable, token: sumerge-1, name: Sumerge}
+  - {ats: workable, token: nasoft-eg, name: Nasoft.eg}
+  - {ats: workable, token: invygo, name: invygo}
+  - {ats: workable, token: infomineo, name: Infomineo}
+  - {ats: workable, token: mrsool-3, name: Mrsool}
+  - {ats: workable, token: zaintech, name: ZainTECH}
+  - {ats: workable, token: arpu-telecommunication-services, name: Arpu Telecommunication Services}
+  - {ats: workable, token: 99brightminds, name: 99brightminds}
+  - {ats: workable, token: petroapp, name: PetroApp}
+  - {ats: workable, token: lamdax, name: Lamdax}
+  - {ats: workable, token: optasia, name: Optasia}
+  - {ats: workable, token: ssc-hr, name: SSC HR Solutions}
+  - {ats: workable, token: eva-pharma, name: Eva Pharma}
+  - {ats: workable, token: linah-group, name: Linah Group}
+  - {ats: workable, token: dsquares-loyalty-dmcc, name: Dsquares}
+  - {ats: workable, token: envisiones, name: Envision Employment Solutions}
+  - {ats: workable, token: dubizzlemena, name: Dubizzle MENA}
+  - {ats: workable, token: platinum-list, name: Platinumlist}
+  - {ats: workable, token: crossbordertalents, name: Cross Border Talents}
+  - {ats: workable, token: limitless-care-3, name: Limitless Care}
+  - {ats: workable, token: foodics, name: Foodics}
+  - {ats: workable, token: mylo-btech, name: mylo}
+  - {ats: workable, token: arcsen, name: Arcsen}
+  - {ats: workable, token: advansys-esc-1, name: Advansys}
+  - {ats: workable, token: blackstone-eit-2, name: BlackStone eIT}
+  - {ats: teamtailor, token: axisapp, name: axisapp}
+  - {ats: workable, token: nawy-real-estate, name: Nawy}
+  - {ats: teamtailor, token: careers.wego.com, name: Wego}
+  - {ats: teamtailor, token: jobs.qureos.com, name: Qureos}
+  - {ats: teamtailor, token: careers.trella.app, name: Trella}
+  - {ats: teamtailor, token: jobs.jadeer.ai, name: Jadeer}
+  - {ats: breezy, token: digisay, name: DigiSay}
+  - {ats: breezy, token: manara, name: Manara}
+  - {ats: breezy, token: takwene, name: Takwene}
+  - {ats: breezy, token: respond-io, name: Respond.io}
+  - {ats: recruitee, token: siwaresystems, name: Si-Ware Systems}
+  - {ats: recruitee, token: sahl, name: Sahl}
+  - {ats: recruitee, token: allshoretalent, name: Allshore Talent}
+  - {ats: jazzhr, token: nagwa, name: Nagwa}
+  - {ats: jazzhr, token: paxerahealth, name: PaxeraHealth}
+  - {ats: manatal, token: taqa-arabia, name: TAQA Arabia, assume_location: Egypt}
+  - {ats: manatal, token: nexttec-technology-outsourcing-2, name: Nexttec Technology Outsourcing, assume_location: Egypt}
+  - {ats: manatal, token: f-g, name: "F&G", assume_location: Egypt}
+  - {ats: manatal, token: nokhc, name: NOKHC, assume_location: Egypt}
+  - {ats: manatal, token: tamem, name: Tamem, assume_location: Egypt}
+  - {ats: manatal, token: premier-service-recruitment, name: Premier Service Recruitment, assume_location: Egypt}
+  - {ats: manatal, token: grifols-egypt-for-plasma-derivatives, name: Grifols Egypt, assume_location: Egypt}
+  - {ats: manatal, token: rayacx, name: Raya CX, assume_location: Egypt}
+  - {ats: zohorecruit, token: qnb, name: QNB Egypt}
+  - {ats: zohorecruit, token: migrationit, name: MigrationIT}
+  - {ats: zohorecruit, token: centrocdx, name: Centro}
+  - {ats: zohorecruit, token: fawrymicrofinance, name: FawryMicrofinance}
+  - {ats: zohorecruit, token: tawzef, name: Tawzef for Recruitment}
+  - {ats: zohorecruit, token: amanleek, name: Amanleek}
+  - {ats: zohorecruit, token: scaliance, name: Scaliance}
+  - {ats: zohorecruit, token: nowpay, name: NowPay}
+  - {ats: zohorecruit, token: naqla, name: Naqla}
+  - {ats: zohorecruit, token: connectalents, name: connectalents}
+  - {ats: zohorecruit, token: alahlymomkn, name: Al Ahly Momkn}
+  - {ats: zohorecruit, token: zohomea.zohorecruit.in, name: Zoho MEA}
+  - {ats: zohorecruit, token: bevatel.zohorecruit.sa, name: Bevatel}
+  - {ats: zohorecruit, token: smgeac, name: SMG Engineering Automotive Company}
+  - {ats: zohorecruit, token: qutip, name: quTIP}
+  - {ats: bamboohr, token: instabug, name: Instabug}
+
+# Large employers in Egypt whose own system is not read above. A wider-net role posted on a job site under one of
+# these names counts as a named employer's: it may ask for one year of experience and is listed first within a day.
+known_employers:
+  - "Vodafone"
+  - "VOIS"
+  - "Orange"
+  - "e& Egypt"
+  - "WE"
+  - "Telecom Egypt"
+  - "CIB"
+  - "National Bank of Egypt"
+  - "Banque Misr"
+  - "QNB"
+  - "Arab African International Bank"
+  - "HSBC"
+  - "ALEXBANK"
+  - "Banque du Caire"
+  - "Credit Agricole Egypt"
+  - "FABMISR"
+  - "ADIB"
+  - "Emirates NBD"
+  - "EG Bank"
+  - "EGBank"
+  - "Mashreq"
+  - "Citi"
+  - "Fawry"
+  - "Paymob"
+  - "MNT-Halan"
+  - "valU"
+  - "e-finance"
+  - "Concentrix"
+  - "Teleperformance"
+  - "TP"
+  - "Sutherland"
+  - "IntouchCX"
+  - "Foundever"
+  - "TTEC"
+  - "TaskUs"
+  - "Konecta"
+  - "Xceed"
+  - "Raya"
+  - "Etisalat CX Solutions"
+  - "Allianz"
+  - "AXA"
+  - "MetLife"
+  - "Bupa"
+  - "EFG Holding"
+  - "Beltone"
+  - "Elsewedy Electric"
+  - "Orascom Construction"
+  - "Orascom Development Egypt"
+  - "Hassan Allam Holding"
+  - "Mansour Group"
+  - "GB Corp"
+  - "Talaat Moustafa Group"
+  - "Emaar Misr"
+  - "Juhayna"
+  - "Edita"
+  - "Nestle"
+  - "Unilever"
+  - "Procter & Gamble"
+  - "PepsiCo"
+  - "Coca-Cola HBC"
+  - "L'Oréal"
+  - "Henkel"
+  - "Mondelez"
+  - "Majid Al Futtaim"
+  - "Carrefour"
+  - "Amazon"
+  - "Noon"
+  - "Jumia"
+  - "talabat"
+  - "Breadfast"
+  - "Careem"
+  - "Uber"
+  - "Microsoft"
+  - "IBM"
+  - "Oracle"
+  - "SAP"
+  - "Dell"
+  - "Cisco"
+  - "Huawei"
+  - "Siemens"
+  - "Schneider Electric"
+  - "Valeo"
+  - "Honeywell"
+  - "ALSTOM"
+  - "PwC"
+  - "Deloitte"
+  - "EY"
+  - "KPMG"
+  - "Accenture"
+  - "Capgemini"
+  - "DXC Technology"
+  - "EgyptAir"
+  - "DHL"
+  - "Aramex"
+  - "Maersk"
+  - "DP World"
+  - "Hilton"
+  - "Marriott International"
+  - "Accor"
+  - "IHG"
+  - "United Nations"
+  - "Save the Children"
+
+# Checked on 24 December 2026 and not read:
+#   SmartRecruiters (Accor, Delivery Hero, Hilton brands)   api.smartrecruiters.com robots.txt disallows all crawlers
+#   L'Oreal, Henkel      careers.loreal.com disallows its job search; henkel.csod.com needs a session token
+#   Transcom, TELUS Digital   a bot check, and 403
+#   Four Seasons, Fugro      Workday, robots.txt disallows their job sites
+#   Forasna, Tanqeeb, Dubizzle Egypt   refuse a plain client; Jobzella, Akhtaboot: robots.txt; DrJobs, OpenSooq, Qureos: their terms
+# (the Indeed and LinkedIn searches still pick up many of these employers' postings)
