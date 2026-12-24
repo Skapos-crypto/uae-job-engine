@@ -195,6 +195,8 @@ def filters():
 
     # one job, one key, whatever the city is called
     assert job_key("Teleperformance Egypt", "Customer Service Agent - Cairo") == job_key("TP", "Customer Service Agent")
+    assert job_key("PwC graduates", "ETIC, Cloud Engineering Intern") == job_key("PwC", "ETIC, Cloud Engineering Intern - Cairo")
+    assert job_key("Amazon (Souq.com for E-Commerce LLC)", "Data Analyst") == job_key("Amazon.com", "Data Analyst")
     assert job_key("VOIS", "Data Analyst") == job_key("Vodafone Egypt", "Data Analyst (New Cairo)")
     print("%d Egypt filter cases pass" % (len(KEEP) + len(DROP) + len(PLACES) + 67))
 

@@ -1075,7 +1075,7 @@ def write_markdown(records, summary, health_rows, status, full):
         lines += [table_row(i, r, today) for i, r in enumerate(shown, 1)] + [""]
         if folded:
             lines += ["Not shown, to keep the table readable (all of them are in latest.json): %s." % "; ".join(
-                "%d more %s roles at %s" % (n, FAMILY_LABEL.get(f, f).lower(), md_escape(e)) for (e, f), n in folded), ""]
+                "%d more at %s (%s)" % (n, md_escape(e), FAMILY_LABEL.get(f, f)) for (e, f), n in folded), ""]
     lines += ["## Sources this run", "", "| Source | Status | Jobs fetched |", "|---|---|---|"]
     for sid, h in health_rows:
         status = "ok" if h.get("ok") else ("not found" if h.get("not_found") else "failed")

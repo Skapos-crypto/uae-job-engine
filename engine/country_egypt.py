@@ -144,6 +144,10 @@ COUNTRY = Country(
                        **{"سنة": 1, "سنه": 1, "عام": 1, "سنتين": 2, "سنتان": 2, "عامين": 2}),
     local_experience_re=re.compile(r"experience|خبر[ةه]", re.I),
     aliases={
+        # one employer read from two career sites (config/egypt/employers.yaml): the job sites know one name
+        "pwc graduates": "pwc", "pwc middle east": "pwc", "visa early careers": "visa", "ncr atleos internships": "ncr atleos",
+        "unilever early careers": "unilever", "dxc luxoft": "dxc",
+        "vodafone egypt telecommunications": "vodafone", "sutherland global": "sutherland", "nestle egypt": "nestle",
         "teleperformance": "tp", "teleperformance egypt": "tp", "tp egypt": "tp",
         "vodafone egypt": "vodafone", "vodafone intelligent solutions": "vodafone", "vois": "vodafone", "_vois": "vodafone",
         "etisalat egypt": "e&", "etisalat misr": "e&", "e& egypt": "e&", "etisalat by e& egypt": "e&",
