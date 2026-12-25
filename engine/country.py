@@ -41,6 +41,7 @@ class Country:
     visa = True               # False: no visa or sponsorship rules (nobody needs one to work there)
     remote = False            # True: the wider net keeps remote roles (no work visa hangs on an office)
     trust_own_sites = False   # True: a title that names another country is believed only on a job site
+    newest_repost = False     # True: of an employer's several ads for one job, the newest gives the row its link and date
     text_search_pages = 25    # Workday, where an employer offers no location filter for the country: the pages of a
     #                           text search read instead (0 = not even one when its country filter lacks the country)
     # words added to the engine's patterns; each is a regex tail ("|word|word") or empty
@@ -50,11 +51,12 @@ class Country:
     female_words = any_gender_words = female_stated = ""
     female_not_asked = ""     # words that make a mention of women a benefit, not a condition
     partner_desk = False      # True: "Partner Care Advisor" is a service desk, not a firm's partner
-    fresh_words = ""
+    fresh_words = junior_words = ""
     agencies = reposters = ""
     aliases = {}              # employer spellings that are one employer
     qualifiers = frozenset()  # words job sites add to an employer's name
     # patterns of its own, or None
+    student_re = None         # placements whose titles do not say "intern" ("Summer Training"), where internships are kept
     language_title_re = None  # a title that asks for another language without saying "speaker"
     language_choice_re = None  # ... unless English or Arabic is offered as the other choice
     language_desc_re = None   # a description that requires one
@@ -63,6 +65,9 @@ class Country:
     local_years_re = None     # years written in words or in the country's language: (number)(top of a range)
     local_numbers = {}        # what its words count ("five": 5, "سنتين": 2)
     local_experience_re = None  # the word near it that says the years are experience
+    # what a description says that makes its title another job: (track or None for both, rejection reason, pattern,
+    # how many of its first characters are read)
+    desc_drops = ()
     marks = ()
     fold = 0                  # latest.md shows at most this many roles of one lane at one employer (0 = all of them)
 
@@ -79,6 +84,7 @@ class Country:
         cached from it (engine.util.FACTS_VERSION), so that changing one reads those pages again."""
         parts = [rx.pattern for rx in (self.language_desc_re, self.language_plus_re, self.local_years_re,
                                        self.local_experience_re) if rx] + [self.female_not_asked, str(sorted(self.local_numbers.items()))]
+        parts += ["%s %s %s %d" % (track, reason, rx.pattern, reach) for track, reason, rx, reach in self.desc_drops]
         parts += ["%s %s %s" % (m.flag, m.pattern.pattern, m.unless.pattern if m.unless else "") for m in self.marks]
         return "\n".join([self.key] + parts)
 

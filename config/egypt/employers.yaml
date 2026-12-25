@@ -1,11 +1,13 @@
 # Egypt: employers' own job systems and boards, read directly. The kinds of system and how to add one are in
-# config/employers.yaml and the README. Found on 24 December 2026 from the employers' own careers pages and links;
-# every entry answered with jobs in Egypt that day, and robots.txt allows what is read.
+# config/employers.yaml and the README. Found on 24 and 25 December 2026 from the employers' own careers pages and links;
+# every entry answered that day, nearly all with jobs in Egypt, and robots.txt allows what is read.
 
 oracle:
   - {name: ADES, sector: energy, host: epgv.fa.em3.oraclecloud.com, sites: ["CX_2001"], location_id: "300000000392633"}
   - {name: Beltone Holding, sector: financial services, host: fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_1"]}
   - {name: Chubb, sector: insurance, host: fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_2001"], location_id: "300000000467083"}
+  # none in Egypt that day; its Cairo centre has hired interns every year
+  - {name: Dell, sector: big tech, host: enterpriseplatform.dell.com, sites: ["CX_1001"]}
   - {name: Emaar Misr, sector: real estate, host: fa-ewtd-saasfaprod1.fa.ocs.oraclecloud.com, sites: ["CX_7001"]}
   - {name: Emerson, sector: industry, host: hdjq.fa.us2.oraclecloud.com, sites: ["CX_1"], location_id: "300000000228666"}
   - {name: Fortinet, sector: cybersecurity, host: edel.fa.us2.oraclecloud.com, sites: ["CX_2001", "CX_1001"], location_id: "300000000361364"}
@@ -46,6 +48,8 @@ phenom_country:
   - {name: GE HealthCare, base: "https://careers.gehealthcare.com/global/en", country: Egypt}
   - {name: ABB, base: "https://careers.abb/global/en", country: Egypt}
   - {name: "Kuehne+Nagel", base: "https://jobs.kuehne-nagel.com/global/en", country: Egypt}
+  - {name: Four Seasons, base: "https://careers.fourseasons.com/us/en", country: Egypt}
+  - {name: Mars, base: "https://careers.mars.com/global/en", country: Egypt}
 
 successfactors:
   - {name: EY, base: "https://careers.ey.com/ey"}
@@ -56,6 +60,11 @@ successfactors:
   - {name: Nestle, base: "https://jobdetails.nestle.com"}
   - {name: Foundever, base: "https://jobs.foundever.com"}
   - {name: Al-Futtaim, base: "https://www.afuturewithus.com"}
+  - {name: Bunge, base: "https://jobs.bunge.com"}
+
+# newer SuccessFactors sites, read from their sitemap
+sf_sitemap:
+  - {name: Aramex, sector: logistics, base: "https://careers.aramex.com"}
 
 eightfold:
   - {name: Vodafone, sector: telecom, base: "https://jobs.vodafone.com", domain: vodafone.com}
@@ -67,6 +76,9 @@ eightfold:
 
 avature_folders:
   - {name: Siemens, sector: industry and software, base: "https://jobs.siemens.com/en_US/externaljobs"}
+# its Innovation Hub in Cairo and its graduate programme (Mustaqbaly, mostly audit) are posted here
+avature_pipelines:
+  - {name: Deloitte Middle East, sector: consulting, base: "https://middleeastjobs.deloitte.com/careersME", country: Egypt}
 
 # IBM's own careers search. Its job pages answer automated readers with a challenge: linked to, never fetched.
 ibm: {name: IBM, sector: big tech}
@@ -109,6 +121,17 @@ talentera:
   - {name: Giza Systems, sector: IT services, base: "https://www.pulse-careers.com", country: egypt}
 luxoft:
   - {name: DXC Luxoft, sector: software, base: "https://career.luxoft.com", country: Egypt}
+# Delivery Hero's own site; 845 is its number for Egypt. talabat's youth internships in Cairo are posted here
+attrax_country:
+  - {name: talabat, sector: food delivery, base: "https://careers.deliveryhero.com/jobs", query: "options=845"}
+attrax_sitemap:
+  - {name: Accor, sector: hospitality, sitemap: "https://careers.accor.com/global/en/vacanciessitemap.xml"}
+sap:
+  - {name: SAP, sector: software, base: "https://jobs.sap.com", country: Egypt}
+danone:
+  - {name: Danone, sector: consumer goods, base: "https://careers.danone.com/en-global/jobs.html", country: Egypt}
+rabbit:
+  - {name: Rabbit, sector: quick commerce, base: "https://www.rabbitmart.com/careers/", country: Egypt}
 
 # Workday refuses GitHub's servers (a few requests a run find out whether it still does), so these are read from the
 # owner's PC (tools/workday_from_pc.py), one request every 2 seconds.
@@ -133,6 +156,7 @@ workday:
   - {name: Unilever early careers, tenant: unilever, wd: wd3, site: Unilever_Early_Careers}
   - {name: Mastercard, tenant: mastercard, wd: wd1, site: CorporateCareers}
   - {name: GE Vernova, tenant: gevernova, wd: wd5, site: Vernova_ExternalSite}
+  - {name: Mondelez, tenant: mdlz, wd: wd3, site: External}
 
 # Startup and small-business boards (sources.BOARD_FETCHERS, portals.BOARDS)
 boards:
@@ -188,6 +212,12 @@ boards:
   - {ats: workable, token: blackstone-eit-2, name: BlackStone eIT}
   - {ats: teamtailor, token: axisapp, name: axisapp}
   - {ats: workable, token: nawy-real-estate, name: Nawy}
+  - {ats: workable, token: t63, name: Talent 360}  # a recruitment agency: about 600 jobs in Egypt, for clients it does not name
+  - {ats: workable, token: egyptian-banks-company-4, name: Egyptian Banks Company}
+  - {ats: workable, token: integrant, name: Integrant}
+  - {ats: workable, token: bm-to, name: Banque Misr}  # empty between intakes: its summer internships (Rowad) were posted here
+  - {ats: greenhouse, token: utt, name: UniTriTeam}
+  - {ats: teamtailor, token: savillsmiddleeast, name: Savills Middle East}
   - {ats: teamtailor, token: careers.wego.com, name: Wego}
   - {ats: teamtailor, token: jobs.qureos.com, name: Qureos}
   - {ats: teamtailor, token: careers.trella.app, name: Trella}
@@ -332,10 +362,15 @@ known_employers:
   - "United Nations"
   - "Save the Children"
 
-# Checked on 24 December 2026 and not read:
-#   SmartRecruiters (Accor, Delivery Hero, Hilton brands)   api.smartrecruiters.com robots.txt disallows all crawlers
+# Checked on 24 and 25 December 2026 and not read:
+#   SmartRecruiters (valU, Hilton brands)   api.smartrecruiters.com robots.txt disallows all crawlers
 #   L'Oreal, Henkel      careers.loreal.com disallows its job search; henkel.csod.com needs a session token
 #   Transcom, TELUS Digital   a bot check, and 403
-#   Four Seasons, Fugro      Workday, robots.txt disallows their job sites
+#   Fugro                Workday, robots.txt disallows its job site; Bosch, Vezeeta, e-finance: robots.txt too
+#   Getro (the job boards of venture funds)   its terms forbid reading them by program
+#   Mansour, Link Development, PepsiCo, MetLife Egypt   a bot check or 403; Xceed, Talaat Moustafa: an invalid certificate
+#   AXA, Schneider Electric, Noon   their sites never answered
+#   ALEXBANK, Banque du Caire, FABMISR, KFH, MNT-Halan, Khazna, Telecom Egypt, KPMG, Konecta   no list of openings in their pages
+#   Breadfast            posts on LinkedIn only; ITWorx: readable, but only senior roles in Egypt
 #   Forasna, Tanqeeb, Dubizzle Egypt   refuse a plain client; Jobzella, Akhtaboot: robots.txt; DrJobs, OpenSooq, Qureos: their terms
 # (the Indeed and LinkedIn searches still pick up many of these employers' postings)

@@ -39,7 +39,7 @@ EMPLOYER_STALE_DAYS = 120  # employer and board postings older than this are dro
 KEEP_DAYS = 7            # a role stays in the list this long after it was last seen (the carry-over step in main)
 STREAK_SHOW_DAYS = 3     # a failing source that has not run for this long leaves the status panel
 FORGET_DAYS = 60         # forget dedupe history after this long
-MAX_DETAILS = 300        # cap on full-description fetches per run (each page is read once, then cached)
+MAX_DETAILS = 600        # cap on full-description fetches per run (each page is read once, then cached)
 PROBE_EVERY_DAYS = 6
 WORKERS = 32             # threads only wait their turn: the Http client allows one request per host at a time
 REJECTED_PER_REASON = 60
@@ -60,6 +60,8 @@ SHARED_VERDICTS = {GENDER, LANGUAGE}  # what a description says against a role i
 PC_FILE = "pc_roles.json"  # the roles tools/workday_from_pc.py read from a PC, merged into the list
 PC_FRESH_DAYS = 3        # a PC read older than this is no longer merged: its rows age out like any carried row
 LINKS_KEEP_DAYS = 30     # how long an employer's job-system link seen on Indeed stays in direct_links.json
+SEARCHED = os.path.join(ROOT, ".job-sites-searched")  # left by a run that starts to search the job sites, for
+#                          engine/when.py --searched: if this run then fails, the day's searches are still spent
 SITE_NAMES = {"linkedin": "LinkedIn", "indeed": "Indeed", "bayt": "Bayt", "google": "Google", "wuzzuf": "Wuzzuf",
               "egyincs": "Egyincs", "freehire": "freehire"}
 
@@ -171,7 +173,9 @@ def probe_boards(http, slugs, known, health):
     return hits, found_jobs
 
 
-PORTAL_NAMES = {"phenom_country": "phenom", "avature_folders": "avature"}  # the system a reader reads, as shown
+# the system a reader reads, as shown
+PORTAL_NAMES = {"phenom_country": "phenom", "avature_folders": "avature", "avature_pipelines": "avature", "attrax_country": "attrax",
+                "attrax_sitemap": "attrax", "sf_sitemap": "successfactors"}
 
 
 def named(sid, found):
@@ -220,8 +224,11 @@ def collect(http, cfg, search, full, health):
         tasks.append(("emirates_group", lambda: sources.emirates_group(http)))
 
     if full:  # job boards with a reader of their own (engine/job_boards.py), searched once a day like the others
+        streaks = load_json("streaks.json", {})
         for name, options in boards_on(search).items():
+            options = dict({"days_missed": days_missed(streaks.get(name))}, **options)
             tasks.append((name, lambda name=name, options=options: JOB_BOARDS[name](http, options)))
+        open(SEARCHED, "w").close()
 
     # JobSpy's sites share no host with the employer systems, so it runs alongside them
     with ThreadPoolExecutor(max_workers=1) as background:
@@ -235,6 +242,13 @@ def collect(http, cfg, search, full, health):
         if jobspy:
             raw.extend(jobspy.result())
     return raw
+
+
+def days_missed(streak):
+    """The days since a job board was last read that no read covered: 0 when yesterday's run (or none ever) read it.
+    A board read by date reaches back over them."""
+    last = parse_date((streak or {}).get("last_ok"))
+    return max(0, (today_dubai() - last).days - 1) if last else 0
 
 
 def boards_on(search):
@@ -341,6 +355,11 @@ def years_too_many(family, years, named=False):
     return TOO_MANY_YEARS if years > MAX_YEARS else None
 
 
+def is_internship(title):
+    """An internship or another student placement by its title, in the words of the country's ads."""
+    return bool(INTERN_RE.search(title) or (HERE.internships and HERE.student_re and HERE.student_re.search(title)))
+
+
 def too_old(job, age):
     """True for a posting past its source's age limit. A graduate programme or trainee role on an
     employer's own site is exempt: one that is still listed is still open, however long ago it was posted.
@@ -350,7 +369,7 @@ def too_old(job, age):
     if job["source_type"] in AGGREGATOR_TYPES:
         return age > STALE_DAYS
     programme = job.get("family") == "graduate" or GRAD_TITLE_RE.search(job["title"])
-    return age > EMPLOYER_STALE_DAYS and not (programme and not INTERN_RE.search(job["title"]))
+    return age > EMPLOYER_STALE_DAYS and not (programme and not is_internship(job["title"]))
 
 
 def text_verdict(family, title, text):
@@ -364,7 +383,8 @@ def text_verdict(family, title, text):
         return "sales"
     if track_of(family) == "core" and other_discipline(title, text):
         return DISCIPLINE
-    return None
+    return next((reason for track, reason, rx, reach in HERE.desc_drops
+                 if track in (None, track_of(family)) and rx.search(text[:reach])), None)
 
 
 def finish(job, cache):
@@ -418,6 +438,9 @@ def described_now(job, cache):
     return bool((job.get("desc") or "").strip()) or bool(cached_facts(cache, job))
 
 
+DATE_PAGES = {"manatal"}  # readers whose list has the description: their job page is opened for its date
+
+
 def fetch_details(http, jobs, cache, health):
     """Fill in full descriptions for employer jobs whose list entry has only a summary.
     Jobs already checked on an earlier run are answered from the cache instead."""
@@ -443,23 +466,25 @@ def fetch_details(http, jobs, cache, health):
             return j, "", e
         return j, "", None
 
-    failures = 0
+    failures = empty = 0
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         for j, found, err in ex.map(one, need):
+            text, where = found if isinstance(found, tuple) else (found, getattr(found, "location", ""))
             if err is not None:
                 failures += 1
+            elif not text.strip() and j["_detail"][0] not in DATE_PAGES:
+                empty += 1  # a posting without a word, an expired page, a new layout: nobody read it, and it is asked again
             else:
                 j["_fresh_detail"] = True
-                text, where = found if isinstance(found, tuple) else (found, getattr(found, "location", ""))
                 if getattr(found, "posted", None) and not j.get("posted"):  # the date the list left out
                     j["posted"] = j["_detail_posted"] = found.posted
                 if where:  # the job page states the location the list left out
                     j["location"] = j["_detail_location"] = where
                 if text:
                     j["desc"] = (j.get("desc") or "") + " " + text
-    health["_details"] = {"ok": failures == 0, "fetched": len(need) - failures, "failed": failures,
+    health["_details"] = {"ok": failures == 0, "fetched": len(need) - failures - empty, "failed": failures, "empty": empty,
                           "skipped_cached": sum(1 for j in jobs if employer_page(j) and cached_facts(cache, j))}
-    log("details: %d fetched, %d failed" % (len(need) - failures, failures))
+    log("details: %d fetched, %d failed, %d without text" % (len(need) - failures - empty, failures, empty))
 
 
 def read_linkedin_pages(candidates, seen, cache, health, limit, today_s):
@@ -545,7 +570,7 @@ def final_checks(job, today, cache):
     if nat == "only":
         return "nationals-only"
     level = facts.get("lvl") or ""
-    intern = INTERN_RE.search(job["title"]) or (level == "internship" and not GRAD_TITLE_RE.search(job["title"]))
+    intern = is_internship(job["title"]) or (level == "internship" and not GRAD_TITLE_RE.search(job["title"]))
     if level == "internship" and (HERE.internships or GRAD_TITLE_RE.search(job["title"])):
         level = ""  # LinkedIn files many graduate programmes under "Internship": the title decides
     site = SITE_NAMES.get(job.get("source_type"), "LinkedIn")
@@ -701,6 +726,7 @@ def merge_pc(records, seen, judged_out, cache, health, today):
                 entry["skipped"] = entry.get("skipped", 0) + 1
                 continue
             r.setdefault("apply_url", "")
+            r["snippet"] = public_text(r.get("snippet"))
             # a row without a date is ordered by the day it was first seen: for later runs that is the
             # day of the PC's first read of it, not the day it joined this list (still marked new that day)
             first = r["first_seen"] if r.get("posted") else min(r["first_seen"], str(read_day))
@@ -715,8 +741,11 @@ def merge_pc(records, seen, judged_out, cache, health, today):
 def source_read(r, pc_covered, health):
     """Whether a carried row's source was read today, by this run or by a fresh PC read, so that a role
     it no longer lists has closed. A PC read says so only of the roles last seen by the day of that read:
-    one this list saw after it is not closed by it."""
-    return pc_covered.get(r["source"], "") >= r["last_seen"] or bool((health.get(r["source"]) or {}).get("ok"))
+    one this list saw after it is not closed by it. Nor does a reader that saw only a part of the list (Talentera's ten
+    newest, a read stopped at its limit of pages) say that the rest has closed."""
+    h = health.get(r["source"]) or {}
+    part = (h.get("meta") or {}).get("partial") or (h.get("meta") or {}).get("capped")
+    return pc_covered.get(r["source"], "") >= r["last_seen"] or bool(h.get("ok") and not part)
 
 
 def check_pc_row(row):
@@ -896,16 +925,23 @@ def sample_rejected(rejected, per_reason=REJECTED_PER_REASON):
     return out
 
 
+def short_place(location):
+    """A location in at most 160 characters that still name the country: a remote role open in twenty countries can
+    name this one last, and a kept row is judged again by what is written here (recheck)."""
+    cut = location[:160]
+    return cut if in_country(cut) or not in_country(location) else ("%s; %s" % (HERE.label, location))[:160]
+
+
 def to_record(j):
     return {
         "key": j["key"], "title": j["title"], "employer": j["employer"], "sector": j.get("sector") or "",
-        "city": city_of(j["location"]), "location": j["location"][:160], "family": j["family"],
+        "city": city_of(j["location"]), "location": short_place(j["location"]), "family": j["family"],
         "cv": j["cv"], "seniority": j["seniority"], "url": j["url"], "source": j["source"],
         "source_type": j["source_type"], "seen_on": sorted(j.get("seen_on", [j["source"]])),
         "posted": str(j["posted"]) if j.get("posted") else None, "age_days": j.get("age_days"),
         "min_years": j.get("min_years"), "flags": j.get("flags", []), "first_seen": j["first_seen"],
         "last_seen": j["last_seen"], "is_new": j["is_new"], "score": j["score"],
-        "snippet": "" if j.get("_private_text") else public_text((j.get("desc") or "")[:280]), "apply_url": apply_url(j),
+        "snippet": "" if j.get("_private_text") else public_text((j.get("desc") or "")[:600])[:280], "apply_url": apply_url(j),
         "track": track_of(j["family"]),
         # added 13 December 2026, beside the fields above
         "max_years": j.get("max_years"), "named_employer": bool(j.get("named_employer")),
@@ -1179,7 +1215,7 @@ def main():
                  "url": j.get("url")}
         if reason in DESC_REASONS:
             facts = cached_facts(cache, j) or {}
-            words = "" if j.get("_private_text") else public_text(evidence(j["title"], j.get("desc"), reason))
+            words = "" if j.get("_private_text") else evidence(j["title"], public_text(j.get("desc")), reason)
             entry["why"] = words or facts.get("w", "")
             if entry["why"] and facts and j.get("_fresh_detail"):
                 facts["w"] = entry["why"]  # kept with the page's facts, for the runs that use the cache
@@ -1205,6 +1241,9 @@ def main():
         health["_linkedin_pages"]["dropped"] = page_drops
 
     # dedupe across sources: keep the employer's own link when we have it
+    if HERE.newest_repost:  # the employer's own copies first, the newest of them first
+        accepted.sort(key=lambda j: str(j.get("posted") or ""), reverse=True)
+        accepted.sort(key=lambda j: SOURCE_RANK.get(j["source_type"], 9))
     merged = {}
     for j in accepted:
         k = j["key"]
@@ -1213,17 +1252,21 @@ def main():
             merged[k] = j
             continue
         m = merged[k]
+        page_read = has_description(m, cache)  # asked of m's own link, before it may take j's
         m["seen_on"].add(j["source"])
         if SOURCE_RANK.get(j["source_type"], 9) < SOURCE_RANK.get(m["source_type"], 9):
             for field in ("url", "source", "source_type", "sector", "employer"):
                 if j.get(field):
                     m[field] = j[field]
-        if j.get("posted") and (not m.get("posted") or j["posted"] < m["posted"]):
+        # the oldest copy says when a job was posted, unless both are ads of one site: then the linked one's date stays
+        repost = HERE.newest_repost and j["source"] == m["source"]
+        if j.get("posted") and (not m.get("posted") or (j["posted"] < m["posted"] and not repost)):
             m["posted"] = j["posted"]
         if not (m.get("desc") or "").strip() and (j.get("desc") or "").strip():
-            # the snippet and facts of the one with words
-            m.update(desc=j["desc"], min_years=j.get("min_years"), max_years=j.get("max_years"),
-                     _private_text=j.get("_private_text"))
+            # the snippet of the one with words, and its facts unless m's own page was read on an earlier run
+            if not page_read:
+                m.update(min_years=j.get("min_years"), max_years=j.get("max_years"))
+            m.update(desc=j["desc"], _private_text=j.get("_private_text"))
         m["flags"] = m.get("flags", []) + [f for f in j.get("flags", []) if f not in m.get("flags", [])]
         if j.get("url_direct") and not m.get("url_direct"):
             m["url_direct"] = j["url_direct"]
@@ -1251,16 +1294,17 @@ def main():
     from_pc, pc_covered = merge_pc(records, seen, judged_out, cache, health, today)
     last = load_json("latest.json", {})
     previous = last.get("jobs", [])
-    have = {r["key"] for r in records}
+    have, links = {r["key"] for r in records}, {r["url"] for r in records}
     carried = 0
     for r in previous:
         r["key"] = job_key(r["employer"], r["title"])  # records saved under an older key
-        if r["key"] in have or r["key"] in judged_out:
+        if r["key"] in have or r["key"] in judged_out or r["url"] in links:  # the same ad under an edited name
             continue
         recent = (today - datetime.strptime(r["last_seen"], "%Y-%m-%d").date()).days <= KEEP_DAYS
         if recent and (not source_read(r, pc_covered, health) or r["source_type"] in AGGREGATOR_TYPES) \
                 and recheck(r, today, cache):
             r.setdefault("apply_url", "")
+            r["snippet"] = public_text(r.get("snippet"))  # kept from before a mask existed
             records.append(r)
             have.add(r["key"])
             carried += 1

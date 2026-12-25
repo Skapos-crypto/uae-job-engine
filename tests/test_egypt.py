@@ -15,7 +15,7 @@ from datetime import date, datetime  # noqa: E402
 
 import run  # noqa: E402
 from engine import http as http_mod  # noqa: E402
-from engine import job_boards, util  # noqa: E402
+from engine import job_boards, portals, sources, util  # noqa: E402
 from engine.country import COUNTRIES  # noqa: E402
 from engine.util import (city_of, classify, elsewhere, fresh_ok, gender_restricted, in_country, job_key,  # noqa: E402
                          language_match, min_years, nationals, other_language, seniority, years_top)
@@ -65,6 +65,14 @@ KEEP = [
     ("Work Experience Programme – Product Management", "graduate"),
     ("Workforce Scheduler", "operations"),
     ("3D Data Annotation Specialist", "data_analyst"),
+    # found missing by a review of the first day's list, 25 December 2026
+    ("Web Developer", "software"), ("PHP Laravel Developer", "software"), ("Junior WordPress Developer", "software"),
+    ("ETIC, Software Testing - Associate", "software"), ("ETIC, SAP CPI - Associate", "software"),
+    ("Care Advisor - Fluent English Speaker", "customer"), ("CRM & Complaints Specialist", "customer"),
+    ("Customer Service Expert - Grads - English", "customer"), ("Call Center Agent - Intermediate English Level", "customer"),
+    ("Executive (Accounts Payable)", "collections"), ("Specialist (Administration)", "admin"),
+    ("IT Network Specialist", "it"), ("Linux Admin", "it"), ("Product Engineer, New Grad", "graduate"),
+    ("Graduate Trainee - Mid Level", "graduate"), ("IT Staff (Network Engineer)", "it"), ("Next.js Developer", "software"), ("LiDAR Annotation Specialists (2D/3D)", "data_analyst"),
     # ads in Arabic
     ("ممثل خدمه عملاء", "customer"),
     ("أخصائي تحصيل بنكي", "collections"),
@@ -97,6 +105,14 @@ DROP = [  # (title, reason)
     ("Customer Service Representative (English / French Bilingual)", "other-language"),
     ("Customer service English/Spanish", "other-language"),
     ("Italian Technical Support Agent", "other-language"),
+    ("Microsoft D365 F&O Support Analyst FR/EN", "other-language"),
+    # a developer of something else, and front-end work
+    ("Business Developer", "no-family"), ("Real Estate Developer", "no-family"), ("Course Developer", "no-family"),
+    ("React Developer", "no-family"), ("Junior ReactJS Developer", "no-family"), ("Angular JS Developer", "no-family"), ("Unity Game Developer", "no-family"), ("Skin Care Advisor", "no-family"),
+    # grades past two years, and other trades that carry a lane's word
+    ("Staff Backend Engineer - Financial Services", "senior"), ("Intermediate Backend Java Engineer", "senior"),
+    ("Software Quality Engineer - Mid Level", "senior"), ("IR Analyst", "excluded-title"),
+    ("Analytical Technical Services Analyst", "excluded-title"), ("Field Data Collector", "excluded-title"),
     # Arabic: sales, accounting, other trades, HR, managers
     ("مندوب مبيعات", "sales"),
     ("محاسب حديث التخرج", "excluded-title"),
@@ -162,11 +178,13 @@ def filters():
     # a language a description requires, and one that only helps
     for text in ("Very good German language skills, written and spoken (C1) as well as English (C1).",
                  "Fluent in French and English.", "Requirements: Italian C1 level.", "Native Spanish speakers",
-                 "Excellent command of the Turkish language"):
+                 "Excellent command of the Turkish language", "Graduates of the German University in Cairo, fluent in German"):
         assert language_match(text), text
     for text in ("Fluent in English; French is a plus.", "Very good command of English. German is an advantage.",
                  "Excellent English and Arabic.", "Our German parent company was founded in 1905.",
-                 "Fluency in English or French", "We support French customers with their English requests."):
+                 "Fluency in English or French", "We support French customers with their English requests.",
+                 "An influencer and creator marketing platform connecting Korean brands", "Excellent opportunity at the Greek Campus",
+                 "Graduates of the German University required"):
         assert not language_match(text), text
     assert not other_language("Customer Service Agent - Arabic Speaker") and not other_language("English Customer Service")
     assert not other_language("Customer Service - French or Arabic speakers")
@@ -178,11 +196,39 @@ def filters():
                              ("One year of customer care experience", 1, None), ("خبرة لا تقل عن ٣ سنوات في تحليل البيانات", 3, None),
                              ("خبرة لا تقل عن سنة في مجال خدمة العملاء", 1, None), ("خبرة من 1 الى 3 سنوات", 1, 3),
                              ("خبرة سنتين على الأقل", 2, None), ("0-2 years of experience", 0, 2),
-                             ("السن لا يزيد عن 30 سنة", None, None), ("Age: 18 to 35. Graduates and undergraduates.", None, None)):
+                             ("السن لا يزيد عن 30 سنة", None, None), ("Age: 18 to 35. Graduates and undergraduates.", None, None),
+                             # without the word "experience"; a company's or a course's years are not asked for
+                             ("Requirements - 2+ years in marketing operations", 2, None), ("4-6 years in project coordination", 4, 6),
+                             ("Trusted for 9 years in healthcare", None, None), ("Bachelor degree (4 years in university)", None, None),
+                             ("Minimum 3 years in data analysis", 3, None), ("Acme, a leader with 9 years in logistics, hires fresh graduates.", None, None),
+                             ("1 year in customer service is a plus.", None, None), ("We have 10+ years in payments. Freshers welcome.", None, None),
+                             ("السن حتى 30 سنة، بدون خبرة", None, None), ("العمر حتى 28 عام. لا يشترط خبرة", None, None),
+                             # a newcomer fits: from some months, up to a year, from zero
+                             ("Experience: 6 months to 2 years", 0, 2), ("12 months to 3 years experience", 3, None),
+                             ("Drop outs for at least one year. Work Experience: none", None, None),
+                             ("خبرة حتى سنة", None, None), ("خبرة من 0 إلى سنتين", 0, 2)):
         assert (min_years(text), years_top(text)) == (years, top), (text, min_years(text), years_top(text))
     # newcomers, in this market's words
     for text in ("Grads only", "Undergrads can apply", "Gap year students are welcome", "حديثي التخرج", "لا يشترط خبرة"):
         assert fresh_ok(text), text
+
+    # another trade by what the description says: a medical degree that is asked for, selling under an engineer's title
+    for family, text, verdict in (("customer", "Medical background is a must. 6 months - 3 years", "other-discipline"),
+                                  ("customer", "Medical background is preferred.", None),
+                                  ("customer", "Healthcare account. No medical background required, full training provided.", None),
+                                  ("customer", "A medical background is not required.", None),
+                                  ("admin", "Bachelor's degree in Pharmacy or any other field.", None),
+                                  ("operations", "Bachelor's Degree in Pharmacy. 0-2 years", "other-discipline"),
+                                  ("data_analyst", "Bachelor degree in Pharmacy, Computer Science or a related field", None),
+                                  ("software", "You work closely with a sales representative on pre-sales.", "sales"),
+                                  ("data_analyst", "You work closely with a sales team on its reports.", None)):
+        assert run.text_verdict(family, "x", text) == verdict, (family, text, run.text_verdict(family, "x", text))
+    # last summer's training goes as last summer's internship does; a graduate programme still listed is still open
+    for title, old in (("Summer Training 2026", True), ("Student Program", True), ("Software Internship", True), ("Graduate Programme", False)):
+        assert run.too_old({"title": title, "family": "graduate", "source_type": "employer"}, 200) == old, title
+    # a location cut to 160 characters still says which country it is in
+    far = "; ".join("Remote - Country %d" % n for n in range(20)) + "; Remote - Egypt"
+    assert in_country(run.short_place(far)) and len(run.short_place(far)) == 160 and run.short_place("Cairo, Egypt") == "Cairo, Egypt"
 
     # ads for women only, in both languages; a benefit for women is not a condition
     for title, text in (("Female Logistics Specialist", ""), ("خدمة عملاء", "مطلوب آنسات للعمل بشركة"), ("سكرتيرة", ""),
@@ -198,7 +244,7 @@ def filters():
     assert job_key("PwC graduates", "ETIC, Cloud Engineering Intern") == job_key("PwC", "ETIC, Cloud Engineering Intern - Cairo")
     assert job_key("Amazon (Souq.com for E-Commerce LLC)", "Data Analyst") == job_key("Amazon.com", "Data Analyst")
     assert job_key("VOIS", "Data Analyst") == job_key("Vodafone Egypt", "Data Analyst (New Cairo)")
-    print("%d Egypt filter cases pass" % (len(KEEP) + len(DROP) + len(PLACES) + 67))
+    print("%d Egypt filter cases pass" % (len(KEEP) + len(DROP) + len(PLACES) + 96))
 
 
 # ---------------------------------------------------------------- a whole run, offline
@@ -390,6 +436,226 @@ def whole_run():
         shutil.rmtree(tmp)
 
 
+class Canned:
+    """The answers one reader gets, in turn (the last one again and again)."""
+    def __init__(self, *answers):
+        self.answers, self.asked = [a if isinstance(a, FakeResp) else FakeResp(None if isinstance(a, str) else a, text=a if isinstance(a, str) else None)
+                                    for a in answers], 0
+
+    def get(self, url, **kw):
+        self.asked += 1
+        return self.answers[min(self.asked, len(self.answers)) - 1]
+
+    post = get
+
+    def set_gap(self, host, seconds):
+        pass
+
+
+def refuses(reader, emp, *answers):
+    """True when a reader fails on these answers. An empty list instead would close every role of the employer."""
+    try:
+        found = reader(Canned(*answers), emp)
+    except sources.SourceError:
+        return True
+    raise AssertionError("%s took this for an answer: %s" % (reader.__name__, found))
+
+
+def readers():
+    """Career sites on a bad day: an unexpected answer is a failure, never an employer without openings."""
+    emp = {"name": "X", "host": "x.example", "section": "s", "portal": "1", "country": "Egypt", "site": "x", "base": "https://x.example/eg/en", "site_id": "1"}
+    opening = lambda n: {"contestNo": str(n), "column": ["Data Analyst %d" % n, '["Cairo"]'], "linkedColumn": 0, "locationsColumns": [1]}  # noqa: E731
+    page = lambda rows, total: {"requisitionList": rows, "pagingData": {"totalCount": total}}  # noqa: E731
+    first = page([opening(n) for n in range(24)], 49)  # one short of a whole page, with more to come
+    assert all(refuses(portals.taleo, emp, *a) for a in (({},), (page(None, None),), (page([], 49),), (first, page(None, 49)), (first, page([], 49))))
+    jobs, _ = portals.taleo(Canned(first, page([opening(n) for n in range(24, 48)], 49)), emp)
+    assert len(jobs) == 48 and jobs[0]["location"] == "Cairo, Egypt", len(jobs)  # 49 announced, 48 there: seen live
+    assert portals.taleo(Canned(page([], 0)), emp)[0] == []
+    dept = dict(opening(1), column=["CRM System Analyst.Customer and Partner Management", '["Cairo"]'])
+    assert portals.taleo(Canned(page([dept], 1)), emp)[0][0]["title"] == "CRM System Analyst"
+    listing = lambda n, found, **meta: {"data": [{"slug": "s%d" % i, "title": "Data Analyst"} for i in range(n)], "meta": dict(meta, found=found)}  # noqa: E731
+    assert all(refuses(portals.recruitera, emp, *a) for a in (({},), ({"message": "Too Many Attempts."},), (listing(0, 9),),
+                                                              (listing(50, 108, next_cursor="c"), {"message": "Too Many Attempts."})))
+    assert len(portals.recruitera(Canned(listing(50, 58, next_cursor="c"), listing(8, 58)), emp)[0]) == 58
+    assert portals.recruitera(Canned(listing(0, 0)), emp)[0] == []
+    hits = lambda jobs, total: {"refineSearch": {"status": 200, "totalHits": total, "data": {"jobs": jobs}}}  # noqa: E731
+    assert refuses(portals.phenom_country, emp, hits([], 40)) and portals.phenom_country(Canned(hits([], 0)), emp)[0] == []
+    assert refuses(portals.shazamme, emp, []) and refuses(portals.shazamme, emp, [{"page_item_url": "a", "data": {"jobName": "Agent", "country": "India"}}])
+    box = '<article class="latest_jobs_box"><a %shref="/en/egypt/jobs/it-support-1/">IT Support Engineer</a> 20-Dec-2026</article>'
+    jobs, meta = portals.talentera(Canned(box % ""), emp)
+    assert jobs[0]["title"] == "IT Support Engineer" and meta["partial"] and refuses(portals.talentera, emp, box % 'rel="x" ')
+    card = '<ul class="jobs__list"><a %shref="/jobs/a-1" class="jobs__list__job"><h2>Data Analyst</h2></a></ul>'
+    assert len(portals.luxoft(Canned(card % ""), emp)[0]) == 1 and refuses(portals.luxoft, emp, card % 'rel="x" ')
+    # the date a list leaves out is on the job page
+    ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@type": "JobPosting", "description": "Join us.", "datePosted": "2026-04-04",
+                                                                          "jobLocation": {"address": {"addressLocality": "Cairo", "addressCountry": "Egypt"}}})
+    found = portals.talentbrew_detail(Canned(ld), "u")
+    assert (found, found.posted, found.location) == ("Join us.", date(2026, 4, 4), "Cairo, Egypt")
+    assert portals.luxoft_detail(Canned(ld), "u").posted == date(2026, 4, 4)
+    # a remote job without a place, paid in Egyptian pounds
+    rows = [{"id": str(n), "Posting_Title": "Backend Developer", "Remote_Job": True, "Currency": c} for n, c in ((1, "EGP"), (2, "USD"))]
+    zoho = '<input type="hidden" value="%s" id="jobs">' % json.dumps(rows).replace('"', "&quot;")
+    assert [j["location"] for j in portals.zohorecruit(Canned(zoho), {"token": "x", "name": "X"})[0]] == ["Remote, Egypt", "Remote"]
+    employers_own_sites(emp)
+    # Wuzzuf reaches back over the days that no read covered; two employers that hide their names are not one
+    run.today_dubai = lambda: TODAY
+    assert [run.days_missed(s) for s in (None, {"last_ok": None}, {"last_ok": "2026-12-24"}, {"last_ok": "2026-12-23"}, {"last_ok": "2026-12-20"})] == [0, 0, 0, 0, 3]
+    job_boards._cairo_now = lambda: datetime(2026, 12, 24, 16, 0)
+    assert job_boards.wuzzuf(Canned(wuzzuf_page("/a/jobs-in-egypt"), wuzzuf_page("/a/jobs-in-egypt?start=1")), {})[1]["since"] == "2026-12-23 04:00"
+    assert job_boards.wuzzuf(Canned(wuzzuf_page("/a/jobs-in-egypt"), wuzzuf_page("/a/jobs-in-egypt?start=1")), {"days_missed": 2})[1]["since"] == "2026-12-21 04:00"
+    hidden = [job_boards._wuzzuf_job({"attributes": {"title": "Data Entry Specialist", "uri": "jobs/p/%s-data-entry-cairo" % ad}}, {})["employer"] for ad in ("a1", "b2")]
+    assert hidden == ["Confidential ad a1", "Confidential ad b2"] and all(util.is_agency(e) for e in hidden)
+    assert job_key(hidden[0], "Data Entry Specialist") != job_key(hidden[1], "Data Entry Specialist")
+    # a recruiter's number in the ways it is written here, and an address cut in half; a list of years is not a number
+    for text in ("WhatsApp 201012345678", "wa.me/201012345678", "01012345678/01112345678", "Call (02) 2345 6789", "Call 010.1234.5678"):
+        assert "[phone]" in util.public_text(text) and "2345" not in util.public_text(text), util.public_text(text)
+    assert util.public_text("batches 2010 2011 2012 only, 2011-2012-2013") == "batches 2010 2011 2012 only, 2011-2012-2013"
+    print("Egypt: the career-site readers fail loudly")
+
+
+def employers_own_sites(emp):
+    """The readers added on 25 December 2026, each on a page drawn as its site draws one, and on one that changed."""
+    def row(reader, *answers, **more):
+        jobs, meta = reader(Canned(*answers), dict(emp, **more))
+        assert len(jobs) == 1, jobs
+        return jobs[0]["title"], jobs[0]["location"], str(jobs[0]["posted"])
+
+    item = '<p class="attrax-vacancy-tile__item-label">%s</p> <p class="x attrax-vacancy-tile__item-value">%s</p>'
+    tile = ('<div class="attrax-vacancy-tile x" data-jobid="7"><a class="attrax-vacancy-tile__title" href="/job/a-jid-7">Stock Analyst</a>'
+            + item % ("Location", "Maadi, Egypt") + item % ("Brand", "instashop") + "</div>")
+    assert row(portals.attrax_country, tile, query="options=845") == ("Stock Analyst", "Maadi, Egypt", "None")
+    assert portals.attrax_country(Canned(tile), dict(emp, query="options=845"))[0][0]["employer"] == "instashop"
+    for changed in ("<html>a new layout</html>", '<article class="attrax-vacancy-tile-new" data-jobid="1">Data Analyst</article>'):
+        assert refuses(portals.attrax_country, dict(emp, query="options=845"), changed)
+    loc = "<loc>https://a.example/job/%s</loc>"
+    links = loc % "it-coordinator-in-grand-hotel-cairo-egypt-jid-5" + loc % "guest-agent-in-hotel-dubai-united-arab-emirates-jid-6"
+    assert row(portals.attrax_sitemap, links, sitemap="s") == ("IT Coordinator", "Grand Hotel Cairo Egypt", "None")
+    assert refuses(portals.attrax_sitemap, dict(emp, sitemap="s"), "<urlset></urlset>")
+    # a SuccessFactors sitemap: the town and the title are in the address; one without a town, or in Virginia, is left out
+    links = "<urlset>" + "".join(loc % x for x in ("Nasr-City-Document-Controller/11/", "Alexandria-Account-Manager-VA-22312/12/", "Accountant/13/"))
+    assert row(portals.sf_sitemap, links) == ("Document Controller", "Nasr City, Egypt", "None")
+    feed = ("<rss><item><title>Data Analyst (Cairo, EG)</title><link>https://s.example/1</link><g:location>Cairo, EG</g:location>"
+            "<description>&lt;p&gt;Join us.&lt;/p&gt;</description></item></rss>")
+    assert row(portals.sf_sitemap, feed) == ("Data Analyst", "Cairo, EG", "None") and refuses(portals.sf_sitemap, emp, "<html></html>")
+    assert refuses(portals.sf_sitemap, emp, "<urlset><loc>https://s.example/careers/JobDetail/99</loc></urlset>")
+    page = ('<div class="jobDisplayShell"><span class="joblayouttoken-label">Posting Start Date:</span> <span>%s</span> <p>Join us.</p></div>'
+            '<div id="footer">All jobs</div>')
+    found = portals.sf_sitemap_detail(Canned(page % "12/19/26"), "u")
+    assert found.posted == date(2026, 12, 19) and "Join us." in found and "All jobs" not in found, (found, found.posted)
+    assert portals.sf_sitemap_detail(Canned(page % "05/12/2026"), "u").posted is None  # May or December: not guessed
+    search = '<form name="search"></form><%s class="article article--result a"><a href="https://d.example/PipelineDetail/x/9">Data Analyst</a>' \
+             '<span class="list-item-location"> Cairo </span> 18-Dec-2026</article>'
+    assert row(portals.avature_pipelines, search % "article") == ("Data Analyst", "Cairo", "2026-12-18")
+    assert refuses(portals.avature_pipelines, emp, search % "section") and refuses(portals.avature_pipelines, emp, "<html></html>")
+    listed = lambda jobs, n: json.dumps(json.dumps({"jobs": jobs, "brands": [], "totalPages": 1, "totalJobs": n}, separators=(",", ":")))  # noqa: E731
+    opening = {"title": "iXp Intern", "locations": "Cairo, Egypt", "displayDate": "2026-12-01T00:00:00Z", "url": "/en/jobs/1"}
+    assert row(portals.sap, listed([opening], 1)) == ("iXp Intern", "Cairo, Egypt", "2026-12-01")
+    assert refuses(portals.sap, emp, listed([], 4)) and refuses(portals.sap, emp, "<html></html>")
+    card = (portals.DANONE_FILTER + ' <article class="cmp-contentfragment x danone-job-model" title="Data Analyst" city="Cairo" country="%s" '
+            'posted="1797465600000" description="&lt;p&gt;Join us.&lt;/p&gt;"><a href="/en-global/jobs/x.html">x</a></article>')
+    assert row(portals.danone, card % "Egypt") == ("Data Analyst", "Cairo, Egypt", "2026-12-17")
+    assert refuses(portals.danone, emp, card % "France") and refuses(portals.danone, emp, "<html></html>")
+    assert refuses(portals.danone, emp, (card % "Egypt").replace("cmp-contentfragment", "new-card"))
+    card = '<div class="cats-card" data-title="%s" data-location="Cairo" data-description="Join us."> <a class="cats-card-inner" href="https://r.example/%d">x</a></div>'
+    assert row(portals.rabbit, card % ("Demand Planner", 1) + card % ("Interested in Rabbit?", 2)) == ("Demand Planner", "Cairo, Egypt", "None")
+    assert refuses(portals.rabbit, emp, "<html></html>") and refuses(portals.rabbit, emp, '<div class="cats-card new"></div>')
+    posting = '<script type="application/ld+json">%s</script>' % json.dumps({"@graph": [{"@type": "Organization"}, {
+        "@type": "JobPosting", "description": "&lt;p&gt;Join us.&lt;/p&gt;", "datePosted": "2026-12-13T08:00:00Z"}]})
+    found = portals.posting_detail(Canned(posting), "u")
+    assert (found, found.posted) == ("Join us.", date(2026, 12, 13)) and portals.posting_detail(Canned("<html></html>"), "u") == ""
+
+
+def days_in_a_row():
+    """What one day's run leaves for the next, through the whole of run.main(), on postings handed to it."""
+    tmp, pages, opened = tempfile.mkdtemp(), {}, []
+    kept = run.collect, run.DATA, run.load_yaml, run.today_dubai, util.today_dubai
+
+    def read_page(http, url):
+        opened.append(url)
+        return pages[url]
+
+    def job(title, source="oracle:Acme", employer="Acme", url="https://acme.example/1", kind="employer", **kw):
+        if url in pages:
+            kw["_detail"] = ("a page", url)
+        return dict({"source": source, "source_type": kind, "employer": employer, "sector": "", "title": title, "location": "Cairo, Egypt",
+                     "posted": None, "url": url, "desc": ""}, **kw)
+
+    def day(n, postings, **health):
+        today = date(2026, 12, 10 + n)
+        run.today_dubai = util.today_dubai = lambda: today
+
+        def collect(http, cfg, search, full, into):
+            into.update({p["source"]: {"ok": True, "fetched": 1} for p in postings})
+            into.update({k.replace("__", ":"): v for k, v in health.items()})
+            return [dict(p) for p in postings]
+        run.collect = collect
+        run.main()
+        return json.load(open(os.path.join(run.DATA, "latest.json"), encoding="utf-8"))["jobs"]
+
+    def fresh():
+        run.DATA = tempfile.mkdtemp(dir=tmp)
+        pages.clear()
+        opened.clear()
+
+    try:
+        run.load_yaml = lambda name: {}
+        portals.DETAILS["a page"] = read_page
+        os.environ["FULL_RUN"] = "0"
+        # a job page without a word: the row says that nobody read it, and the page is asked for again
+        fresh()
+        pages["https://acme.example/1"] = ""
+        for n in (0, 1):
+            assert day(n, [job("Python Developer")])[0]["flags"] == ["unverified"] and len(opened) == n + 1, opened
+        pages["https://acme.example/1"] = "Requires 5 years of experience."
+        assert day(2, [job("Python Developer")]) == [] and len(opened) == 3
+        # one firm's ads for one job: the newest gives the link and the date, wherever it stands in the feed
+        fresh()
+        ads = [job("Call Center Agent", source="shazamme:S", employer="S", url="https://s.example/%d" % n, posted=date(2026, *d), desc="Join us.")
+               for n, d in ((1, (9, 1)), (2, (12, 9)), (3, (11, 2)))]
+        row, = day(0, ads)
+        assert (row["url"], row["posted"]) == ("https://s.example/2", "2026-12-09"), row
+        # ... and of two sites' copies the older date still counts
+        row, = day(1, ads + [job("Call Center Agent", source="jobspy:indeed", kind="indeed", employer="S", url="https://i.example/1", posted=date(2026, 12, 8), desc="x")])
+        assert (row["url"], row["posted"]) == ("https://s.example/2", "2026-12-08"), row
+        # ... whichever comes first: the row keeps the employer's own link, date and years when a job site has a fresher copy
+        fresh()
+        pages["https://acme.example/1"] = "0-1 years of experience."
+        both = [job("Data Analyst", source="jobspy:linkedin", kind="linkedin", url="https://l.example/1", posted=date(2026, 12, 9)), job("Data Analyst", posted=date(2026, 12, 1))]
+        for n in (0, 1):
+            row, = day(n, both)
+            assert (row["url"], row["posted"], row["min_years"], row["max_years"]) == ("https://acme.example/1", "2026-12-01", 0, 1), row
+        # a site that shows only its newest jobs does not say that the others have closed; one that lists all of them does
+        fresh()
+        day(0, [job("IT Support Engineer", source="talentera:P")])
+        assert len(day(1, [], talentera__P={"ok": True, "fetched": 0, "meta": {"partial": True}})) == 1
+        assert day(2, [], talentera__P={"ok": True, "fetched": 0, "meta": {}}) == []
+        # the years read from the employer's page stay when a job site's copy without any joins the row
+        fresh()
+        pages["https://acme.example/1"] = "Requires 2 years of experience."
+        own, copy = job("Data Analyst"), job("Data Analyst", source="jobspy:indeed", kind="indeed", url="https://i.example/2", desc="Join our team.")
+        assert day(0, [own, copy])[0]["min_years"] == 2
+        row, = day(1, [own, copy])
+        assert row["min_years"] == 2 and row["snippet"] == "Join our team." and len(opened) == 1, row
+        # a kept row: an address written down before there was a mask is masked; the same ad under an edited name is one row;
+        # a role open in many countries is still in this one when its source fails
+        fresh()
+        everywhere = "; ".join("Remote - Country %d" % n for n in range(20)) + "; Remote - Egypt"
+        day(0, [job("Data Entry Clerk", source="wuzzuf", kind="wuzzuf", employer="Confidential", url="https://w.example/1"),
+                job("Call Center Agent", source="jobspy:indeed", kind="indeed", url="https://i.example/3", desc="Write to hr"),
+                job("AI Engineer", source="ashby:s", kind="ats", url="https://a.example/4", location=everywhere)])
+        latest = json.load(open(os.path.join(run.DATA, "latest.json"), encoding="utf-8"))
+        next(j for j in latest["jobs"] if j["title"] == "Call Center Agent")["snippet"] = "Write to hr@x-co.com"
+        run.save_json("latest.json", latest)
+        rows = day(1, [job("Data Entry Clerk", source="wuzzuf", kind="wuzzuf", employer="Confidential ad 1", url="https://w.example/1")], ashby__s={"ok": False, "error": "x"})
+        assert sorted((j["title"], j["employer"], j["snippet"]) for j in rows) == [
+            ("AI Engineer", "Acme", ""), ("Call Center Agent", "Acme", "Write to [email]"), ("Data Entry Clerk", "Confidential ad 1", "")], rows
+    finally:
+        run.collect, run.DATA, run.load_yaml, run.today_dubai, util.today_dubai = kept
+        portals.DETAILS.pop("a page", None)
+        shutil.rmtree(tmp)
+    print("Egypt: what one day leaves for the next is right")
+
+
 def searches_a_day():
     """The limit is 30 job-site searches a day for both countries together, whatever each file says of itself."""
     import yaml
@@ -401,19 +667,23 @@ def searches_a_day():
     assert total <= 30, total
     with open(os.path.join(run.ROOT, "config", "egypt", "employers.yaml"), encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
-    from engine import portals, sources
     for b in cfg["boards"]:
         assert b["ats"] in sources.BOARD_FETCHERS or b["ats"] in portals.BOARDS, b
     known = {"oracle", "workday", "phenom", "successfactors", "jibe", "avature", "attrax", "boards", "known_employers", "amazon", "ibm"}
     assert set(cfg) <= known | set(portals.READERS), set(cfg) - known
-    for kind, entries in cfg.items():  # health.json and the closing of roles go by name: no two alike
-        names = [e["name"] for e in entries if isinstance(e, dict) and "ats" not in e] if isinstance(entries, list) else []
-        assert len(names) == len(set(names)), kind
+    # health.json and the closing of roles go by name: no two alike, also where two readers read one system
+    ids = ["%s:%s" % (run.PORTAL_NAMES.get(kind, kind), e["name"]) for kind, entries in cfg.items() if isinstance(entries, list)
+           for e in entries if isinstance(e, dict) and "ats" not in e] + ["%s:%s" % (b["ats"], b["token"]) for b in cfg["boards"]]
+    assert len(ids) == len(set(ids)), sorted(x for x in set(ids) if ids.count(x) > 1)
     # the two workflows wait for each other, and each starts for its own country
     with open(os.path.join(run.ROOT, ".github", "workflows", "run-country.yml"), encoding="utf-8") as fh:
         job = yaml.safe_load(fh)["jobs"]["collect"]
     assert job["concurrency"] == {"group": "one-collector-at-a-time", "queue": "max", "cancel-in-progress": False}, job["concurrency"]
     assert job["env"]["COUNTRY"] == "${{ inputs.country }}" and job["steps"][0]["with"]["ref"] == "${{ github.ref }}"
+    # a full run that fails after its search leaves word of it (engine/when.py --searched)
+    assert "when.py --searched" in job["steps"][-1]["run"] and "failure()" in job["steps"][-1]["if"], job["steps"][-1]
+    with open(os.path.join(run.ROOT, ".gitignore"), encoding="utf-8") as fh:
+        assert os.path.basename(run.SEARCHED) in fh.read().split()
 
 
 def both_countries():
@@ -443,8 +713,10 @@ def main():
     assert workday_from_pc.paths_of(COUNTRIES["uae"])[0] == "data/latest_workday.md"
     both_countries()
     searches_a_day()
+    readers()
     whole_run()
     print("Egypt: offline end-to-end run passes")
+    days_in_a_row()
 
 
 if __name__ == "__main__":

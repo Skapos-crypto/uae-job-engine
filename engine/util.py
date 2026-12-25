@@ -532,7 +532,7 @@ LEVEL_RE = re.compile(
 FIRST_LEVEL_RE = re.compile(r"\bl1\b|\b(level|tier) ?(1|i)\b", re.I)  # "L1/L2 Support Engineer" covers the first level
 SENIOR_WORD_RE = re.compile(r"\b(senior|sr|snr)\b", re.I)
 JUNIOR_RE = re.compile(
-    r"\b(junior|jr|associate|graduate|grad|trainee|intern|internship|entry|fresh|apprentice|campus)\b",
+    r"\b(junior|jr|associate|graduate|grad|trainee|intern|internship|entry|fresh|apprentice|campus)\b" + HERE.junior_words,
     re.I,
 )
 
@@ -866,12 +866,18 @@ def fresh_ok(desc):
 
 # Recruiters write their mobile number and address into the text of an ad; the public files leave them out.
 PHONE_RE = re.compile(r"(?<!\w)(?:\+|00)\d[\d\s().-]{7,15}\d(?!\w)|(?<![\w.,/-])[0٠]\d(?:[\s-]?\d){7,10}(?![\w/])")
+# ... and the ways they write one without its plus sign: "201012345678", "wa.me/2010...", "010.1234.5678", "(02) 2345 6789".
+# Not a list of years ("batches 2010 2011 2012").
+BARE_PHONE_RE = re.compile(
+    r"(?<!\d)(?!(?:19|20)\d\d[\s.-]+(?:19|20)\d\d)(?:20|971)[\s.-]?(?:1[0125]|5\d)(?:[\s.-]?\d){7,8}(?!\d)|"
+    r"(?<!\d)0(?:1[0125]|5\d)(?:[\s.-]?\d){7,8}(?!\d)|\(0\d{1,2}\)(?:[\s.-]?\d){6,8}(?!\d)")
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 
 
 def public_text(text):
-    """A posting's words as they may stand in the public files: without phone numbers and email addresses."""
-    return PHONE_RE.sub("[phone]", EMAIL_RE.sub("[email]", text or ""))
+    """A posting's words as they may stand in the public files: without phone numbers and email addresses. Mask first,
+    cut after: half an address is still an address."""
+    return BARE_PHONE_RE.sub("[phone]", PHONE_RE.sub("[phone]", EMAIL_RE.sub("[email]", text or "")))
 
 
 def evidence(title, desc, reason):
@@ -899,6 +905,8 @@ def evidence(title, desc, reason):
         m = DISCIPLINE_DESC_RE.search(desc[:DISCIPLINE_LEAD])
     elif reason == "other-language":
         m = language_match(desc[:LANGUAGE_REACH])
+    if m is None:  # the country's own words for the same reason
+        m = next((x for _, why, rx, reach in HERE.desc_drops if why == reason for x in [rx.search(desc[:reach])] if x), None)
     return desc[max(0, m.start() - 80): m.end() + 80].strip() if m else ""
 
 

@@ -17,8 +17,9 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 from xml.etree import ElementTree
 
 from .country import ACTIVE as HERE
-from .sources import AV_FIELD_RE, SourceError, _board_job, _json, _page
-from .util import clean, parse_date, strip_html, today_dubai
+from .sources import (ATTRAX_ITEM_RE, ATTRAX_MAX_PAGES, ATTRAX_TILE_RE, ATTRAX_TITLE_RE, AV_FIELD_RE, SourceError, _board_job, _json,
+                      _page)
+from .util import clean, in_country, parse_date, strip_html, today_dubai
 
 # ---------------------------------------------------------------- shared by the readers below
 
@@ -81,7 +82,8 @@ def zohorecruit(http, board):
             continue
         place = _place(j.get("City"), j.get("State"), j.get("Country"))
         if j.get("Remote_Job") is True:
-            place = "%s (remote)" % place if place else "Remote"
+            # a remote job often names no place: one paid in Egyptian pounds is Egypt's
+            place = "%s (remote)" % place if place else "Remote, Egypt" if clean(j.get("Currency")) == "EGP" else "Remote"
         url = "https://%s/jobs/%s/%s" % (host, page, clean(j.get("id")))
         job = _board_job(board, "zohorecruit", j.get("Posting_Title") or j.get("Job_Opening_Name"), [place],
                          j.get("Date_Opened"), url, _zoho_text(j))
@@ -331,8 +333,11 @@ def taleo(http, emp):
                      "taleo %s" % emp["name"])
         if data.get("careerSectionUnAvailable"):
             raise SourceError("taleo %s: career section unavailable (switched off, or a wrong portal number)" % emp["name"])
-        total = (data.get("pagingData") or {}).get("totalCount") or 0
-        rows = data.get("requisitionList") or []
+        rows, total = data.get("requisitionList"), (data.get("pagingData") or {}).get("totalCount")
+        # an answer without its list is not an employer without openings: that would close all its roles. The count may
+        # be a job or two above what the pages hold (CIB 49 for 48)
+        if not isinstance(rows, list) or total is None or (not rows and total - len(seen) > (0 if page == 1 else 5)):
+            raise SourceError("taleo %s: no list of openings in the answer (page %d)" % (emp["name"], page))
         for q in rows:
             number, cols = clean(q.get("contestNo")), q.get("column") or []
             if not number or number in seen or not cols:
@@ -355,15 +360,16 @@ def taleo(http, emp):
                 "source_type": "employer",
                 "employer": emp["name"],
                 "sector": emp.get("sector", ""),
-                # e& Egypt writes the section behind the title: "MIS Analyst .Planning & support"
-                "title": re.sub(r"\\+", "", title),
+                # e& Egypt writes the section behind the title: "MIS Analyst .Planning & support". One of them reads
+                # like a senior's title: "CRM System Analyst.Customer and Partner Management"
+                "title": re.sub(r"\s*\.[^.]*\bPartner Management\s*$", "", re.sub(r"\\+", "", title)),
                 "location": where,
                 "posted": posted,
                 "url": "%s/%s/jobdetail.ftl?job=%s&lang=en" % (base, section, quote(number)),
                 "desc": "",
                 "_detail": ("taleo", base, section, number, country),
             })
-        if not rows or len(rows) < TALEO_PAGE or len(seen) >= total:
+        if not rows or page * TALEO_PAGE >= total:  # not by the rows: a page can be one short of 25
             break
     return jobs, {"total": total}
 
@@ -408,8 +414,11 @@ def recruitera(http, emp):
     for _ in range(RECRUITERA_MAX_PAGES):
         data = _json(http.get("%s/%s/opportunities?per_page=50%s" % (
             RECRUITERA, quote(site), "&cursor=%s" % quote(cursor) if cursor else "")), "recruitera %s" % emp["name"])
-        rows, meta = data.get("data") or [], data.get("meta") or {}
-        total = meta.get("found") or total
+        rows, meta = data.get("data"), data.get("meta") or {}
+        # as for Taleo: an answer without its list must not close the employer's roles
+        if not isinstance(rows, list) or "found" not in meta or (not rows and meta["found"] - len(jobs) > (0 if not jobs else 5)):
+            raise SourceError("recruitera %s: no list of openings in the answer" % emp["name"])
+        total = meta["found"] or total
         for j in rows:
             slug, days = clean(j.get("slug")), j.get("days_since_posting")
             where = clean(j.get("location"))
@@ -777,6 +786,8 @@ def phenom_country(http, emp):
     if not total and known and emp["country"] not in known:
         raise SourceError("phenom %s: the site knows no country %r; it knows %s"
                           % (emp["name"], emp["country"], ", ".join(sorted(known))[:160]))
+    if total and not jobs:
+        raise SourceError("phenom %s: says %d jobs but lists none" % (emp["name"], total))
     return jobs, {"total": total}
 
 
@@ -860,6 +871,9 @@ def shazamme(http, emp):
             "url": "%s/job-details/%s" % (base, slug),
             "desc": strip_html(j.get("fullDescription")),
         })
+    if not jobs:  # a wrong or changed site_id is answered with an empty list, not with an error
+        raise SourceError("shazamme %s: %d jobs in the feed, none in %s: the site id or the country field changed"
+                          % (emp["name"], len(data), emp.get("country") or "any country"))
     return jobs, {"all_jobs": len(data), "country_jobs": len(jobs)}
 
 
@@ -955,7 +969,7 @@ def _tb_date(m):
 
 
 def talentbrew_detail(http, url):
-    """(description, location) from the JobPosting data every TalentBrew job page carries."""
+    """The description, location and posting date from the JobPosting data every TalentBrew job page carries."""
     text = _page(http.get(url), "talentbrew detail")
     for block in TB_LD_RE.findall(text):
         try:
@@ -969,7 +983,7 @@ def talentbrew_detail(http, url):
                 a = (p or {}).get("address") or {}
                 names.append(", ".join(dict.fromkeys(
                     clean(a.get(k)) for k in ("addressLocality", "addressCountry") if clean(a.get(k)))))
-            return strip_html(d["description"]), "; ".join(n for n in dict.fromkeys(names) if n)
+            return _page_text(strip_html(d["description"]), d.get("datePosted"), "; ".join(n for n in dict.fromkeys(names) if n))
     i = text.find('class="ats-description')
     return strip_html(text[i:i + 40000].split("</section>", 1)[0].split(">", 1)[-1]) if i >= 0 else ""
 
@@ -984,12 +998,15 @@ TALENTERA_YEARS_RE = re.compile(r"Years of Experience\s*Min:\s*(\d+)(?:\s*Max:\s
 def talentera(http, emp):
     """Talentera career sites. Their job search is drawn by a script that needs a visit token, and
     robots.txt disallows its addresses with a query; the home page, however, shows the newest vacancies
-    (ten at Pulse) with city and date, which is enough for a site read every day."""
+    (ten at Pulse) with city and date, which is enough for a site read every day: a role that ten newer ones pushed off
+    the page has not closed ("partial" in the answer's meta, see run.source_read)."""
     base, country = emp["base"].rstrip("/"), clean(emp.get("country")).lower() or "egypt"
     text = _page(http.get(base + "/", headers={"Accept": "text/html"}), "talentera %s" % emp["name"])
     boxes = TALENTERA_BOX_RE.findall(text)
     if not boxes:
         raise SourceError("talentera %s: no vacancies on the home page" % emp["name"])
+    if not any(re.search(r'<a href="/en/[a-z-]+/jobs/', box) for box in boxes):
+        raise SourceError("talentera %s: no job link in the vacancy boxes" % emp["name"])
     jobs = []
     for box in boxes:
         link = re.search(r'<a href="(/en/([a-z-]+)/jobs/[^"]+-\d+/)"[^>]*>(.*?)</a>', box, re.S)
@@ -1010,7 +1027,7 @@ def talentera(http, emp):
             "desc": "",
             "_detail": ("talentera", url),
         })
-    return jobs, {"shown": len(boxes)}
+    return jobs, {"shown": len(boxes), "partial": True}
 
 
 def talentera_detail(http, url):
@@ -1069,26 +1086,333 @@ def luxoft(http, emp):
                 "desc": strip_html(field.group(1)) if field else "",
                 "_detail": ("luxoft", url),
             })
+        if page == 1 and not new and 'class="jobs__list__job' in text:
+            raise SourceError("luxoft: job cards found, none could be read")
         if new < 15:
             break
     return jobs, {"pages": page}
 
 
 def luxoft_detail(http, url):
-    """The description from the JobPosting data of a Luxoft job page, with its line on experience."""
+    """The description from the JobPosting data of a Luxoft job page, with its line on experience, and the posting date."""
     for block in LUXOFT_LD_RE.findall(_page(http.get(url, headers={"Accept": "text/html"}), "luxoft detail")):
         try:
             d = json.loads(block)
         except ValueError:
             continue
         if isinstance(d, dict) and d.get("@type") == "JobPosting":
-            return strip_html("%s %s" % (clean(d.get("description")), clean(d.get("experienceRequirements"))))
+            return _page_text(strip_html("%s %s" % (clean(d.get("description")), clean(d.get("experienceRequirements")))), d.get("datePosted"))
     return ""
+
+
+# ---------------------------------------------------------------- job pages with schema.org data (Attrax, Rabbit)
+
+LD_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+
+
+def _utf8(resp, what):
+    """The page's text, for the sites that send UTF-8 without saying so (requests would read it as Latin-1)."""
+    resp.encoding = "utf-8"
+    return _page(resp, what)
+
+
+def posting_detail(http, url):
+    """The description and posting date from the JobPosting data in a job page, for the sites whose list has neither."""
+    for block in LD_RE.findall(_utf8(http.get(url), "job page")):
+        try:
+            data = json.loads(block, strict=False)
+        except ValueError:
+            continue
+        for d in data if isinstance(data, list) else data.get("@graph") or [data]:
+            if isinstance(d, dict) and d.get("@type") == "JobPosting" and d.get("description"):
+                return _page_text(strip_html(d["description"]), clean(d.get("datePosted"))[:10])
+    return _page_text("")
+
+
+def _posting(kind, emp, title, location, url, posted=None, desc="", detail=None):
+    job = {"source": "%s:%s" % (kind, emp["name"]), "source_type": "employer", "employer": emp["name"],
+           "sector": emp.get("sector", ""), "title": clean(title), "location": location, "posted": posted, "url": url, "desc": desc}
+    if detail:
+        job["_detail"] = (detail, url)
+    return job
+
+
+# ---------------------------------------------------------------- Attrax, one country
+
+def attrax_country(http, emp):
+    """An Attrax site whose list can be limited to a country: query is the site's own filter for it ("options=845" is
+    Egypt at Delivery Hero, whose talabat and InstaShop jobs these are). The first page without a new job is the last.
+    The brand of a job is its employer; its date is on the job page."""
+    root = "{0.scheme}://{0.netloc}".format(urlparse(emp["base"]))
+    jobs, seen = [], set()
+    for page in range(1, ATTRAX_MAX_PAGES + 1):
+        text = _utf8(http.get("%s?%s&page=%d" % (emp["base"], emp["query"], page)), "attrax %s" % emp["name"])
+        new = 0
+        for jid, tile in ATTRAX_TILE_RE.findall(text):
+            title = ATTRAX_TITLE_RE.search(tile)
+            if jid in seen or not title:
+                continue
+            seen.add(jid)
+            new += 1
+            items = {}
+            for label, value in ATTRAX_ITEM_RE.findall(tile):
+                items.setdefault(strip_html(label).lower(), strip_html(value))
+            job = _posting("attrax", emp, strip_html(title.group(2)), items.get("location", ""),
+                           urljoin(root, html.unescape(title.group(1))), desc=items.get("description", ""), detail="posting")
+            jobs.append(dict(job, employer=items.get("brand") or emp["name"]))
+        if not new:
+            break
+    if not jobs and ("attrax-vacancy" not in text or "attrax-vacancy-tile" in text):
+        raise SourceError("attrax %s: no result list in the page, or none that could be read" % emp["name"])
+    return jobs, {"pages": page}
+
+
+# ---------------------------------------------------------------- Attrax, by the site's list of vacancies
+
+ATS_JOB_RE = re.compile(r"<loc>\s*([^<]*?/job/([^</]+?)-jid-(\d+))\s*</loc>")
+ATS_SHORT_RE = re.compile(r"\b(it|hr|f b|ii|iii|vip|vvip)\b", re.I)  # not "It", "Hr"
+
+
+def _ats_words(text):
+    """"it coordinator" -> "IT Coordinator"."""
+    return ATS_SHORT_RE.sub(lambda m: m.group(0).upper(), " ".join(w[0].upper() + w[1:] for w in text.split()))
+
+
+def attrax_sitemap(http, emp):
+    """A worldwide Attrax site (Accor: 6,180 jobs, 12 a page) cannot be paged through, and its robots.txt disallows the
+    country filter; the same file names a vacancy sitemap instead: one request, one address a job,
+    "/job/{title}-in-{hotel}-{town}-{country}-jid-{number}". So titles have no accents or punctuation, and the
+    description and date come from the job page."""
+    links = ATS_JOB_RE.findall(_page(http.get(emp["sitemap"], timeout=60), "attrax %s" % emp["name"]))
+    if not links:
+        raise SourceError("attrax %s: no vacancy in the sitemap" % emp["name"])
+    jobs, seen = [], set()
+    for url, slug, number in links:
+        title, cut, place = re.sub(r"-+", " ", unquote(html.unescape(slug))).strip().partition(" in ")
+        if not cut or number in seen or not in_country(place):
+            continue
+        seen.add(number)
+        where = _ats_words(place)
+        jobs.append(_posting("attrax", emp, _ats_words(re.sub(r"^en ", "", title)),
+                             where if HERE.place_name.lower() in where.lower() else "%s, %s" % (where, HERE.place_name),
+                             html.unescape(url), detail="posting"))
+    return jobs, {"total": len(links)}
+
+
+# ---------------------------------------------------------------- SuccessFactors, by the site's sitemap
+
+SFM_LOC_RE = re.compile(r"<loc>\s*([^<]*?/job/([^</]+)/(\d+)/?)\s*</loc>")
+SFM_ITEM_RE = re.compile(r"<item>(.*?)</item>", re.S)
+SFM_US_RE = re.compile(r"\b[A-Z]{2} \d{5}$")  # ".../Alexandria-Account-Manager-VA-22312/": Alexandria, Virginia
+SFM_TOWN_WORDS = 5                              # "10th of Ramadan City", "Dubai, United Arab Emirates"
+SFM_TOKEN_RE = re.compile(r'joblayouttoken-label"[^>]*>(.*?)</span>\s*<span[^>]*>(.*?)</span>', re.S)
+SFM_SLASH_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})$")
+
+
+def _sfm_field(item, name):
+    m = re.search(r"<%s>(.*?)</%s>" % (name, name), item, re.S)
+    return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip())) if m else ""
+
+
+def _sfm_place(slug):
+    """(place, title) from "Nasr City Site Engineer", or None when the address names no town of the country: the town
+    is the shortest run of leading words that is a place there. An address may also end with the country's name."""
+    words, country = slug.split(), HERE.place_name
+    if SFM_US_RE.search(slug):
+        return None
+    for n in range(1, min(SFM_TOWN_WORDS, len(words) - 1) + 1):
+        town = " ".join(words[:n]).strip(" ,")
+        if in_country(town):
+            rest = words[n:]
+            if rest[0].lower() == "city":
+                town, rest = town + " City", rest[1:]
+            title = " ".join(rest)
+            if title.lower().startswith(country.lower() + " "):  # "Dubai, United Arab Emirates Security Manager"
+                title = title[len(country) + 1:]
+            return "%s, %s" % (town, country), title
+    return (country, slug) if slug.lower().endswith(" " + country.lower()) else None
+
+
+def sf_sitemap(http, emp):
+    """The newer SuccessFactors sites answer the HTML search with an empty page whose script asks /services/, which
+    robots.txt disallows. Each still publishes /sitemap.xml: either a job feed (title, place and description of every
+    job), or one address a job, /job/{Town}-{Job-title}/{number}/, which gives the town and the title; the job page
+    then has the date and the description. An address without a town says nothing about the country: left out."""
+    base = "{0.scheme}://{0.netloc}".format(urlparse(emp["base"]))
+    text = _utf8(http.get(base + "/sitemap.xml", timeout=60), "successfactors %s" % emp["name"])
+    items, links = SFM_ITEM_RE.findall(text), SFM_LOC_RE.findall(text)
+    if not items and not links:
+        raise SourceError("successfactors %s: no job in its sitemap" % emp["name"])
+    jobs, seen = [], set()
+    for item in items:
+        place, url, title = (clean(_sfm_field(item, k)) for k in ("g:location", "link", "title"))
+        if url and url not in seen and in_country(place):
+            seen.add(url)
+            if title.endswith("(%s)" % place):
+                title = title[:-len(place) - 2].strip()
+            jobs.append(_posting("successfactors", emp, title, place, url, desc=strip_html(_sfm_field(item, "description"))))
+    for url, slug, number in links:
+        found = _sfm_place(clean(re.sub(r"[-_\s]+", " ", unquote(html.unescape(slug)))))
+        if found and number not in seen:
+            seen.add(number)
+            jobs.append(_posting("successfactors", emp, found[1], found[0], html.unescape(url), detail="sf_sitemap"))
+    return jobs, {"total": len(items) or len(links), "feed": bool(items)}
+
+
+def _sfm_date(value):
+    """A job page writes the date as its site does. 12/19/26 can only be month first, 24/12/2026 only day first; of
+    05/12/2026 the order is unknown, so it is left out."""
+    value = clean(value)
+    m = SFM_SLASH_RE.match(value)
+    if not m:
+        return parse_date(value.replace("-", " ") if re.search(r"[A-Za-z]{4,}", value) else value)
+    a, b, y = (int(x) for x in m.groups())
+    if (a > 12) == (b > 12) and a != b:
+        return None
+    try:
+        return datetime(y + 2000 if y < 100 else y, *((b, a) if a > 12 else (a, b))).date()
+    except ValueError:
+        return None
+
+
+def sf_sitemap_detail(http, url):
+    """The description of a newer SuccessFactors job page, with the date and place it states in labelled fields."""
+    text = _utf8(http.get(url), "successfactors detail")
+    i = text.find("jobDisplayShell")
+    if i < 0:
+        return _page_text("")
+    block = re.sub(r"<(style|script)\b[^>]*>.*?</\1>", " ", text[i:], flags=re.S)
+    block = re.split(r'id="(?:footer|similar-jobs|job-?alert)[^"]*"|class="[^"]*\b(?:footer|similarJobs)\b', block, maxsplit=1)[0]
+    facts = {strip_html(k).strip(" :").lower(): strip_html(v) for k, v in SFM_TOKEN_RE.findall(block)}
+    posted = next((v for k, v in facts.items() if re.search(r"start date|post(?:ed|ing) date|date posted", k) and "end" not in k.split()), "")
+    places = [v for k, v in facts.items() if re.match(r"(job )?(location|country)\b", k) and v]
+    return _page_text(strip_html(re.sub(r"<[^>]*$", "", block.split(">", 1)[-1])), _sfm_date(posted), ", ".join(dict.fromkeys(places)))
+
+
+# ---------------------------------------------------------------- Avature pipelines (Deloitte Middle East)
+
+AVP_LINK_RE = re.compile(r'<a\b[^>]*href="([^"]+/(?:Job|Pipeline)Detail/[^"]+)"[^>]*>(.*?)</a>', re.S)
+AVP_PLACE_RE = re.compile(r'<span class="list-item-(?:location|country|jobCountry)">\s*(.*?)\s*</span>', re.S)
+AVP_DATE_RE = re.compile(r"\b\d{1,2}-[A-Z][a-z]{2}-20\d\d\b")
+
+
+def avature_pipelines(http, emp):
+    """An Avature portal that calls its openings pipelines: the list of its own search for the country's name, 6 a page.
+    It states no number of results, so the first page without a new one is the last. Its job pages read like those of
+    the folder portals (avature_folders_detail)."""
+    country, what = emp.get("country") or HERE.place_name, "avature %s" % emp["name"]
+    base, jobs, seen, text = "%s/SearchJobs/%s/" % (emp["base"].rstrip("/"), quote(country)), [], set(), ""
+    for _ in range(AVF_MAX_PAGES):
+        text = _page(http.get("%s?pipelineRecordsPerPage=6&pipelineOffset=%d" % (base, len(seen))), what)
+        if 'name="search"' not in text:
+            raise SourceError("%s: not a search page" % what)
+        before = len(seen)
+        for row in AVF_ARTICLE_RE.findall(text):
+            link = AVP_LINK_RE.search(row)
+            url = html.unescape(link.group(1)) if link else ""
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            place, date = AVP_PLACE_RE.search(row), AVP_DATE_RE.search(strip_html(row))
+            where = strip_html(place.group(1)) if place else ""
+            if not where or "multiple" in where.lower():
+                where = "Multiple locations; %s" % country
+            jobs.append(_posting("avature", emp, strip_html(link.group(2)), where, url,
+                                 parse_date(date.group(0)) if date else None, detail="avature_folders"))
+        if len(seen) == before:
+            break
+    else:
+        return jobs, {"total": len(jobs), "capped": True}
+    if not jobs and re.search(r"/(?:Job|Pipeline)Detail/|article--result", text):
+        raise SourceError("%s: its rows could not be read" % what)
+    return jobs, {"total": len(jobs)}
+
+
+# ---------------------------------------------------------------- SAP
+
+SAP_JOBS_RE = re.compile(r'\\"jobs\\":(\[.*?\]),\\"brands\\"', re.S)
+SAP_COUNT_RE = re.compile(r'\\"totalPages\\":(\d+),\\"totalJobs\\":(\d+)')
+
+
+def sap(http, emp):
+    """jobs.sap.com/en/jobs/?country=Egypt: the result list is JSON inside the page. robots.txt disallows keywords and
+    places in the address, not the country. The list has no descriptions, and job pages are not opened."""
+    jobs, page, pages, total = [], 1, 1, 0
+    while page <= min(pages, 10):
+        text = _page(http.get("%s/en/jobs/?country=%s%s" % (emp["base"].rstrip("/"), quote(emp.get("country") or HERE.place_name),
+                                                           "&page=%d" % page if page > 1 else "")), "sap")
+        found, count = SAP_JOBS_RE.search(text), SAP_COUNT_RE.search(text)
+        try:
+            rows = json.loads(json.loads('"%s"' % found.group(1)))
+            pages, total = int(count.group(1)), int(count.group(2))
+        except (AttributeError, ValueError):
+            raise SourceError("sap: no job list in the page")
+        jobs += [_posting("sap", emp, j.get("title"), clean(j.get("locations")), urljoin(emp["base"], clean(j.get("url"))),
+                          parse_date(clean(j.get("displayDate"))[:10])) for j in rows]
+        page += 1
+    if total and not jobs:
+        raise SourceError("sap: says %d jobs but lists none" % total)
+    return jobs, {"total": total}
+
+
+# ---------------------------------------------------------------- Danone
+
+DANONE_CARD_RE = re.compile(r'<article class="cmp-contentfragment [^>]*danone-job-model"(.*?)</article>', re.S)
+DANONE_FILTER = "841462520_group.propertyvalues"  # the name the site's own country filter has in its address
+DANONE_PAGE, DANONE_MAX = 12, 240
+
+
+def danone(http, emp):
+    """careers.danone.com with its own country filter, 12 jobs a page: each card carries the title, city, country, date
+    and text of a job."""
+    country, jobs = emp.get("country") or HERE.place_name, []
+    for offset in range(0, DANONE_MAX, DANONE_PAGE):
+        text = _utf8(http.get("%s?%s.property=jcr%%3Acontent%%2Fdata%%2Fmaster%%2Fcountry&%s.operation=equals&%s.0_values=%s&p.offset=%d&p.limit=%d"
+                              % (emp["base"], DANONE_FILTER, DANONE_FILTER, DANONE_FILTER, quote(country), offset, DANONE_PAGE)), "danone")
+        if DANONE_FILTER not in text:
+            raise SourceError("danone: the country filter is gone")
+        cards = DANONE_CARD_RE.findall(text)
+        if not cards and not jobs and "danone-job-model" in text:
+            raise SourceError("danone: its cards could not be read")
+        for card in cards:
+            d = {k: html.unescape(v) for k, v in re.findall(r'\b(title|city|country|posted|description)="([^"]*)"', card)}
+            link = re.search(r'href="([^"]*/jobs/[^"]+)"', card)
+            if not link or not d.get("title") or d.get("country") != country:
+                raise SourceError("danone: a card could not be read, or the country filter was not applied")
+            jobs.append(_posting("danone", emp, d["title"], _place(d.get("city"), country), urljoin(emp["base"], html.unescape(link.group(1))),
+                                 parse_date(int(d["posted"])) if clean(d.get("posted")).isdigit() else None, strip_html(d.get("description"))))
+        if len(cards) < DANONE_PAGE:
+            break
+    return jobs, {"total": len(jobs)}
+
+
+# ---------------------------------------------------------------- Rabbit
+
+RABBIT_CARD_RE = re.compile(r'<div class="cats-card"([^>]*)>\s*<a class="cats-card-inner" href="([^"]+)"', re.S)
+
+
+def rabbit(http, emp):
+    """rabbitmart.com/careers/: a card for each opening, whose data- attributes carry the whole posting; the date is on
+    the job page. Its shops are all in Egypt, which a place leaves out ("Interested in Rabbit?" is no opening)."""
+    text = _page(http.get(emp["base"]), "rabbit")
+    jobs, cards = [], RABBIT_CARD_RE.findall(text)
+    if not cards:  # the standing "Interested in Rabbit?" is always there
+        raise SourceError("rabbit: no card in the page")
+    for attrs, url in cards:
+        f = {k: clean(html.unescape(v)) for k, v in re.findall(r'\bdata-([a-z-]+)="([^"]*)"', attrs)}
+        if f.get("title") and not f["title"].lower().startswith("interested in"):
+            place, country = f.get("location") or "", emp.get("country") or HERE.place_name
+            jobs.append(_posting("rabbit", emp, f["title"], place if country.lower() in place.lower() else _place(place, country), html.unescape(url),
+                                 desc=strip_html(" ".join(f.get(k, "") for k in ("description", "responsibilities", "requirements"))), detail="posting"))
+    return jobs, {"total": len(jobs)}
 
 
 BOARDS = {"zohorecruit": zohorecruit, "jazzhr": jazzhr, "manatal": manatal, "breezy": breezy, "recruitee": recruitee,
           "bamboohr": bamboohr}
 READERS = {"taleo": taleo, "recruitera": recruitera, "eightfold": eightfold, "avature_folders": avature_folders, "phenom_country": phenom_country,
-          "concentrix": concentrix, "shazamme": shazamme, "talentbrew": talentbrew, "talentera": talentera, "luxoft": luxoft}
+          "concentrix": concentrix, "shazamme": shazamme, "talentbrew": talentbrew, "talentera": talentera, "luxoft": luxoft,
+           "attrax_country": attrax_country, "attrax_sitemap": attrax_sitemap, "sf_sitemap": sf_sitemap, "avature_pipelines": avature_pipelines,
+           "sap": sap, "danone": danone, "rabbit": rabbit}
 DETAILS = {"zohorecruit": zohorecruit_detail, "manatal": manatal_detail, "bamboohr": bamboohr_detail, "taleo": taleo_detail, "recruitera": recruitera_detail,
-          "eightfold": eightfold_detail, "avature_folders": avature_folders_detail, "talentbrew": talentbrew_detail, "talentera": talentera_detail, "luxoft": luxoft_detail}
+          "eightfold": eightfold_detail, "avature_folders": avature_folders_detail, "talentbrew": talentbrew_detail, "talentera": talentera_detail, "luxoft": luxoft_detail,
+           "posting": posting_detail, "sf_sitemap": sf_sitemap_detail}

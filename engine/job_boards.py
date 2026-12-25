@@ -41,11 +41,13 @@ def wuzzuf(http, emp):
     robots.txt (24 December 2026, all its "User-agent: *" groups together, wildcards honoured) allows the listing
     pages /a/...-jobs-in-egypt with ?start=N and disallows keyword search (?q=, "Block search queries"), filters and
     tracking parameters. So this never searches: it reads the one listing of everything and stops where the last
-    read began. Do not add ?q= or filters to it. emp: list, hours (36), max_pages (12), gap."""
+    read began. Do not add ?q= or filters to it. emp: list, hours (36), max_pages (12), gap; days_missed (from
+    run.py): it then reaches back over the days whose read failed or never ran, three at most."""
     http.set_gap("wuzzuf.net", emp.get("gap", WUZZUF_GAP))
     slug = emp.get("list") or "jobs-in-egypt"
-    since = _cairo_now() - timedelta(hours=emp.get("hours", WUZZUF_HOURS))
-    budget = emp.get("max_pages", WUZZUF_MAX_PAGES)
+    missed = min(emp.get("days_missed", 0), 3)
+    since = _cairo_now() - timedelta(hours=emp.get("hours", WUZZUF_HOURS) + 24 * missed)
+    budget = emp.get("max_pages", WUZZUF_MAX_PAGES) + 8 * missed
     jobs, meta = {}, {"list": slug, "pages": 0, "since": since.strftime("%Y-%m-%d %H:%M")}
     for page in range(budget):
         what = "wuzzuf %s page %d" % (slug, page)
@@ -101,6 +103,12 @@ def _wuzzuf_rows(text, path, what):
     return rows, listing.get("totalResultsCount") or 0
 
 
+def _hidden(ad):
+    """The name of an employer that hides its own: with the ad's number, since a job is known by its employer and title,
+    and two hidden employers are not one. No brackets: the comparison of names drops what stands in them."""
+    return "Confidential ad %s" % ad
+
+
 def _wuzzuf_job(posting, companies):
     a = posting["attributes"]
     ref = ((posting.get("relationships") or {}).get("company") or {}).get("data") or {}
@@ -121,7 +129,7 @@ def _wuzzuf_job(posting, companies):
     job = {
         "source": "wuzzuf",
         "source_type": "wuzzuf",
-        "employer": clean(company.get("name")) or "Confidential",  # the poster hid the name
+        "employer": clean(company.get("name")) or _hidden(clean(a.get("uri")).rsplit("/", 1)[-1].split("-")[0]),
         "sector": "",
         "title": title,
         "location": ", ".join(clean((place.get(k) or {}).get("name")) for k in ("area", "city", "country")
@@ -240,7 +248,7 @@ def _egyincs_job(p, tags, employer):
     job = {
         "source": "egyincs",
         "source_type": "egyincs",
-        "employer": company or "Confidential",
+        "employer": company or _hidden(clean(p.get("id"))),
         "sector": "",
         "title": title,
         "location": ", ".join(_egyincs_places(tags) + ["Egypt"]),
