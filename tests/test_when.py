@@ -1,7 +1,14 @@
 """Which wake-up does the work. Run: python -m tests.test_when"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 from datetime import datetime
 
 from engine.country import COUNTRIES
+from engine import when
 from engine.when import DUBAI, decide, latest_path, moment, parse
 
 
@@ -36,6 +43,13 @@ def main():
         # a code push in the morning counts as that morning's career-systems run
         ("2026-11-14 07:37", "2026-11-14 07:20", "2026-11-13 13:05", "skip"),
         ("2026-11-14 07:07", "2026-11-14 06:20", "2026-11-13 13:05", "systems"),
+        # yesterday's full run was started by hand at 10:00, before its hour: yesterday was not missed, and today's
+        # comes at its own time
+        ("2026-11-15 07:07", "2026-11-14 10:30", "2026-11-14 10:30", "systems"),
+        ("2026-11-15 13:07", "2026-11-15 07:10", "2026-11-14 10:30", "full"),
+        # a full run that failed after its search: the list still gets its run, the job sites are not asked again
+        ("2026-11-14 13:37", "2026-11-14 07:08", "2026-11-14 13:09", "systems"),
+        ("2026-11-14 14:07", "2026-11-14 13:40", "2026-11-14 13:09", "skip"),
         # a repository that has never run: everything at once
         ("2026-11-14 03:07", None, None, "full"),
     ]
@@ -68,7 +82,33 @@ def main():
     for country in COUNTRIES.values():  # the same folder as the engine's
         assert latest_path(country.key).replace("\\", "/").endswith("/%s/latest.json" % country.data_label), country.key
     assert latest_path("") == latest_path("uae") != latest_path("egypt")
-    print("all %d wake-up cases pass" % (len(cases) + 21))
+    failed_run()
+    print("all %d wake-up cases pass" % (len(cases) + 24))
+
+
+def failed_run():
+    """engine/when.py --searched, as the workflow calls it after a full run that failed."""
+    tmp = tempfile.mkdtemp()
+    try:
+        for folder in ("engine", "data"):
+            os.makedirs(os.path.join(tmp, folder))
+        shutil.copy(when.__file__, os.path.join(tmp, "engine", "when.py"))
+        path, before = os.path.join(tmp, "data", "latest.json"), {"generated": {"dubai": "2026-11-14 07:08", "last_full": "2026-11-13 13:05"}, "jobs": [{"title": "é"}]}
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(before, fh, ensure_ascii=False, indent=1)
+
+        def after():
+            env = {k: v for k, v in os.environ.items() if k != "COUNTRY"}
+            subprocess.run([sys.executable, os.path.join(tmp, "engine", "when.py"), "--searched"], check=True, capture_output=True, env=env)
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
+        assert after() == before  # it failed before it searched: the next wake-up makes the full run
+        open(os.path.join(tmp, when.SEARCHED), "w").close()
+        got = after()
+        assert got["jobs"] == before["jobs"] and got["generated"]["dubai"] == "2026-11-14 07:08", got
+        assert (datetime.now(DUBAI) - parse(got["generated"]["last_full"])).total_seconds() < 120, got
+    finally:
+        shutil.rmtree(tmp)
 
 
 if __name__ == "__main__":

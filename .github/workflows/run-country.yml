@@ -89,3 +89,17 @@ jobs:
           done
           echo "could not push the results after 6 tries" >&2
           exit 1
+
+      # The job sites are searched once a day. A full run that failed after its search would leave no record of it,
+      # and every later wake-up of the day would search again: write it down, and the next one reads the career
+      # systems only.
+      - name: Record the search of a full run that failed
+        if: (failure() || cancelled()) && steps.when.outputs.mode == 'full'
+        run: |
+          git fetch -q origin "$GITHUB_REF_NAME"
+          git reset -q --hard FETCH_HEAD
+          python3 engine/when.py --searched
+          if git diff --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -a -m "jobs $COUNTRY: the full run failed after its search"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

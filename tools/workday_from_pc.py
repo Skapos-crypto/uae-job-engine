@@ -46,6 +46,8 @@ import io
 import json
 import os
 import random
+import re
+import shutil
 import subprocess
 import sys
 import time
@@ -57,20 +59,156 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 
+# ---------------------------------------------------------------- git, and the checkout this job keeps
+# Above the collector's own code: when that does not load, rescue() still has to bring its repair in.
+
+GIT_TRIES, GIT_WAIT = 3, 30  # a git step that fails is tried again, its exit code logged
+# A connection that died while the PC slept ends a git step after a minute instead of holding the task until its
+# 30-minute limit, and a sign-in that has expired fails instead of opening a window nobody sees.
+GIT = ["git", "-C", REPO, "-c", "http.lowSpeedLimit=1", "-c", "http.lowSpeedTime=60"]
+os.environ.update(GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
+OLD_LOCK = 30 * 60  # seconds: the scheduled task never runs longer, so an older lock file belongs to nobody
+# the files this script writes, for whichever country, at the end of a line of git's
+OURS_RE = re.compile(r"(?:^|\s)data/(?:[a-z]+/)?(?:latest_workday\.md|latest_bayt\.md|pc_roles\.json)$")
+
+
+def git(*args, check=True):
+    """A git command in this checkout. One that fails is tried again GIT_TRIES times, GIT_WAIT seconds
+    apart, and its exit code is logged (a PC that has just woken up can fail one with no message)."""
+    shown = " ".join(a for a in args if a != "-c" and not a.startswith("user."))[:60]
+    for attempt in range(1, GIT_TRIES + 1):
+        # No console window: started from the scheduled task's windowless Python, git got a console
+        # that was closed at once and exited 0xC000013A (as if by Ctrl+C), on 4 of 9 days in November.
+        p = subprocess.run(GIT + list(args), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if not check or p.returncode == 0:
+            return p
+        reason = "exit %d (0x%08X): %s" % (p.returncode, p.returncode & 0xFFFFFFFF,
+                                           (p.stderr or p.stdout).strip()[:300] or "no message")
+        if attempt < GIT_TRIES:
+            print("git %s failed, %s; trying again in %d s" % (shown, reason, GIT_WAIT))
+            time.sleep(GIT_WAIT)
+    raise SystemExit("git %s failed %d times, %s" % (shown, GIT_TRIES, reason))
+
+
+def clear_locks():
+    """Delete the lock files that a git command left when it was stopped half way (the task's time limit, a
+    shutdown): with them, every later one fails. True when git was changing this checkout's files at that moment."""
+    cut_short = False
+    for folder, _, names in os.walk(os.path.join(REPO, ".git")):
+        for name in names:
+            path = os.path.join(folder, name)
+            try:
+                if name.endswith(".lock") and time.time() - os.path.getmtime(path) > OLD_LOCK:
+                    os.remove(path)
+                    print("removed %s, left by a git command that was stopped" % os.path.relpath(path, REPO))
+                    cut_short = cut_short or name == "index.lock"
+            except OSError:
+                pass
+    return cut_short
+
+
+def stop_rebase():
+    """Put back a rebase of this task's own commits that was stopped half way. One of anybody else's is not touched."""
+    for folder in (os.path.join(REPO, ".git", d) for d in ("rebase-merge", "rebase-apply")):
+        if not os.path.isdir(folder):
+            continue
+        try:
+            with open(os.path.join(folder, "orig-head"), encoding="utf-8") as fh:
+                tip = fh.read().strip()
+        except OSError:
+            tip = ""
+        if tip and not all(own_commit(c) for c in git("rev-list", "origin/main.." + tip).stdout.split()):
+            raise SystemExit("--publish needs a checkout kept only for it; somebody is rebasing in this one")
+        git("rebase", "--abort", check=False)
+        shutil.rmtree(folder, ignore_errors=True)  # stopped before it could write down what to put back
+
+
+def update_checkout(who=()):
+    """Bring a checkout kept for this job up to date, whatever a run that was stopped half way left in it: its files
+    and commits are replaced by today's read, so nothing of them may stop today's. Refuses a checkout that holds
+    anybody else's work. True when the code on disk may no longer be the code this process loaded."""
+    before = git("rev-parse", "HEAD").stdout
+    # a note that an update was cut short: the lock that says so is gone after clear_locks(), and this run may itself
+    # stop before the checkout is set right (no network yet, just after the PC woke up)
+    note = os.path.join(REPO, ".git", "cut-short")
+    if clear_locks():
+        open(note, "w").close()
+    cut_short = os.path.exists(note)
+    stop_rebase()
+    # every untracked file by its own name: git shows a folder it does not know yet as the folder only
+    status = git("status", "--porcelain", "--untracked-files=all").stdout.splitlines()
+    other = [line for line in status if not OURS_RE.search(line)]
+    if other and not cut_short and not any(line.startswith("??") for line in other):
+        # stopped a moment later, with no lock left: then every file is already as origin/main has it
+        differ = git("diff", "--name-only", "origin/main", check=False)
+        cut_short = differ.returncode == 0 and not [p for p in differ.stdout.splitlines() if not OURS_RE.search(p)]
+    if other and not cut_short:
+        raise SystemExit("--publish needs a checkout kept only for it; this one has other changes: %s" % other[:3])
+    if other:
+        open(note, "w").close()
+    git("fetch", "--quiet", "origin", "main")
+    local = git("rev-list", "origin/main..HEAD").stdout.split()
+    theirs = [c for c in local if not own_commit(c)]
+    if os.path.exists(note) and (theirs or not other):
+        os.remove(note)
+    if theirs:
+        raise SystemExit("--publish will not touch a checkout with commits that are not on origin/main "
+                         "and not its own: %s" % ", ".join(c[:7] for c in theirs))
+    if other:
+        # git was stopped while it brought a new version in: some files are new, some old, some not known to git yet.
+        # What it left is kept once, in case this is not the checkout it was meant for
+        git("diff", "--binary", "--output=" + os.path.join(REPO, ".git", "cut-short.patch"), "HEAD", check=False)
+        git("reset", "--quiet", "--hard", "origin/main")
+        for path in git("ls-files", "--others", "--exclude-standard", "-z").stdout.split("\0"):
+            if path and not OURS_RE.search(path):  # new in that update, and gone again from the one fetched now
+                kept = os.path.join(REPO, ".git", "cut-short-files", *path.split("/"))
+                os.makedirs(os.path.dirname(kept), exist_ok=True)
+                os.replace(os.path.join(REPO, *path.split("/")), kept)
+        os.remove(note)
+        print("an update of this checkout had been cut short: it is set back to origin/main (what it left is in .git/cut-short*)")
+        return True
+    git("reset", "--quiet", "--hard", "HEAD")  # a leftover of an interrupted run, staged or not
+    unknown = [line[3:] for line in status if line.startswith("??")]
+    if unknown:
+        git("clean", "--quiet", "--force", "--", *unknown, check=False)  # ... and one git does not know yet
+    if not local:
+        git("merge", "--ff-only", "--quiet", "origin/main")
+    elif git(*who, "rebase", "--quiet", "origin/main", check=False).returncode == 0:  # it writes the commit again
+        # a run whose push failed leaves its own commit behind
+        print("an earlier unpushed commit of this task now goes out with today's")
+    else:
+        git("rebase", "--abort", check=False)
+        git("reset", "--quiet", "--hard", "origin/main")
+        print("an earlier unpushed commit of this task no longer fits origin/main: dropped, today's read replaces it")
+    return git("rev-parse", "HEAD").stdout != before
+
+
+def own_commit(sha):
+    """True for a commit this task made: a "pc:" (or older "workday:") message, touching only its files."""
+    subject = git("log", "-1", "--format=%s", sha).stdout.strip()
+    paths = [p for p in git("show", "--name-only", "--format=", sha).stdout.splitlines() if p.strip()]
+    return subject.startswith(("pc: ", "workday: ")) and bool(paths) and all(OURS_RE.search(p) for p in paths)
+
+
 def rescue():
     """The collector's code does not even load: say so in the log and, for a task with a checkout of its own, fetch
     the newest code and start again with that. Without this a broken update could never be repaired from GitHub."""
     argv = sys.argv[1:]
-    if "--log" in argv:
-        with open(argv[argv.index("--log") + 1], "a", encoding="utf-8") as fh:
-            fh.write("--- %s: the collector's code does not load\n%s" % (time.strftime("%Y-%m-%d %H:%M"), traceback.format_exc()))
+
+    def value(flag):
+        return argv[argv.index(flag) + 1] if flag in argv[:-1] else ""
+
+    if value("--log"):
+        sys.stdout = sys.stderr = open(value("--log"), "a", encoding="utf-8", buffering=1)
+    print("--- %s: the collector's code does not load\n%s" % (time.strftime("%Y-%m-%d %H:%M"), traceback.format_exc()))
     if "--publish" not in argv or "--updated" in argv:
         return 1
-    quiet = {"capture_output": True, "text": True, "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
-    before = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], **quiet).stdout
-    subprocess.run(["git", "-C", REPO, "fetch", "--quiet", "origin", "main"], **quiet)
-    subprocess.run(["git", "-C", REPO, "merge", "--ff-only", "--quiet", "origin/main"], **quiet)
-    if subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], **quiet).stdout == before:
+    try:
+        if not update_checkout(["-c", "user.name=" + value("--author-name"), "-c", "user.email=" + value("--author-email")]):
+            return 1
+    except SystemExit as stop:
+        print("stopped: %s" % stop)
         return 1
     return subprocess.call([sys.executable, os.path.abspath(__file__)] + argv + ["--updated"])
 
@@ -99,7 +237,6 @@ TABLE = ["| # | New | Role | Employer | City | Lane | Posted | Found on | Notes 
 BAYT_LEVELS = {"entry level": "entry level", "mid career": "mid-senior level", "management": "director",
                "executive/director": "director", "senior executive": "director", "student/internship": "internship"}
 BAYT_PAUSE = (8, 15)  # seconds between two Bayt searches
-GIT_TRIES, GIT_WAIT = 3, 30  # a git step that fails is tried again, its exit code logged
 
 
 def paths_of(country):
@@ -273,80 +410,30 @@ def render_idle(ok, total, last_read):
         % (ok, total, last_read or "never")]) + "\n"
 
 
-def git(*args, check=True):
-    """A git command in this checkout. One that fails is tried again GIT_TRIES times, GIT_WAIT seconds
-    apart, and its exit code is logged (a PC that has just woken up can fail one with no message)."""
-    shown = " ".join(a for a in args if a != "-c" and not a.startswith("user."))[:60]
-    for attempt in range(1, GIT_TRIES + 1):
-        # No console window: started from the scheduled task's windowless Python, git got a console
-        # that was closed at once and exited 0xC000013A (as if by Ctrl+C), on 4 of 9 days in November.
-        p = subprocess.run(["git", "-C", REPO] + list(args), capture_output=True, text=True,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        if not check or p.returncode == 0:
-            return p
-        reason = "exit %d (0x%08X): %s" % (p.returncode, p.returncode & 0xFFFFFFFF,
-                                           (p.stderr or p.stdout).strip()[:300] or "no message")
-        if attempt < GIT_TRIES:
-            print("git %s failed, %s; trying again in %d s" % (shown, reason, GIT_WAIT))
-            time.sleep(GIT_WAIT)
-    raise SystemExit("git %s failed %d times, %s" % (shown, GIT_TRIES, reason))
-
-
-def update_checkout(who=()):
-    """Bring a checkout kept for this job up to date. Refuses one that holds anybody's work."""
-    ours = tuple(path for country in COUNTRIES.values() for path in paths_of(country))
-    # every untracked file by its own name: git shows a folder it does not know yet as the folder only
-    status = git("status", "--porcelain", "--untracked-files=all").stdout.splitlines()
-    other = [line for line in status if not line.endswith(ours)]
-    if other:
-        raise SystemExit("--publish needs a checkout kept only for it; this one has other changes: %s" % other[:3])
-    for path in ours:
-        git("checkout", "--", path, check=False)  # a leftover of an interrupted run
-    git("clean", "--quiet", "--force", "--", *ours, check=False)  # ... and one git does not know yet
-    git("fetch", "--quiet", "origin", "main")
-    local = git("rev-list", "origin/main..HEAD").stdout.split()
-    if local:
-        # A run whose push failed leaves its own commit behind. Put it back on top of origin/main, to
-        # go out with today's push; a commit of anybody else's is never touched.
-        theirs = [c for c in local if not own_commit(c, ours)]
-        if theirs:
-            raise SystemExit("--publish will not touch a checkout with commits that are not on origin/main "
-                             "and not its own: %s" % ", ".join(c[:7] for c in theirs))
-        if git(*who, "rebase", "--quiet", "origin/main", check=False).returncode:  # it writes the commit again
-            git("rebase", "--abort", check=False)
-            raise SystemExit("could not put this checkout's own unpushed commit back on top of origin/main")
-        print("an earlier unpushed commit of this task now goes out with today's")
-        return
-    git("merge", "--ff-only", "--quiet", "origin/main")
-
-
-def own_commit(sha, ours):
-    """True for a commit this task made: a "pc:" (or older "workday:") message, touching only its files."""
-    subject = git("log", "-1", "--format=%s", sha).stdout.strip()
-    paths = [p for p in git("show", "--name-only", "--format=", sha).stdout.splitlines() if p.strip()]
-    return subject.startswith(("pc: ", "workday: ")) and bool(paths) and all(p in ours for p in paths)
-
-
 def publish(name, email, stamp, country=HERE):
-    """Commit a country's files and push them; a push that lost a race is rebased and tried again."""
+    """Commit a country's files and push them, with whatever an earlier run could not push; a push that lost a race is
+    rebased and tried again."""
     who = ["-c", "user.name=" + name, "-c", "user.email=" + email]
     paths = [p for p in paths_of(country) if os.path.exists(os.path.join(REPO, *p.split("/")))]
     if not paths:
         print("nothing was written for %s, nothing pushed" % country.label)
         return
     git("add", *paths)
-    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+    if git("diff", "--cached", "--quiet", check=False).returncode:
+        what = "Workday and Bayt" if country.key == "uae" else "Workday, %s" % country.label
+        git(*who, "commit", "--quiet", "-m", "pc: %s, %s Dubai" % (what, stamp))
+    elif not git("rev-list", "origin/main..HEAD").stdout.strip():
         print("nothing changed, nothing pushed")
         return
-    what = "Workday and Bayt" if country.key == "uae" else "Workday, %s" % country.label
-    git(*who, "commit", "--quiet", "-m", "pc: %s, %s Dubai" % (what, stamp))
     for _ in range(3):
         if git("push", "--quiet", "origin", "HEAD:main", check=False).returncode == 0:
             print("pushed %s" % ", ".join(paths))
             return
         git("fetch", "--quiet", "origin", "main")
-        git(*who, "rebase", "--quiet", "origin/main")
-    raise SystemExit("could not push after three tries; the commit stays in this checkout")
+        if git(*who, "rebase", "--quiet", "origin/main", check=False).returncode:
+            git("rebase", "--abort", check=False)  # somebody changed the same file on GitHub: the next run sorts it out
+            break
+    raise SystemExit("could not push; the commit stays in this checkout")
 
 
 def write(name, text):
@@ -391,9 +478,7 @@ def main(argv=None):
         if args.publish and not (args.author_name and args.author_email):
             raise SystemExit("--publish needs --author-name and --author-email")
         if args.publish and not args.updated:
-            before = git("rev-parse", "HEAD").stdout.strip()
-            update_checkout(["-c", "user.name=" + args.author_name, "-c", "user.email=" + args.author_email])
-            if git("rev-parse", "HEAD").stdout.strip() != before:
+            if update_checkout(["-c", "user.name=" + args.author_name, "-c", "user.email=" + args.author_email]):
                 # this process loaded the filters before the update: the new ones run in a fresh process
                 print("checkout updated to %s: running again with its code" % git("rev-parse", "--short", "HEAD").stdout.strip())
                 sys.stdout.flush()
@@ -450,9 +535,10 @@ def read_country(args):
     elif employers:
         records, answered, refused = read(employers, state_dir, today)
         print("%d of %d Workday employers answered in %.0fs" % (len(answered), len(employers), time.time() - t0))
+        # one "too many requests" is Workday's for every employer: the next country is not asked today
+        args.refused = any("429" in why for why in refused.values())
         if len(answered) * 2 < len(employers):
             print("too few answered: %s is left as it was. %s" % (FILE, dict(list(refused.items())[:3])))
-            args.refused = any("429" in why for why in refused.values())
             status = 1
         else:
             read_at = datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")

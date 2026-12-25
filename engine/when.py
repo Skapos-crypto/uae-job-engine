@@ -7,6 +7,8 @@ and this script decides from the clock: the first wake-up after each target time
 that run, and any other wake-up exits within seconds.
 
 Prints "mode=full", "mode=systems" or "mode=skip" (the workflow appends it to $GITHUB_OUTPUT).
+With --searched, after a full run that failed, it writes into the country's list that the job sites were
+searched, if they were: the day's later wake-ups must not search them again (remember_search).
 COUNTRY says whose last runs to look at (data/latest.json, or data/<country>/latest.json); the target
 times are in Dubai time for every country. Standard library only: it runs before anything is installed.
 """
@@ -16,6 +18,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 DUBAI = timezone(timedelta(hours=4))
+SEARCHED = ".job-sites-searched"  # run.py leaves this file in the checkout when it starts to search the job sites
 MIN_GAP_HOURS = 12  # never two full runs closer together than this: the job sites are searched once a day
 
 
@@ -45,17 +48,39 @@ def decide(now, last_run, last_full, full_after, systems_after):
     """now, last_run, last_full: Dubai datetimes; the last two may be None (never).
 
     Full: no full run yet since the latest full_after moment, and none in the last 12 hours.
-    A full run missed altogether (GitHub woke nothing in time) is made up at the next wake-up.
-    Systems: no run of any kind yet since the latest systems_after moment."""
-    if last_full is None or (last_full < moment(now, full_after)
-                             and now - last_full >= timedelta(hours=MIN_GAP_HOURS)):
+    A full run missed altogether (GitHub woke nothing in time) is made up at the next wake-up; a day whose
+    full run came before the hour (started by hand, or a country's first) was not missed.
+    Systems: no run of any kind yet since the latest systems_after moment, or none since a full run that
+    searched the job sites and then failed (remember_search)."""
+    due = moment(now, full_after)
+    early = last_full is not None and last_full < due and last_full.date() == due.date() < now.date()
+    if last_full is None or (last_full < due and not early and now - last_full >= timedelta(hours=MIN_GAP_HOURS)):
         return "full"
-    if last_run is None or last_run < moment(now, systems_after):
+    if last_run is None or last_run < moment(now, systems_after) or last_run < last_full:
         return "systems"
     return "skip"
 
 
+def remember_search(country, now):
+    """For a full run that failed after it had begun to search the job sites (an error, the job's time limit, a push
+    that never got through): nothing else records that search, and every later wake-up of the day would make it
+    again. True when it wrote it down."""
+    path = latest_path(country)
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), SEARCHED)) or not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as fh:
+        latest = json.load(fh)
+    latest.setdefault("generated", {})["last_full"] = now.strftime("%Y-%m-%d %H:%M")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(latest, fh, ensure_ascii=False, indent=1)  # as run.py writes it
+    return True
+
+
 def main():
+    if "--searched" in sys.argv[1:]:
+        wrote = remember_search(os.environ.get("COUNTRY", "").strip().lower(), datetime.now(DUBAI))
+        print("the search is on record" if wrote else "the job sites had not been searched yet")
+        return
     event = os.environ.get("EVENT_NAME", "schedule")
     now = datetime.now(DUBAI)
     if event == "push":
