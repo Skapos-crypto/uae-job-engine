@@ -105,34 +105,40 @@
   "ran": "2026-12-25"
  },
  "successfactors:PwC Middle East": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.pwc.com', port=443): Max retries exceeded with url: /search/?q=&locati"
  },
  "successfactors:Alstom": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobsearch.alstom.com', port=443): Max retries exceeded with url: /search/?q=&l"
  },
  "successfactors:JTI": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobs.jti.com', port=443): Max retries exceeded with url: /search/?q=&locations"
  },
  "successfactors:Al-Futtaim": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.afuturewithus.com', port=443): Max retries exceeded with url: /search/?q=&"
  },
  "successfactors:Nestle": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobdetails.nestle.com', port=443): Max retries exceeded with url: /search/?q=&"
  },
  "successfactors:EY": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.ey.com', port=443): Max retries exceeded with url: /ey/search/?q=&loca"
  },
  "taleo:National Bank of Egypt": {
   "fails": 0,
@@ -175,9 +181,10 @@
   "ran": "2026-12-25"
  },
  "successfactors:Capgemini": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.capgemini.com', port=443): Max retries exceeded with url: /search/?q=&"
  },
  "taleo:Elsewedy Electric": {
   "fails": 0,
@@ -670,7 +677,7 @@
   "ran": "2026-12-25"
  },
  "workday:DXC Technology": {
-  "fails": 5,
+  "fails": 6,
   "last_ok": null,
   "ran": "2026-12-25",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
@@ -851,9 +858,10 @@
   "ran": "2026-12-25"
  },
  "successfactors:Bunge": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobs.bunge.com', port=443): Max retries exceeded with url: /search/?q=&locatio"
  },
  "oracle:Dell": {
   "fails": 0,
@@ -871,9 +879,10 @@
   "ran": "2026-12-25"
  },
  "successfactors:Aramex": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-25",
-  "ran": "2026-12-25"
+  "ran": "2026-12-25",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.aramex.com', port=443): Max retries exceeded with url: /sitemap.xml (C"
  },
  "attrax:Accor": {
   "fails": 0,
@@ -931,6 +940,32 @@
   "ran": "2026-12-25"
  },
  "workable:bm-to": {
+  "fails": 0,
+  "last_ok": "2026-12-25",
+  "ran": "2026-12-25"
+ },
+ "jobspy:indeed": {
+  "fails": 0,
+  "last_ok": "2026-12-25",
+  "ran": "2026-12-25"
+ },
+ "jobspy:linkedin": {
+  "fails": 0,
+  "last_ok": "2026-12-25",
+  "ran": "2026-12-25"
+ },
+ "wuzzuf": {
+  "fails": 1,
+  "last_ok": null,
+  "ran": "2026-12-25",
+  "error": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
+ },
+ "egyincs": {
+  "fails": 0,
+  "last_ok": "2026-12-25",
+  "ran": "2026-12-25"
+ },
+ "pc:workday": {
   "fails": 0,
   "last_ok": "2026-12-25",
   "ran": "2026-12-25"
