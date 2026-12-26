@@ -1,13 +1,13 @@
 {
  "oracle:Emaar": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Dubai Airports": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:HP": {
   "fails": 67,
@@ -17,8 +17,8 @@
  },
  "oracle:Oracle": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Shell": {
   "fails": 65,
@@ -34,18 +34,18 @@
  },
  "oracle:du": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:AD Ports Group": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:First Abu Dhabi Bank": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Cleveland Clinic Abu Dhabi": {
   "fails": 68,
@@ -55,18 +55,18 @@
  },
  "oracle:Emirates NBD": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:KPMG Lower Gulf": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:e&": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Salesforce": {
   "fails": 66,
@@ -82,8 +82,8 @@
  },
  "greenhouse:careem": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Baker Hughes": {
   "fails": 65,
@@ -93,19 +93,19 @@
  },
  "teamtailor:propertyfinder": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Mastercard": {
-  "fails": 80,
+  "fails": 81,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-26",
+  "ran": "2026-12-27",
   "error": "SourceError: workday mastercard: HTTP 429, too many requests"
  },
  "teamtailor:careers.chalhoubgroup.com": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Rolls-Royce": {
   "fails": 71,
@@ -114,9 +114,9 @@
   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests"
  },
  "jibe:M42": {
-  "fails": 22,
+  "fails": 23,
   "last_ok": "2026-12-17",
-  "ran": "2026-12-26",
+  "ran": "2026-12-27",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&li"
  },
  "workday:GSK": {
@@ -133,8 +133,8 @@
  },
  "pinpoint:tabby": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Coca-Cola": {
   "fails": 65,
@@ -144,63 +144,63 @@
  },
  "greenhouse:tamara": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "lever:aldar": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Emirates Islamic": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:ziina": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:bayutdubizzle": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:NMC Healthcare": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:ADIB": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "teamtailor:dubizzle": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:cobblestoneenergy": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:checkout.com": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "successfactors:EY": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:smartcrowd": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Philips": {
   "fails": 65,
@@ -210,94 +210,94 @@
  },
  "successfactors:PwC Middle East": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "teamtailor:mumzworld": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:cobblestoneenergy1": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "lever:Yassir": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:qlub": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "phenom:ADCB": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:cobblestoneenergy4": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:mexdigital": {
-  "fails": 33,
+  "fails": 34,
   "last_ok": "2026-12-13",
-  "ran": "2026-12-26",
+  "ran": "2026-12-27",
   "error": "ashby mexdigital: 404"
  },
  "amazon": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:PureHealth": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Mashreq": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:dmgevents": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:leantech": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "deriv": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "lever:weride": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "phenom:G42": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:SEHA": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:openai": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:Thomson Reuters": {
   "fails": 65,
@@ -307,38 +307,38 @@
  },
  "lever:binance": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:scaleai": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:cohere": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Dell": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:SSMC": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:databricks": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:elevenlabs": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "lever:palantir": {
   "fails": 0,
@@ -347,13 +347,13 @@
  },
  "greenhouse:datadog": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Aster DM Healthcare": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workday:KBR": {
   "fails": 67,
@@ -363,43 +363,43 @@
  },
  "greenhouse:mongodb": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "successfactors:Al-Futtaim": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "attrax:talabat": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:okx": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:bybit": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:DP World": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "phenom:Majid Al Futtaim": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "avature:Dubai Holding": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "jobspy:indeed": {
   "fails": 0,
@@ -424,9 +424,9 @@
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
  },
  "jibe:Schneider Electric": {
-  "fails": 22,
+  "fails": 23,
   "last_ok": "2026-12-17",
-  "ran": "2026-12-26",
+  "ran": "2026-12-27",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&"
  },
  "workday:Snap": {
@@ -467,107 +467,107 @@
  },
  "workable:fuseenergy": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "teamtailor:qashio": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:kraken.com": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:brainco": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "emirates_group": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:easygenerator": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "phenom:ADNOC": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:esri": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:deliveroo": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "lever:crypto": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "greenhouse:elastic": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "ashby:snowflake": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Al Tayer Group": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Hilton": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "oracle:Wood": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:beond": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:blackstoneeit": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:dataone": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "workable:rotana-hotels": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "pc:workday": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  },
  "teamtailor:pemo": {
   "fails": 0,
-  "last_ok": "2026-12-26",
-  "ran": "2026-12-26"
+  "last_ok": "2026-12-27",
+  "ran": "2026-12-27"
  }
 }
