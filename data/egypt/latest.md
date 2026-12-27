@@ -1,19 +1,21 @@
-# Egypt junior roles: 478 open, 1 new today
+# Egypt junior roles: 477 open, 2 new today
 
 **Another list:** [UAE](../latest.md)
 
-Updated 27 Dec 2026 04:13 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 27 Dec 2026 14:47 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 187 of 208 answered (career systems only; Indeed, LinkedIn, Egyincs and Wuzzuf are searched once a day)
-- **Failing this run:** workday:PwC graduates (SourceError: workday pwc: HTTP 429, too many requests)
+- **Sources:** 178 of 212 answered
+- **Failing this run:** rabbit:Rabbit (SourceError: rabbit: HTTP 403); recruitera:Prometeon (SourceError: recruitera Prometeon: no list of openings in the answer); 9 successfactors sources, Al-Futtaim, Alstom, Aramex and 6 more (Max retries exceeded wi); workday:PwC graduates (SourceError: workday pwc: HTTP 429, too many requests); wuzzuf (SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403)
 - **Not asked this run:** 20 sources whose host had refused three times in a row (workday)
 - **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2026-12-25 12:20
-- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (7)
-- **New roles in the last 7 days:** 45 from Indeed, LinkedIn, Egyincs and Wuzzuf; 438 from employer sites and boards
+- **Blocked:** jobspy:linkedin, 1 of 1 queries blocked
+- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (7), workday:PwC graduates (3), wuzzuf (3)
+- **LinkedIn pages:** none to read
+- **New roles in the last 7 days:** 45 from Indeed, LinkedIn, Egyincs and Wuzzuf; 439 from employer sites and boards
 
-## Data, AI, software, IT and graduate programmes, internships included (264, 1 new today)
+## Data, AI, software, IT and graduate programmes, internships included (263, 1 new today)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -199,7 +201,7 @@ Updated 27 Dec 2026 04:13 Dubai time. Two lists, each sorted by date, newest fir
 | 180 |  | [Workplace Service Desk Analyst](https://careers.givaudan.com/global/en/job/120437) | Givaudan | Cairo | IT | 2026-11-05 | phenom | asks 2 yrs |
 | 181 |  | [Service Desk Engineer](https://apply.workable.com/j/E25FD957F9) | ZainTECH | New Cairo | IT | 2026-11-05 | workable | asks 2 yrs |
 | 182 |  | [Software Engineering Internship](https://koinz.teamtailor.com/jobs/8666678-software-engineering-internship) | Koinz | Maadi | Software / backend | 2026-11-04 | teamtailor | internship |
-| 183 |  | [IT Project Coordinator](https://migrationit.zohorecruit.com/jobs/Careers/586058000030710294) | MigrationIT | New Cairo | Business analysis | 2026-11-04 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 183 |  | [IT Project Coordinator](https://migrationit.zohorecruit.com/jobs/Careers/586058000013928171) | MigrationIT | Cairo | Business analysis | 2026-11-04 | zohorecruit | agency or unnamed employer; asks 1 yr |
 | 184 |  | [Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Arabic](https://jobs.lever.co/weloglobal/ce88bfaf-f0d4-4f41-a2b4-351920f841b7) | Welo Global | Egypt | AI / ML | 2026-11-03 | lever |  |
 | 185 |  | [AI / Machine Learning Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000030477097) | MigrationIT | Cairo | AI / ML | 2026-11-01 | zohorecruit | agency or unnamed employer; asks 2 yrs |
 | 186 |  | [AI Infrastructure / Platform Specialist](https://migrationit.zohorecruit.com/jobs/Careers/586058000030477146) | MigrationIT | Cairo | AI / ML | 2026-11-01 | zohorecruit | agency or unnamed employer; asks 2 yrs |
@@ -246,52 +248,51 @@ Updated 27 Dec 2026 04:13 Dubai time. Two lists, each sorted by date, newest fir
 | 227 |  | [MSP Technical Support Specialist](https://jobs.ashbyhq.com/hirehangar/bf14e7e8-88d2-4433-bbb5-ab174888de55) | Hire Hangar | Egypt | IT | 2026-09-05 | ashby | agency or unnamed employer; entry level |
 | 228 |  | [Full Stack Engineer](https://jobs.ashbyhq.com/hirehangar/5cab9b8f-c9d0-4e97-9f29-1ce42565b896) | Hire Hangar | Egypt | Software / backend | 2026-09-05 | ashby | agency or unnamed employer |
 | 229 |  | [IT Support Technician, Ops Tech Solutions Delivery](https://www.amazon.jobs/en/jobs/10521282/it-support-technician-ops-tech-solutions-delivery) | Amazon (Souq.com for E-Commerce LLC) | Cairo | IT | 2026-09-04 | amazon | asks 1 yr |
-| 230 |  | [Integration Support Engineer](https://app.recruitera.ai/careers/paymob/integration-support-engineer-paymob---9000) | Paymob | Cairo | IT | 2026-09-03 | recruitera | asks 0 yrs |
-| 231 |  | [Technical Support Engineer](https://zohomea.zohorecruit.in/jobs/Careers/194054000005503017) | Zoho MEA | New Cairo | IT | 2026-09-02 | zohorecruit | asks 1 yr |
-| 232 |  | [Software Development Engineer](https://sahl.recruitee.com/o/software-development-engineer) | Sahl | Smart Village | Software / backend | 2026-09-01 | recruitee |  |
-| 233 |  | [Full Stack Developer](https://jobs.ashbyhq.com/Easygenerator/42f68034-f5d9-4b3f-bcdd-ad5cd83505b0) | Easygenerator | Alexandria | Software / backend | 2026-08-31 | ashby |  |
-| 234 |  | [TechOps & Support Engineer](https://apply.workable.com/j/D516D39242) | Sumerge | Cairo | IT | 2026-08-31 | workable | asks 2 yrs |
+| 230 |  | [Technical Support Engineer](https://zohomea.zohorecruit.in/jobs/Careers/194054000005503017) | Zoho MEA | New Cairo | IT | 2026-09-02 | zohorecruit | asks 1 yr |
+| 231 |  | [Software Development Engineer](https://sahl.recruitee.com/o/software-development-engineer) | Sahl | Smart Village | Software / backend | 2026-09-01 | recruitee |  |
+| 232 |  | [Full Stack Developer](https://jobs.ashbyhq.com/Easygenerator/42f68034-f5d9-4b3f-bcdd-ad5cd83505b0) | Easygenerator | Alexandria | Software / backend | 2026-08-31 | ashby |  |
+| 233 |  | [TechOps & Support Engineer](https://apply.workable.com/j/D516D39242) | Sumerge | Cairo | IT | 2026-08-31 | workable | asks 2 yrs |
 
 Not shown, to keep the table readable (all of them are in latest.json): 4 more at Siemens (Software / backend); 1 more at Talent 360 (Data analyst); 4 more at MigrationIT (Software / backend); 1 more at MigrationIT (IT); 15 more at PwC (Software / backend); 5 more at PwC (Graduate programme / internship).
 
-## Wider net: customer service, operations, admin, collections (214, 0 new today)
+## Wider net: customer service, operations, admin, collections (214, 1 new today)
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 1 |  | [Call Center Representative - Assiut](https://orange.jobs/gb/en/job/MNT-W339V75W) | Orange | Assiut | Customer service / call centre | 2026-12-26 | phenom | asks 0 yrs |
-| 2 |  | [Customer Service Chat account/Grads/12K](https://eg.indeed.com/viewjob?jk=98037279a8a79063) | TP | Cairo | Customer service / call centre | 2026-12-25 | indeed |  |
-| 3 |  | [CONTACT CENTER INBOUND AGENT / OUTSOURCE](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=260001J9&lang=en) | CIB | Smart Village | Customer service / call centre | seen 2026-12-25 | taleo | asks 0 yrs |
-| 4 |  | [CUSTOMER RELATIONSHIP REPRESENTATIVE](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2200015O&lang=en) | CIB | Giza | Customer service / call centre | seen 2026-12-25 | taleo | asks 1 yr |
-| 5 |  | [Early Collections Officer](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2600023P&lang=en) | CIB | Cairo | Collections / AR / AP | seen 2026-12-25 | taleo | asks 0 yrs |
-| 6 |  | [Recoveries Collection Officer](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2600023Q&lang=en) | CIB | Cairo | Collections / AR / AP | seen 2026-12-25 | taleo | asks 0 yrs |
-| 7 |  | [PORTFOLIO BACK OFFICE AGENT](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=210001G6&lang=en) | CIB | Cairo | Admin / coordination | seen 2026-12-25 | taleo | asks 0 yrs |
-| 8 |  | [English customer service representative](https://www.jobs.sutherlandglobal.com/job-details/english-customer-service-representative-in-corporate-jobs-1844135) | Sutherland | Cairo | Customer service / call centre | 2026-12-25 | shazamme |  |
-| 9 |  | [English speaking Customer Advisor for Foundever - Cairo, Egypt](https://jobs.foundever.com/job/Cairo-English-speaking-Customer-Advisor-for-Foundever-Cairo%2C-Egypt-Cair/1243003000/) | Foundever | Cairo | Customer service / call centre | seen 2026-12-25 | successfactors |  |
-| 10 |  | [MORTGAGE LOANS SUPPORT OFFICER](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=22000028&lang=en) | CIB | Cairo | Customer service / call centre | seen 2026-12-25 | taleo | asks 1 yr |
-| 11 |  | [TELLER](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=260001JI&lang=en) | CIB | Maadi | Customer service / call centre | seen 2026-12-25 | taleo |  |
-| 12 |  | [TELLER - AGAMI & NEW ALAMAIN AREAS](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=240002NO&lang=en) | CIB | Egypt | Customer service / call centre | seen 2026-12-25 | taleo |  |
-| 13 |  | [Workforce Scheduler](https://jobs.foundever.com/job/Cairo-Workforce-Scheduler-Cair/1346585400/) | Foundever | Cairo | Operations / logistics | seen 2026-12-25 | successfactors | asks 1 yr |
-| 14 |  | [Customer Service Ambassador](https://tabby.pinpointhq.com/en/jobs/215121) | Tabby | Egypt | Customer service / call centre | seen 2026-12-25 | pinpoint |  |
-| 15 |  | [Insurance Business Support Specialist](https://www.careers-page.com/taqa-arabia/job/93V8543Y) | TAQA Arabia | Cairo | Admin / coordination | seen 2026-12-25 | manatal | asks 1 yr |
-| 16 |  | [Data Entry Q4 2026 Replacement - Cairo](https://www.careers-page.com/nokhc/job/8XR4377V) | NOKHC | Cairo | Admin / coordination | seen 2026-12-25 | manatal | agency or unnamed employer; entry level |
-| 17 |  | [Call Center /Customer Service](https://www.careers-page.com/premier-service-recruitment/job/8XR4R47V) | Premier Service Recruitment | New Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; entry level |
-| 18 |  | [Call Center Agents - Q426](https://www.careers-page.com/nokhc/job/93VVW576) | NOKHC | Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
-| 19 |  | [Customer Service Q4 26](https://www.careers-page.com/nokhc/job/V67X9Y48) | NOKHC | Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
-| 20 |  | [DDEX content operations specialist](https://www.careers-page.com/premier-service-recruitment/job/X97VVRRR) | Premier Service Recruitment | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 21 |  | [Logistics Associates (insource) Q3,2026](https://www.careers-page.com/nokhc/job/V68XYYX6) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 22 |  | [Logistics Associates Q4,2026](https://www.careers-page.com/nokhc/job/636959RR) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 23 |  | [logistics Associates LAs (outsource) Q3,2026](https://www.careers-page.com/nokhc/job/RY9W486X) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 24 |  | [Customer Service Associate - PWD Q426](https://www.careers-page.com/nokhc/job/W38W36YW) | NOKHC | Egypt | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; for people with disabilities |
-| 25 |  | [Guest Relations Agent](https://careers.accor.com/global/en/job/guest-relations-agent-in-fairmont-nile-city-cairo-egypt-jid-95175) | Accor | Cairo | Customer service / call centre | 2026-12-24 | attrax | entry level |
-| 26 |  | [customer service representative](https://www.jobs.sutherlandglobal.com/job-details/customer-service-representative-in-corporate-jobs-1843427) | Sutherland | Cairo | Customer service / call centre | 2026-12-24 | shazamme | entry level |
-| 27 |  | [Live Operations Specialist – Food](https://egyincs.com/opportunities/breadfast-live-operations-specialist-food/) | Breadfast | Cairo | Operations / logistics | 2026-12-24 | egyincs | asks 1 yr |
-| 28 |  | [Order Management Specialist](https://eg.indeed.com/viewjob?jk=39f3f7c0a5c408ea) | Henkel | Cairo | Operations / logistics | 2026-12-24 | indeed | asks 0 yrs; [employer site](https://henkel.csod.com/ux/ats/careersite/1/home/requisition/91756?c=henkel&lang=en-US&source=IndeedATSSync&jbid=-19) |
-| 29 |  | [Retail Collections Officer](https://egyincs.com/opportunities/emirates-nbd-retail-collections-officer-job/) | Emirates NBD Egypt | Cairo | Collections / AR / AP | 2026-12-24 | egyincs | asks 1 yr |
-| 30 |  | [Guest Relations Agent](https://ejwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26167003) | Marriott International | Egypt | Customer service / call centre | 2026-12-24 | oracle |  |
-| 31 |  | [Customer Support Agent](https://nowpay.zohorecruit.com/jobs/Careers/655708000014377019) | NowPay | Egypt | Customer service / call centre | 2026-12-24 | zohorecruit |  |
-| 32 |  | [Customer service agents/ B1+ EN Speakers / Chat & Calls](https://eg.indeed.com/viewjob?jk=d1627edefaca2af1) | etisalat cx solutions Egypt | Giza | Customer service / call centre | 2026-12-24 | indeed |  |
-| 33 |  | [Call center vacancies( graduates and undergraduates)](https://eg.indeed.com/viewjob?jk=5d68eb0f18ad5ccd) | consulting international - UK | Cairo | Customer service / call centre | 2026-12-24 | indeed |  |
-| 34 |  | [Customer service](https://eg.indeed.com/viewjob?jk=2640f92014612875) | Hiring Zone | 6th of October | Customer service / call centre | 2026-12-24 | indeed |  |
+| 1 |  | [Call Center Representative - Assiut](https://orange.jobs/gb/en/job/MNT-W339V75W) | Orange | Assiut | Customer service / call centre | 2026-12-27 | phenom | asks 0 yrs |
+| 2 | 🆕 | [Guest Relations Officer - Semiramis Intercontinental](https://fa-evax-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/173100) | IHG | Egypt | Customer service / call centre | 2026-12-27 | oracle |  |
+| 3 |  | [Customer Service Chat account/Grads/12K](https://eg.indeed.com/viewjob?jk=98037279a8a79063) | TP | Cairo | Customer service / call centre | 2026-12-25 | indeed |  |
+| 4 |  | [CONTACT CENTER INBOUND AGENT / OUTSOURCE](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=260001J9&lang=en) | CIB | Smart Village | Customer service / call centre | seen 2026-12-25 | taleo | asks 0 yrs |
+| 5 |  | [CUSTOMER RELATIONSHIP REPRESENTATIVE](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2200015O&lang=en) | CIB | Giza | Customer service / call centre | seen 2026-12-25 | taleo | asks 1 yr |
+| 6 |  | [Early Collections Officer](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2600023P&lang=en) | CIB | Cairo | Collections / AR / AP | seen 2026-12-25 | taleo | asks 0 yrs |
+| 7 |  | [Recoveries Collection Officer](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=2600023Q&lang=en) | CIB | Cairo | Collections / AR / AP | seen 2026-12-25 | taleo | asks 0 yrs |
+| 8 |  | [PORTFOLIO BACK OFFICE AGENT](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=210001G6&lang=en) | CIB | Cairo | Admin / coordination | seen 2026-12-25 | taleo | asks 0 yrs |
+| 9 |  | [English customer service representative](https://www.jobs.sutherlandglobal.com/job-details/english-customer-service-representative-in-corporate-jobs-1844135) | Sutherland | Cairo | Customer service / call centre | 2026-12-25 | shazamme |  |
+| 10 |  | [English speaking Customer Advisor for Foundever - Cairo, Egypt](https://jobs.foundever.com/job/Cairo-English-speaking-Customer-Advisor-for-Foundever-Cairo%2C-Egypt-Cair/1243003000/) | Foundever | Cairo | Customer service / call centre | seen 2026-12-25 | successfactors |  |
+| 11 |  | [MORTGAGE LOANS SUPPORT OFFICER](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=22000028&lang=en) | CIB | Cairo | Customer service / call centre | seen 2026-12-25 | taleo | asks 1 yr |
+| 12 |  | [TELLER](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=260001JI&lang=en) | CIB | Maadi | Customer service / call centre | seen 2026-12-25 | taleo |  |
+| 13 |  | [TELLER - AGAMI & NEW ALAMAIN AREAS](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=240002NO&lang=en) | CIB | Egypt | Customer service / call centre | seen 2026-12-25 | taleo |  |
+| 14 |  | [Workforce Scheduler](https://jobs.foundever.com/job/Cairo-Workforce-Scheduler-Cair/1346585400/) | Foundever | Cairo | Operations / logistics | seen 2026-12-25 | successfactors | asks 1 yr |
+| 15 |  | [Customer Service Ambassador](https://tabby.pinpointhq.com/en/jobs/215121) | Tabby | Egypt | Customer service / call centre | seen 2026-12-25 | pinpoint |  |
+| 16 |  | [Insurance Business Support Specialist](https://www.careers-page.com/taqa-arabia/job/93V8543Y) | TAQA Arabia | Cairo | Admin / coordination | seen 2026-12-25 | manatal | asks 1 yr |
+| 17 |  | [Data Entry Q4 2026 Replacement - Cairo](https://www.careers-page.com/nokhc/job/8XR4377V) | NOKHC | Cairo | Admin / coordination | seen 2026-12-25 | manatal | agency or unnamed employer; entry level |
+| 18 |  | [Call Center /Customer Service](https://www.careers-page.com/premier-service-recruitment/job/8XR4R47V) | Premier Service Recruitment | New Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; entry level |
+| 19 |  | [Call Center Agents - Q426](https://www.careers-page.com/nokhc/job/93VVW576) | NOKHC | Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
+| 20 |  | [Customer Service Q4 26](https://www.careers-page.com/nokhc/job/V67X9Y48) | NOKHC | Cairo | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
+| 21 |  | [DDEX content operations specialist](https://www.careers-page.com/premier-service-recruitment/job/X97VVRRR) | Premier Service Recruitment | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 22 |  | [Logistics Associates (insource) Q3,2026](https://www.careers-page.com/nokhc/job/V68XYYX6) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 23 |  | [Logistics Associates Q4,2026](https://www.careers-page.com/nokhc/job/636959RR) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 24 |  | [logistics Associates LAs (outsource) Q3,2026](https://www.careers-page.com/nokhc/job/RY9W486X) | NOKHC | Cairo | Operations / logistics | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 25 |  | [Customer Service Associate - PWD Q426](https://www.careers-page.com/nokhc/job/W38W36YW) | NOKHC | Egypt | Customer service / call centre | seen 2026-12-25 | manatal | agency or unnamed employer; for people with disabilities |
+| 26 |  | [Guest Relations Agent](https://careers.accor.com/global/en/job/guest-relations-agent-in-fairmont-nile-city-cairo-egypt-jid-95175) | Accor | Cairo | Customer service / call centre | 2026-12-24 | attrax | entry level |
+| 27 |  | [customer service representative](https://www.jobs.sutherlandglobal.com/job-details/customer-service-representative-in-corporate-jobs-1843427) | Sutherland | Cairo | Customer service / call centre | 2026-12-24 | shazamme | entry level |
+| 28 |  | [Live Operations Specialist – Food](https://egyincs.com/opportunities/breadfast-live-operations-specialist-food/) | Breadfast | Cairo | Operations / logistics | 2026-12-24 | egyincs | asks 1 yr |
+| 29 |  | [Order Management Specialist](https://eg.indeed.com/viewjob?jk=39f3f7c0a5c408ea) | Henkel | Cairo | Operations / logistics | 2026-12-24 | indeed | asks 0 yrs; [employer site](https://henkel.csod.com/ux/ats/careersite/1/home/requisition/91756?c=henkel&lang=en-US&source=IndeedATSSync&jbid=-19) |
+| 30 |  | [Retail Collections Officer](https://egyincs.com/opportunities/emirates-nbd-retail-collections-officer-job/) | Emirates NBD Egypt | Cairo | Collections / AR / AP | 2026-12-24 | egyincs | asks 1 yr |
+| 31 |  | [Guest Relations Agent](https://ejwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26167003) | Marriott International | Egypt | Customer service / call centre | 2026-12-24 | oracle |  |
+| 32 |  | [Customer Support Agent](https://nowpay.zohorecruit.com/jobs/Careers/655708000014377019) | NowPay | Egypt | Customer service / call centre | 2026-12-24 | zohorecruit |  |
+| 33 |  | [Customer service agents/ B1+ EN Speakers / Chat & Calls](https://eg.indeed.com/viewjob?jk=d1627edefaca2af1) | etisalat cx solutions Egypt | Giza | Customer service / call centre | 2026-12-24 | indeed |  |
+| 34 |  | [Call center vacancies( graduates and undergraduates)](https://eg.indeed.com/viewjob?jk=5d68eb0f18ad5ccd) | consulting international - UK | Cairo | Customer service / call centre | 2026-12-24 | indeed |  |
 | 35 |  | [Guest Relations Agent](https://eg.indeed.com/viewjob?jk=538204606fbe1875) | Fairmont | Cairo | Customer service / call centre | 2026-12-24 | indeed | [employer site](https://jobs.smartrecruiters.com/AccorHotel/744000168895558-guest-relations-agent) |
 | 36 |  | [Marketing Operations & Administrative Assistant](https://jobs.ashbyhq.com/Scale%20Army%20Careers/2add0a55-f128-4b33-b0cc-9dda1bf69465) | Scale Army | Cairo | Admin / coordination | 2026-12-24 | ashby | agency or unnamed employer |
 | 37 |  | [Customer Relationship Management Specialist](https://www.linkedin.com/jobs/view/4506164974) | Premier Services and Recruitment | Cairo | Customer service / call centre | 2026-12-24 | linkedin | agency or unnamed employer; description not read; last seen 2 days ago |
@@ -305,8 +306,8 @@ Not shown, to keep the table readable (all of them are in latest.json): 4 more a
 | 45 |  | [أخصائي تحصيل بنكي](https://eg.indeed.com/viewjob?jk=d47bd69381edb934) | MAS | Cairo | Collections / AR / AP | 2026-12-23 | indeed | entry level |
 | 46 |  | [Remote RV Park Hospitality & Operations Specialist](https://eg.indeed.com/viewjob?jk=39792cdee2ce0fc9) | Ripoll Residential Group & Trusted Home Buyers | Egypt | Operations / logistics | 2026-12-23 | indeed | last seen 2 days ago |
 | 47 |  | [Back office English account](https://eg.indeed.com/viewjob?jk=94a526d0dbbb880f) | Innovative Work Solutions | Nasr City | Admin / coordination | 2026-12-23 | indeed |  |
-| 48 |  | [CRM & Complaints Specialist](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002Q5&lang=en) | GB Corp | Giza | Customer service / call centre | 2026-12-22 | taleo | asks 0 yrs |
-| 49 |  | [Accounts Payables Advisor](https://jobs.vodafone.com/careers/job/563018698686049) | Vodafone | Giza | Collections / AR / AP | 2026-12-22 | eightfold |  |
+| 48 |  | [Accounts Payables Advisor](https://jobs.vodafone.com/careers/job/563018698686049) | Vodafone | Giza | Collections / AR / AP | 2026-12-22 | eightfold + egyincs | entry level |
+| 49 |  | [CRM & Complaints Specialist](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002Q5&lang=en) | GB Corp | Giza | Customer service / call centre | 2026-12-22 | taleo | asks 0 yrs |
 | 50 |  | [Reservations Agent](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/236275) | Hilton | Egypt | Customer service / call centre | 2026-12-22 | oracle |  |
 | 51 |  | [call center](https://eg.indeed.com/viewjob?jk=fd67151e22878bf8) | Innovative Work Solutions | Nasr City | Customer service / call centre | 2026-12-22 | indeed | entry level; last seen 2 days ago |
 | 52 |  | [Customer Care Advisor](https://egyincs.com/opportunities/vodafone-egypt-customer-care-advisor/) | Vodafone Egypt | Maadi | Customer service / call centre | 2026-12-21 | egyincs | asks 0 yrs |
@@ -426,6 +427,18 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 
 | Source | Status | Jobs fetched |
 |---|---|---|
+| jobspy:linkedin | failed, 1 of 1 queries blocked | 0 |
+| rabbit:Rabbit | failed | 0 |
+| recruitera:Prometeon | failed | 0 |
+| successfactors:Al-Futtaim | failed | 0 |
+| successfactors:Alstom | failed | 0 |
+| successfactors:Aramex | failed | 0 |
+| successfactors:Bunge | failed | 0 |
+| successfactors:Capgemini | failed | 0 |
+| successfactors:EY | failed | 0 |
+| successfactors:JTI | failed | 0 |
+| successfactors:Nestle | failed | 0 |
+| successfactors:PwC Middle East | failed | 0 |
 | workday:Accenture | failed | 0 |
 | workday:Air Liquide | failed | 0 |
 | workday:Bupa | failed | 0 |
@@ -447,7 +460,9 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | workday:Valeo | failed | 0 |
 | workday:Visa | failed | 0 |
 | workday:Visa early careers | failed | 0 |
-| _details | ok | 0 |
+| wuzzuf | failed | 0 |
+| _details | ok | 1 |
+| _linkedin_pages | ok | 0 |
 | amazon | ok | 73 |
 | ashby:SearchApi | ok | 16 |
 | ashby:chatbase | ok | 16 |
@@ -467,6 +482,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | breezy:takwene | ok | 12 |
 | concentrix:Concentrix | ok | 41 |
 | danone:Danone | ok | 12 |
+| egyincs | ok | 37 |
 | eightfold:Eaton | ok | 6 |
 | eightfold:Ericsson | ok | 10 |
 | eightfold:HSBC | ok | 4 |
@@ -479,7 +495,8 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | ibm | ok | 26 |
 | jazzhr:nagwa | ok | 5 |
 | jazzhr:paxerahealth | ok | 26 |
-| lever:Bosta | ok | 70 |
+| jobspy:indeed | ok | 58 |
+| lever:Bosta | ok | 68 |
 | lever:Yassir | ok | 109 |
 | lever:farfetch | ok | 51 |
 | lever:klivvr | ok | 6 |
@@ -504,16 +521,16 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | oracle:Fortinet | ok | 3 |
 | oracle:Hilton | ok | 47 |
 | oracle:Honeywell | ok | 7 |
-| oracle:IHG | ok | 21 |
+| oracle:IHG | ok | 22 |
 | oracle:Marriott International | ok | 119 |
-| oracle:Mashreq | ok | 89 |
+| oracle:Mashreq | ok | 90 |
 | oracle:NOV | ok | 4 |
 | oracle:Network International | ok | 7 |
 | oracle:Nokia | ok | 2 |
 | oracle:Oracle | ok | 21 |
-| oracle:Orascom Construction | ok | 7 |
+| oracle:Orascom Construction | ok | 6 |
 | oracle:REDCON | ok | 59 |
-| oracle:Raya Holding | ok | 99 |
+| oracle:Raya Holding | ok | 100 |
 | oracle:Save the Children | ok | 13 |
 | oracle:Travelport | ok | 3 |
 | oracle:UN Women | ok | 7 |
@@ -525,22 +542,21 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | phenom:Allianz | ok | 43 |
 | phenom:BCG | ok | 7 |
 | phenom:Cisco | ok | 3 |
-| phenom:DHL | ok | 19 |
-| phenom:Four Seasons | ok | 29 |
+| phenom:DHL | ok | 18 |
+| phenom:Four Seasons | ok | 32 |
 | phenom:GE HealthCare | ok | 7 |
 | phenom:GSK | ok | 4 |
 | phenom:Givaudan | ok | 5 |
 | phenom:HPE | ok | 4 |
 | phenom:Kerry | ok | 4 |
 | phenom:Kuehne+Nagel | ok | 5 |
-| phenom:Majid Al Futtaim | ok | 78 |
+| phenom:Majid Al Futtaim | ok | 77 |
 | phenom:Mars | ok | 10 |
 | phenom:Orange | ok | 76 |
 | phenom:Procter & Gamble | ok | 14 |
 | phenom:Siemens Healthineers | ok | 2 |
 | phenom:Signify | ok | 4 |
 | pinpoint:tabby | ok | 19 |
-| rabbit:Rabbit | ok | 5 |
 | recruitee:allshoretalent | ok | 15 |
 | recruitee:sahl | ok | 6 |
 | recruitee:siwaresystems | ok | 3 |
@@ -549,33 +565,23 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | recruitera:Eden Facility Management | ok | 114 |
 | recruitera:Elsewedy Engineering Industries | ok | 107 |
 | recruitera:Fort Capital Group | ok | 37 |
-| recruitera:Hassan Allam Holding | ok | 108 |
-| recruitera:Paymob | ok | 37 |
-| recruitera:Prometeon | ok | 2 |
+| recruitera:Hassan Allam Holding | ok | 83 |
+| recruitera:Paymob | ok | 0 |
 | recruitera:Seoudi Supermarket | ok | 44 |
 | recruitera:Spinneys Egypt | ok | 14 |
 | sap:SAP | ok | 4 |
 | shazamme:Sutherland | ok | 189 |
-| successfactors:Al-Futtaim | ok | 21 |
-| successfactors:Alstom | ok | 13 |
-| successfactors:Aramex | ok | 5 |
-| successfactors:Bunge | ok | 1 |
-| successfactors:Capgemini | ok | 72 |
-| successfactors:EY | ok | 13 |
 | successfactors:Foundever | ok | 28 |
-| successfactors:JTI | ok | 9 |
-| successfactors:Nestle | ok | 7 |
-| successfactors:PwC Middle East | ok | 4 |
 | talentbrew:Citi | ok | 0 |
 | talentbrew:Synopsys | ok | 5 |
 | talentbrew:TTEC | ok | 21 |
 | talentera:Giza Systems | ok | 10 |
-| taleo:CIB | ok | 47 |
+| taleo:CIB | ok | 48 |
 | taleo:Credit Agricole Egypt | ok | 0 |
-| taleo:Elsewedy Electric | ok | 55 |
+| taleo:Elsewedy Electric | ok | 54 |
 | taleo:GB Corp | ok | 42 |
 | taleo:National Bank of Egypt | ok | 0 |
-| taleo:e& Egypt | ok | 323 |
+| taleo:e& Egypt | ok | 322 |
 | teamtailor:axisapp | ok | 31 |
 | teamtailor:careers.trella.app | ok | 14 |
 | teamtailor:careers.wego.com | ok | 16 |
@@ -588,7 +594,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | workable:99brightminds | ok | 111 |
 | workable:advansys-esc-1 | ok | 42 |
 | workable:arcsen | ok | 21 |
-| workable:arpu-telecommunication-services | ok | 23 |
+| workable:arpu-telecommunication-services | ok | 22 |
 | workable:blackstone-eit-2 | ok | 145 |
 | workable:bluecloud-technologies | ok | 7 |
 | workable:bm-to | ok | 0 |
@@ -607,18 +613,18 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | workable:lamdax | ok | 18 |
 | workable:limitless-care-3 | ok | 13 |
 | workable:linah-group | ok | 40 |
-| workable:mrsool-3 | ok | 10 |
+| workable:mrsool-3 | ok | 11 |
 | workable:mylo-btech | ok | 11 |
 | workable:nasoft-eg | ok | 19 |
 | workable:nawy-real-estate | ok | 57 |
 | workable:on-hire-1 | ok | 29 |
 | workable:optasia | ok | 57 |
-| workable:orascom-development | ok | 38 |
+| workable:orascom-development | ok | 40 |
 | workable:petroapp | ok | 36 |
 | workable:platinum-list | ok | 12 |
 | workable:ssc-hr | ok | 173 |
 | workable:sumerge-1 | ok | 19 |
-| workable:t63 | ok | 630 |
+| workable:t63 | ok | 632 |
 | workable:zaintech | ok | 41 |
 | zohorecruit:alahlymomkn | ok | 124 |
 | zohorecruit:amanleek | ok | 15 |
@@ -633,5 +639,5 @@ Not shown, to keep the table readable (all of them are in latest.json): 6 more a
 | zohorecruit:qutip | ok | 10 |
 | zohorecruit:scaliance | ok | 11 |
 | zohorecruit:smgeac | ok | 23 |
-| zohorecruit:tawzef | ok | 84 |
+| zohorecruit:tawzef | ok | 79 |
 | zohorecruit:zohomea.zohorecruit.in | ok | 59 |
