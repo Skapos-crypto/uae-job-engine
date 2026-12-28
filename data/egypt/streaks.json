@@ -1,950 +1,941 @@
 {
  "oracle:IHG": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Weatherford": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:NOV": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Emerson": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Chubb": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Mashreq": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Travelport": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Honeywell": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:eClerx": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Network International": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Nokia": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Save the Children": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:ADES": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Oracle": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Hilton": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Emaar Misr": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Orascom Construction": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Beltone Holding": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Raya Holding": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:UNDP": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Fortinet": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:PwC Middle East": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.pwc.com', port=443): Max retries exceeded with url: /search/?q=&locati"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Alstom": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobsearch.alstom.com', port=443): Max retries exceeded with url: /search/?q=&l"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:JTI": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobs.jti.com', port=443): Max retries exceeded with url: /search/?q=&locations"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Al-Futtaim": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.afuturewithus.com', port=443): Max retries exceeded with url: /search/?q=&"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Nestle": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobdetails.nestle.com', port=443): Max retries exceeded with url: /search/?q=&"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:EY": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.ey.com', port=443): Max retries exceeded with url: /ey/search/?q=&loca"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:National Bank of Egypt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:Credit Agricole Egypt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:CIB": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:REDCON": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:GB Corp": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:UN Women": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Marriott International": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Foundever": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Capgemini": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.capgemini.com', port=443): Max retries exceeded with url: /search/?q=&"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:Elsewedy Electric": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Arab African International Bank": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:HSBC": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:Kraft Heinz": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:Vodafone": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:Microsoft": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Paymob": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:Eaton": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Orange": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "eightfold:Ericsson": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Cartona": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Allianz": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Majid Al Futtaim": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Procter & Gamble": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:DHL": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:BCG": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Givaudan": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Kerry": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Spinneys Egypt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Siemens Healthineers": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:GSK": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Cisco": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Signify": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:GE HealthCare": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:HPE": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:ABB": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "concentrix:Concentrix": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Seoudi Supermarket": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Kuehne+Nagel": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "talentbrew:Synopsys": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "talentbrew:Citi": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "luxoft:DXC Luxoft": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ibm": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "greenhouse:tamara": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "talentera:Giza Systems": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "shazamme:Sutherland": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Fort Capital Group": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:easygenerator": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:Yassir": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "pinpoint:tabby": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:mumzworld": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:propertyfinder": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:thndr": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:Bosta": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:chatbase": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Prometeon": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
+  "ran": "2026-12-28",
   "error": "SourceError: recruitera Prometeon: no list of openings in the answer"
  },
  "lever:klivvr": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "talentbrew:TTEC": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "greenhouse:momentumegypt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:cequens": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:scale army careers": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "taleo:e& Egypt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:koinz": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:dopay-8": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:hirehangar": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Hassan Allam Holding": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:orascom-development": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:SearchApi": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Elsewedy Engineering Industries": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "ashby:lilt-production": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:bluecloud-technologies": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:on-hire-1": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitera:Eden Facility Management": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:sumerge-1": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:nasoft-eg": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:invygo": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:infomineo": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:mrsool-3": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:zaintech": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:tsmg": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:farfetch": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:arpu-telecommunication-services": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:weloglobal": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:99brightminds": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:strategicgears": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:petroapp": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:lamdax": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:optasia": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:ssc-hr": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:eva-pharma": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:linah-group": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "avature:Siemens": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:dsquares-loyalty-dmcc": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:axisapp": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:careers.wego.com": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:jobs.qureos.com": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:careers.trella.app": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:jobs.jadeer.ai": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:envisiones": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "breezy:manara": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "breezy:takwene": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "breezy:digisay": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "breezy:respond-io": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitee:siwaresystems": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitee:sahl": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "jazzhr:nagwa": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "recruitee:allshoretalent": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:dubizzlemena": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workday:DXC Technology": {
-  "fails": 7,
+  "fails": 8,
   "last_ok": null,
-  "ran": "2026-12-26",
+  "ran": "2026-12-28",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
  },
  "manatal:taqa-arabia": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:connectalents": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:smgeac": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:nowpay": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:centrocdx": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:scaliance": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:amanleek": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:naqla": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:qutip": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:tawzef": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:qnb": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:migrationit": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:fawrymicrofinance": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "bamboohr:instabug": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:platinum-list": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:alahlymomkn": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "jazzhr:paxerahealth": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "amazon": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:nexttec-technology-outsourcing-2": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:zohomea.zohorecruit.in": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "zohorecruit:bevatel.zohorecruit.sa": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:crossbordertalents": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:f-g": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:limitless-care-3": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:foodics": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:tamem": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:mylo-btech": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:arcsen": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:advansys-esc-1": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:rayacx": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:blackstone-eit-2": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:nokhc": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:nawy-real-estate": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:premier-service-recruitment": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "manatal:grifols-egypt-for-plasma-derivatives": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Bunge": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='jobs.bunge.com', port=443): Max retries exceeded with url: /search/?q=&locatio"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "oracle:Dell": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Four Seasons": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "phenom:Mars": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "successfactors:Aramex": {
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
-  "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.aramex.com', port=443): Max retries exceeded with url: /sitemap.xml (C"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "attrax:Accor": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "sap:SAP": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "danone:Danone": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "attrax:talabat": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "avature:Deloitte Middle East": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "rabbit:Rabbit": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-27",
-  "ran": "2026-12-27",
+  "ran": "2026-12-28",
   "error": "SourceError: rabbit: HTTP 403"
  },
  "greenhouse:utt": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "teamtailor:savillsmiddleeast": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:t63": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:egyptian-banks-company-4": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:integrant": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workable:bm-to": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "jobspy:indeed": {
   "fails": 0,
@@ -970,8 +961,8 @@
  },
  "pc:workday": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "workday:PwC graduates": {
   "fails": 3,
