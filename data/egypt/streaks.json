@@ -405,10 +405,9 @@
   "ran": "2026-12-28"
  },
  "recruitera:Prometeon": {
-  "fails": 2,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-28",
-  "error": "SourceError: recruitera Prometeon: no list of openings in the answer"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "lever:klivvr": {
   "fails": 0,
@@ -671,7 +670,7 @@
   "ran": "2026-12-28"
  },
  "workday:DXC Technology": {
-  "fails": 8,
+  "fails": 9,
   "last_ok": null,
   "ran": "2026-12-28",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
@@ -902,10 +901,9 @@
   "ran": "2026-12-28"
  },
  "rabbit:Rabbit": {
-  "fails": 2,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-28",
-  "error": "SourceError: rabbit: HTTP 403"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "greenhouse:utt": {
   "fails": 0,
@@ -939,25 +937,24 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "jobspy:linkedin": {
-  "fails": 2,
-  "last_ok": "2026-12-25",
-  "ran": "2026-12-27",
-  "error": "blocked"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "wuzzuf": {
-  "fails": 3,
+  "fails": 4,
   "last_ok": null,
-  "ran": "2026-12-27",
+  "ran": "2026-12-28",
   "error": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
  },
  "egyincs": {
   "fails": 0,
-  "last_ok": "2026-12-27",
-  "ran": "2026-12-27"
+  "last_ok": "2026-12-28",
+  "ran": "2026-12-28"
  },
  "pc:workday": {
   "fails": 0,
