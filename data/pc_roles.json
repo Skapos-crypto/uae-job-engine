@@ -1,7 +1,37 @@
 {
  "workday": {
-  "read": "2026-12-25 12:12",
+  "read": "2026-12-28 22:45",
   "jobs": [
+   {
+    "key": "07f98aedb8d9fa77",
+    "title": "Product Specialist, CVRM",
+    "employer": "AstraZeneca",
+    "sector": "pharma",
+    "city": "Dubai",
+    "location": "UAE - Dubai",
+    "family": "product",
+    "cv": "Data_Analyst",
+    "seniority": "unspecified",
+    "url": "https://astrazeneca.wd3.myworkdayjobs.com/en-US/Careers/job/UAE---Dubai/Product-Specialist--CVRM_R-266249-1",
+    "source": "workday:AstraZeneca",
+    "source_type": "employer",
+    "seen_on": [
+     "workday:AstraZeneca"
+    ],
+    "posted": "2026-12-26",
+    "age_days": 2,
+    "min_years": 2,
+    "flags": [],
+    "first_seen": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "is_new": true,
+    "score": 4.6,
+    "snippet": " Product Specialist Job Description Field-based product specialist position responsible for driving cardiology prescribing behaviors and shaping treatment decisions across specialist accounts within the Dubai and Northern Emirates private & Public sector territory . The Product S",
+    "apply_url": "",
+    "track": "core",
+    "max_years": null,
+    "named_employer": true
+   },
    {
     "key": "c43b371c9cd95c6e",
     "title": "AI/ML Computational Science Specialist",
@@ -19,11 +49,11 @@
      "workday:Accenture"
     ],
     "posted": "2026-12-17",
-    "age_days": 8,
+    "age_days": 11,
     "min_years": null,
     "flags": [],
     "first_seen": "2026-12-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 3.6,
     "snippet": "",
@@ -49,11 +79,11 @@
      "workday:Accenture"
     ],
     "posted": "2026-11-29",
-    "age_days": 26,
+    "age_days": 29,
     "min_years": null,
     "flags": [],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 2.6,
     "snippet": "",
@@ -78,14 +108,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-25",
+    "posted": "2026-11-28",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 5.8,
     "snippet": "",
@@ -110,14 +140,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-25",
+    "posted": "2026-11-28",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 7.0,
     "snippet": "",
@@ -142,14 +172,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-25",
+    "posted": "2026-11-28",
     "age_days": 30,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 6.4,
     "snippet": "",
@@ -174,14 +204,14 @@
     "seen_on": [
      "workday:DXC Technology"
     ],
-    "posted": "2026-11-25",
+    "posted": "2026-11-28",
     "age_days": 30,
     "min_years": 0,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-11-17",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 6.4,
     "snippet": "",
@@ -207,13 +237,13 @@
      "workday:GE Vernova"
     ],
     "posted": "2026-12-21",
-    "age_days": 4,
+    "age_days": 7,
     "min_years": null,
     "flags": [
      "entry_level"
     ],
     "first_seen": "2026-12-21",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-28",
     "is_new": false,
     "score": 5.1,
     "snippet": "",
@@ -235,14 +265,11 @@
    "GE Vernova",
    "GSK",
    "HP",
-   "KBR",
-   "Mastercard",
    "Medtronic",
    "NVIDIA",
    "Novartis",
    "Pfizer",
    "Philips",
-   "Rolls-Royce",
    "Salesforce",
    "Shell",
    "Snap",
