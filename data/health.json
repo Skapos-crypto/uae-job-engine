@@ -1,41 +1,15 @@
 {
  "generated": {
-  "utc": "2026-12-29T02:59:42+00:00",
-  "dubai": "2026-12-29 06:59",
-  "full_run": false,
-  "last_full": "2026-12-28 12:51"
+  "utc": "2026-12-29T08:58:29+00:00",
+  "dubai": "2026-12-29 12:58",
+  "full_run": true,
+  "last_full": "2026-12-29 12:58"
  },
  "sources": {
-  "oracle:du": {
-   "ok": true,
-   "fetched": 13,
-   "ms": 740,
-   "meta": {
-    "sites": [
-     "CX_1001"
-    ],
-    "totals": {
-     "CX_1001": 13
-    }
-   }
-  },
-  "oracle:Oracle": {
-   "ok": true,
-   "fetched": 14,
-   "ms": 852,
-   "meta": {
-    "sites": [
-     "CX_45001"
-    ],
-    "totals": {
-     "CX_45001": 14
-    }
-   }
-  },
   "oracle:Emaar": {
    "ok": true,
    "fetched": 1,
-   "ms": 895,
+   "ms": 653,
    "meta": {
     "sites": [
      "CX_1001"
@@ -48,7 +22,7 @@
   "oracle:Dubai Airports": {
    "ok": true,
    "fetched": 3,
-   "ms": 1030,
+   "ms": 696,
    "meta": {
     "sites": [
      "CX_1"
@@ -61,7 +35,7 @@
   "oracle:AD Ports Group": {
    "ok": true,
    "fetched": 20,
-   "ms": 1071,
+   "ms": 931,
    "meta": {
     "sites": [
      "CX_1"
@@ -71,49 +45,49 @@
     }
    }
   },
+  "oracle:du": {
+   "ok": true,
+   "fetched": 13,
+   "ms": 955,
+   "meta": {
+    "sites": [
+     "CX_1001"
+    ],
+    "totals": {
+     "CX_1001": 13
+    }
+   }
+  },
+  "oracle:Oracle": {
+   "ok": true,
+   "fetched": 13,
+   "ms": 1078,
+   "meta": {
+    "sites": [
+     "CX_45001"
+    ],
+    "totals": {
+     "CX_45001": 13
+    }
+   }
+  },
   "oracle:Emirates NBD": {
    "ok": true,
-   "fetched": 39,
-   "ms": 1284,
+   "fetched": 38,
+   "ms": 1291,
    "meta": {
     "sites": [
      "CX_1"
     ],
     "totals": {
-     "CX_1": 39
-    }
-   }
-  },
-  "oracle:First Abu Dhabi Bank": {
-   "ok": true,
-   "fetched": 99,
-   "ms": 1342,
-   "meta": {
-    "sites": [
-     "CX_2001"
-    ],
-    "totals": {
-     "CX_2001": 99
-    }
-   }
-  },
-  "oracle:e&": {
-   "ok": true,
-   "fetched": 10,
-   "ms": 1512,
-   "meta": {
-    "sites": [
-     "CX_1"
-    ],
-    "totals": {
-     "CX_1": 10
+     "CX_1": 38
     }
    }
   },
   "oracle:KPMG Lower Gulf": {
    "ok": true,
    "fetched": 75,
-   "ms": 1849,
+   "ms": 1542,
    "meta": {
     "sites": [
      "CX_1001"
@@ -123,36 +97,36 @@
     }
    }
   },
-  "oracle:Al Tayer Group": {
+  "oracle:e&": {
    "ok": true,
-   "fetched": 112,
-   "ms": 2780,
+   "fetched": 11,
+   "ms": 1628,
    "meta": {
     "sites": [
      "CX_1"
     ],
     "totals": {
-     "CX_1": 112
+     "CX_1": 11
     }
    }
   },
-  "oracle:ADIB": {
+  "oracle:First Abu Dhabi Bank": {
    "ok": true,
-   "fetched": 120,
-   "ms": 2798,
+   "fetched": 100,
+   "ms": 1755,
    "meta": {
     "sites": [
-     "CX_1"
+     "CX_2001"
     ],
     "totals": {
-     "CX_1": 120
+     "CX_2001": 100
     }
    }
   },
   "oracle:Emirates Islamic": {
    "ok": true,
    "fetched": 35,
-   "ms": 3326,
+   "ms": 3084,
    "meta": {
     "sites": [
      "CX_2"
@@ -162,10 +136,36 @@
     }
    }
   },
+  "oracle:Al Tayer Group": {
+   "ok": true,
+   "fetched": 114,
+   "ms": 3328,
+   "meta": {
+    "sites": [
+     "CX_1"
+    ],
+    "totals": {
+     "CX_1": 114
+    }
+   }
+  },
+  "oracle:ADIB": {
+   "ok": true,
+   "fetched": 122,
+   "ms": 3437,
+   "meta": {
+    "sites": [
+     "CX_1"
+    ],
+    "totals": {
+     "CX_1": 122
+    }
+   }
+  },
   "oracle:Wood": {
    "ok": true,
    "fetched": 110,
-   "ms": 4378,
+   "ms": 4467,
    "meta": {
     "sites": [
      "CX_1"
@@ -177,34 +177,47 @@
   },
   "oracle:Hilton": {
    "ok": true,
-   "fetched": 217,
-   "ms": 5606,
+   "fetched": 220,
+   "ms": 5656,
    "meta": {
     "sites": [
      "CX_1"
     ],
     "totals": {
-     "CX_1": 217
+     "CX_1": 220
     }
    }
   },
   "oracle:NMC Healthcare": {
    "ok": true,
-   "fetched": 246,
-   "ms": 6866,
+   "fetched": 250,
+   "ms": 6468,
    "meta": {
     "sites": [
      "CX_1"
     ],
     "totals": {
-     "CX_1": 246
+     "CX_1": 250
+    }
+   }
+  },
+  "oracle:Mashreq": {
+   "ok": true,
+   "fetched": 357,
+   "ms": 7464,
+   "meta": {
+    "sites": [
+     "CX_1"
+    ],
+    "totals": {
+     "CX_1": 357
     }
    }
   },
   "oracle:PureHealth": {
    "ok": true,
    "fetched": 32,
-   "ms": 7250,
+   "ms": 7674,
    "meta": {
     "sites": [
      "CX_6007",
@@ -216,52 +229,39 @@
     }
    }
   },
-  "oracle:Mashreq": {
+  "oracle:SEHA": {
    "ok": true,
-   "fetched": 356,
-   "ms": 8560,
+   "fetched": 130,
+   "ms": 9719,
    "meta": {
     "sites": [
      "CX_1"
     ],
     "totals": {
-     "CX_1": 356
+     "CX_1": 130
     }
    }
   },
   "phenom:ADCB": {
    "ok": true,
    "fetched": 26,
-   "ms": 3288,
+   "ms": 4089,
    "meta": {
     "total": 26
-   }
-  },
-  "oracle:SEHA": {
-   "ok": true,
-   "fetched": 133,
-   "ms": 9049,
-   "meta": {
-    "sites": [
-     "CX_1"
-    ],
-    "totals": {
-     "CX_1": 133
-    }
    }
   },
   "successfactors:EY": {
    "ok": true,
    "fetched": 11,
-   "ms": 2723,
+   "ms": 2957,
    "meta": {
-    "total": 1191
+    "total": 1190
    }
   },
   "oracle:SSMC": {
    "ok": true,
    "fetched": 202,
-   "ms": 12849,
+   "ms": 13681,
    "meta": {
     "sites": [
      "CX_1001"
@@ -273,169 +273,145 @@
   },
   "oracle:Aster DM Healthcare": {
    "ok": true,
-   "fetched": 693,
-   "ms": 13640,
+   "fetched": 694,
+   "ms": 13855,
    "meta": {
     "sites": [
      "CX"
     ],
     "totals": {
-     "CX": 693
+     "CX": 694
     }
+   }
+  },
+  "phenom:ADNOC": {
+   "ok": true,
+   "fetched": 48,
+   "ms": 6702,
+   "meta": {
+    "total": 48
    }
   },
   "successfactors:PwC Middle East": {
    "ok": true,
-   "fetched": 22,
-   "ms": 4680,
+   "fetched": 23,
+   "ms": 4679,
    "meta": {
-    "total": 40
+    "total": 41
    }
   },
   "phenom:G42": {
    "ok": true,
    "fetched": 56,
-   "ms": 7390,
+   "ms": 8295,
    "meta": {
     "total": 56
-   }
-  },
-  "phenom:ADNOC": {
-   "ok": true,
-   "fetched": 50,
-   "ms": 7178,
-   "meta": {
-    "total": 50
    }
   },
   "pinpoint:tabby": {
    "ok": true,
    "fetched": 20,
-   "ms": 803,
+   "ms": 954,
    "meta": {
     "board_total": 20
    }
   },
-  "oracle:DP World": {
+  "oracle:Dell": {
    "ok": true,
-   "fetched": 526,
-   "ms": 16541,
+   "fetched": 641,
+   "ms": 16515,
    "meta": {
     "sites": [
-     "CX_1",
-     "CX_7001"
+     "CX_1001"
     ],
     "totals": {
-     "CX_1": 526,
-     "CX_7001": 0
+     "CX_1001": 641
     }
    }
   },
   "teamtailor:careers.chalhoubgroup.com": {
    "ok": true,
    "fetched": 100,
-   "ms": 192,
+   "ms": 1057,
    "meta": {
     "board_total": 100
-   }
-  },
-  "oracle:Dell": {
-   "ok": true,
-   "fetched": 646,
-   "ms": 16729,
-   "meta": {
-    "sites": [
-     "CX_1001"
-    ],
-    "totals": {
-     "CX_1001": 646
-    }
-   }
-  },
-  "teamtailor:propertyfinder": {
-   "ok": true,
-   "fetched": 40,
-   "ms": 480,
-   "meta": {
-    "board_total": 40
    }
   },
   "greenhouse:careem": {
    "ok": true,
    "fetched": 7,
-   "ms": 323,
+   "ms": 140,
    "meta": {
     "board_total": 7
    }
   },
+  "teamtailor:propertyfinder": {
+   "ok": true,
+   "fetched": 40,
+   "ms": 641,
+   "meta": {
+    "board_total": 40
+   }
+  },
   "greenhouse:tamara": {
    "ok": true,
-   "fetched": 46,
-   "ms": 1401,
+   "fetched": 45,
+   "ms": 1062,
    "meta": {
-    "board_total": 46
+    "board_total": 45
    }
   },
   "greenhouse:cobblestoneenergy": {
    "ok": true,
    "fetched": 2,
-   "ms": 2157,
+   "ms": 2000,
    "meta": {
     "board_total": 2
-   }
-  },
-  "successfactors:Al-Futtaim": {
-   "ok": true,
-   "fetched": 77,
-   "ms": 8252,
-   "meta": {
-    "total": 154
    }
   },
   "greenhouse:cobblestoneenergy1": {
    "ok": true,
    "fetched": 3,
-   "ms": 3152,
+   "ms": 2249,
    "meta": {
     "board_total": 3
-   }
-  },
-  "lever:aldar": {
-   "ok": true,
-   "fetched": 17,
-   "ms": 475,
-   "meta": {
-    "board_total": 17
    }
   },
   "greenhouse:cobblestoneenergy4": {
    "ok": true,
    "fetched": 2,
-   "ms": 3106,
+   "ms": 2077,
    "meta": {
     "board_total": 2
    }
   },
-  "lever:Yassir": {
+  "oracle:DP World": {
    "ok": true,
-   "fetched": 106,
-   "ms": 1768,
+   "fetched": 533,
+   "ms": 21303,
    "meta": {
-    "board_total": 106
+    "sites": [
+     "CX_1",
+     "CX_7001"
+    ],
+    "totals": {
+     "CX_1": 533,
+     "CX_7001": 0
+    }
    }
   },
-  "ashby:ziina": {
+  "successfactors:Al-Futtaim": {
    "ok": true,
-   "fetched": 10,
-   "ms": 68,
+   "fetched": 78,
+   "ms": 8692,
    "meta": {
-    "board_total": 10
+    "total": 155
    }
   },
   "greenhouse:dmgevents": {
    "ok": true,
    "fetched": 33,
-   "ms": 3123,
+   "ms": 2093,
    "meta": {
     "board_total": 33
    }
@@ -443,39 +419,31 @@
   "attrax:talabat": {
    "ok": true,
    "fetched": 121,
-   "ms": 8241,
+   "ms": 8181,
    "meta": {
     "pages": 7
    }
   },
-  "lever:weride": {
+  "ashby:ziina": {
    "ok": true,
-   "fetched": 4,
-   "ms": 2696,
+   "fetched": 10,
+   "ms": 62,
    "meta": {
-    "board_total": 4
+    "board_total": 10
    }
   },
   "ashby:checkout.com": {
    "ok": true,
    "fetched": 138,
-   "ms": 1082,
+   "ms": 1053,
    "meta": {
     "board_total": 138
-   }
-  },
-  "workable:bayutdubizzle": {
-   "ok": true,
-   "fetched": 45,
-   "ms": 125,
-   "meta": {
-    "board_total": 45
    }
   },
   "ashby:qlub": {
    "ok": true,
    "fetched": 33,
-   "ms": 1861,
+   "ms": 1006,
    "meta": {
     "board_total": 33
    }
@@ -485,156 +453,188 @@
    "fetched": 0,
    "error": "ashby mexdigital: 404",
    "not_found": true,
-   "ms": 2705
+   "ms": 1033
   },
-  "workable:fuseenergy": {
+  "workable:bayutdubizzle": {
    "ok": true,
-   "fetched": 115,
-   "ms": 130,
+   "fetched": 45,
+   "ms": 156,
    "meta": {
-    "board_total": 115
-   }
-  },
-  "lever:binance": {
-   "ok": true,
-   "fetched": 4,
-   "ms": 4718,
-   "meta": {
-    "board_total": 4
+    "board_total": 45
    }
   },
   "ashby:kraken.com": {
    "ok": true,
    "fetched": 47,
-   "ms": 3113,
+   "ms": 865,
    "meta": {
     "board_total": 47
    }
   },
-  "workable:beond": {
+  "lever:aldar": {
    "ok": true,
-   "fetched": 3,
-   "ms": 1028,
+   "fetched": 17,
+   "ms": 5715,
    "meta": {
-    "board_total": 3
+    "board_total": 17
    }
   },
   "ashby:brainco": {
    "ok": true,
    "fetched": 40,
-   "ms": 4116,
+   "ms": 1018,
    "meta": {
     "board_total": 40
    }
   },
-  "workable:blackstoneeit": {
+  "workable:fuseenergy": {
    "ok": true,
-   "fetched": 0,
-   "ms": 1478,
+   "fetched": 115,
+   "ms": 145,
    "meta": {
-    "board_total": 0
-   }
-  },
-  "greenhouse:esri": {
-   "ok": true,
-   "fetched": 405,
-   "ms": 364,
-   "meta": {
-    "board_total": 405
+    "board_total": 115
    }
   },
   "ashby:easygenerator": {
    "ok": true,
    "fetched": 10,
-   "ms": 4146,
+   "ms": 1936,
    "meta": {
     "board_total": 10
    }
   },
-  "greenhouse:deliveroo": {
+  "workable:beond": {
    "ok": true,
-   "fetched": 179,
+   "fetched": 3,
+   "ms": 1050,
+   "meta": {
+    "board_total": 3
+   }
+  },
+  "workable:blackstoneeit": {
+   "ok": true,
+   "fetched": 0,
    "ms": 1227,
    "meta": {
-    "board_total": 179
+    "board_total": 0
+   }
+  },
+  "lever:Yassir": {
+   "ok": true,
+   "fetched": 106,
+   "ms": 9044,
+   "meta": {
+    "board_total": 106
+   }
+  },
+  "greenhouse:esri": {
+   "ok": true,
+   "fetched": 405,
+   "ms": 373,
+   "meta": {
+    "board_total": 405
    }
   },
   "workable:dataone": {
    "ok": true,
    "fetched": 38,
-   "ms": 2437,
+   "ms": 2145,
    "meta": {
     "board_total": 38
+   }
+  },
+  "greenhouse:deliveroo": {
+   "ok": true,
+   "fetched": 179,
+   "ms": 1028,
+   "meta": {
+    "board_total": 179
+   }
+  },
+  "lever:weride": {
+   "ok": true,
+   "fetched": 4,
+   "ms": 10803,
+   "meta": {
+    "board_total": 4
    }
   },
   "teamtailor:qashio": {
    "ok": true,
    "fetched": 20,
-   "ms": 499,
+   "ms": 536,
    "meta": {
     "board_total": 20
-   }
-  },
-  "lever:crypto": {
-   "ok": true,
-   "fetched": 113,
-   "ms": 344,
-   "meta": {
-    "board_total": 113
-   }
-  },
-  "teamtailor:pemo": {
-   "ok": true,
-   "fetched": 5,
-   "ms": 418,
-   "meta": {
-    "board_total": 5
    }
   },
   "ashby:leantech": {
    "ok": true,
    "fetched": 4,
-   "ms": 650,
+   "ms": 27,
    "meta": {
     "board_total": 4
    }
   },
-  "teamtailor:dubizzle": {
+  "workable:rotana-hotels": {
    "ok": true,
-   "fetched": 6,
-   "ms": 348,
+   "fetched": 417,
+   "ms": 2211,
    "meta": {
-    "board_total": 6
+    "board_total": 417
    }
   },
-  "teamtailor:mumzworld": {
+  "teamtailor:pemo": {
    "ok": true,
-   "fetched": 19,
-   "ms": 570,
+   "fetched": 5,
+   "ms": 574,
    "meta": {
-    "board_total": 19
+    "board_total": 5
    }
   },
   "greenhouse:elastic": {
    "ok": true,
    "fetched": 311,
-   "ms": 2327,
+   "ms": 1844,
    "meta": {
     "board_total": 311
    }
   },
-  "workable:rotana-hotels": {
+  "teamtailor:dubizzle": {
    "ok": true,
-   "fetched": 415,
-   "ms": 3684,
+   "fetched": 6,
+   "ms": 434,
    "meta": {
-    "board_total": 415
+    "board_total": 6
+   }
+  },
+  "workable:smartcrowd": {
+   "ok": true,
+   "fetched": 1,
+   "ms": 1007,
+   "meta": {
+    "board_total": 1
+   }
+  },
+  "lever:binance": {
+   "ok": true,
+   "fetched": 4,
+   "ms": 11152,
+   "meta": {
+    "board_total": 4
+   }
+  },
+  "teamtailor:mumzworld": {
+   "ok": true,
+   "fetched": 19,
+   "ms": 482,
+   "meta": {
+    "board_total": 19
    }
   },
   "ashby:openai": {
    "ok": true,
    "fetched": 874,
-   "ms": 1037,
+   "ms": 306,
    "meta": {
     "board_total": 874
    }
@@ -642,297 +642,493 @@
   "greenhouse:scaleai": {
    "ok": true,
    "fetched": 151,
-   "ms": 971,
+   "ms": 627,
    "meta": {
     "board_total": 151
    }
   },
-  "workable:smartcrowd": {
+  "lever:crypto": {
    "ok": true,
-   "fetched": 1,
-   "ms": 2039,
+   "fetched": 113,
+   "ms": 2724,
    "meta": {
-    "board_total": 1
+    "board_total": 113
    }
   },
   "greenhouse:databricks": {
    "ok": true,
-   "fetched": 699,
-   "ms": 2335,
+   "fetched": 696,
+   "ms": 1983,
    "meta": {
-    "board_total": 699
+    "board_total": 696
    }
   },
   "ashby:snowflake": {
    "ok": true,
    "fetched": 392,
-   "ms": 293,
+   "ms": 115,
    "meta": {
     "board_total": 392
    }
   },
   "greenhouse:datadog": {
    "ok": true,
-   "fetched": 374,
-   "ms": 3275,
+   "fetched": 375,
+   "ms": 2932,
    "meta": {
-    "board_total": 374
+    "board_total": 375
    }
   },
   "ashby:cohere": {
    "ok": true,
    "fetched": 141,
-   "ms": 1045,
+   "ms": 1036,
    "meta": {
     "board_total": 141
    }
   },
-  "greenhouse:mongodb": {
-   "ok": true,
-   "fetched": 436,
-   "ms": 3970,
-   "meta": {
-    "board_total": 436
-   }
-  },
   "amazon": {
    "ok": true,
-   "fetched": 80,
-   "ms": 936,
+   "fetched": 81,
+   "ms": 837,
    "meta": {}
+  },
+  "greenhouse:mongodb": {
+   "ok": true,
+   "fetched": 433,
+   "ms": 4048,
+   "meta": {
+    "board_total": 433
+   }
   },
   "ashby:elevenlabs": {
    "ok": true,
    "fetched": 65,
-   "ms": 1359,
+   "ms": 1198,
    "meta": {
     "board_total": 65
+   }
+  },
+  "emirates_group": {
+   "ok": true,
+   "fetched": 107,
+   "ms": 297,
+   "meta": {
+    "total": 107
    }
   },
   "deriv": {
    "ok": true,
    "fetched": 38,
-   "ms": 296,
+   "ms": 526,
    "meta": {}
-  },
-  "emirates_group": {
-   "ok": true,
-   "fetched": 107,
-   "ms": 357,
-   "meta": {
-    "total": 107
-   }
   },
   "greenhouse:okx": {
    "ok": true,
-   "fetched": 423,
-   "ms": 5065,
+   "fetched": 424,
+   "ms": 5081,
    "meta": {
-    "board_total": 423
-   }
-  },
-  "greenhouse:bybit": {
-   "ok": true,
-   "fetched": 165,
-   "ms": 5726,
-   "meta": {
-    "board_total": 165
+    "board_total": 424
    }
   },
   "phenom:Majid Al Futtaim": {
    "ok": true,
    "fetched": 232,
-   "ms": 31263,
+   "ms": 32325,
    "meta": {
     "total": 232
    }
   },
-  "workday:Mastercard": {
-   "ok": false,
-   "fetched": 0,
-   "error": "SourceError: workday mastercard: HTTP 429, too many requests",
-   "ms": 45150
+  "greenhouse:bybit": {
+   "ok": true,
+   "fetched": 164,
+   "ms": 5129,
+   "meta": {
+    "board_total": 164
+   }
   },
-  "workday:Cleveland Clinic Abu Dhabi": {
+  "workday:Rolls-Royce": {
    "ok": false,
    "fetched": 0,
-   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
-   "not_run": true,
-   "ms": 45149
+   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests",
+   "ms": 49112
   },
   "workday:Salesforce": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
+   "ms": 49110
   },
   "workday:HP": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
+   "ms": 49109
   },
   "workday:Baker Hughes": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
+   "ms": 49108
   },
   "workday:Shell": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
+   "ms": 49107
   },
   "workday:GSK": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
+   "ms": 49107
   },
   "workday:AstraZeneca": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45149
-  },
-  "workday:Rolls-Royce": {
-   "ok": false,
-   "fetched": 0,
-   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
-   "not_run": true,
-   "ms": 45150
+   "ms": 49107
   },
   "workday:Novartis": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 44424
+   "ms": 48546
   },
   "workday:Pfizer": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 44305
+   "ms": 48502
   },
   "workday:Philips": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 44269
+   "ms": 48264
   },
   "workday:Coca-Cola": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 44131
+   "ms": 48248
+  },
+  "workday:Mastercard": {
+   "ok": false,
+   "fetched": 0,
+   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
+   "not_run": true,
+   "ms": 49114
   },
   "workday:Thomson Reuters": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 44089
+   "ms": 48114
   },
   "workday:Medtronic": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 43885
+   "ms": 47916
   },
   "workday:Accenture": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 43825
+   "ms": 47577
   },
   "workday:DXC Technology": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 43653
+   "ms": 47573
   },
   "workday:Cigna": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 43307
+   "ms": 47451
   },
   "workday:GE Vernova": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 42372
+   "ms": 46073
   },
   "workday:GE HealthCare": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 42371
+   "ms": 45786
   },
   "workday:NVIDIA": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 41830
-  },
-  "workday:Snap": {
-   "ok": false,
-   "fetched": 0,
-   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
-   "not_run": true,
-   "ms": 40776
+   "ms": 45770
   },
   "workday:KBR": {
    "ok": false,
    "fetched": 0,
    "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
    "not_run": true,
-   "ms": 45151
+   "ms": 49113
+  },
+  "workday:Snap": {
+   "ok": false,
+   "fetched": 0,
+   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
+   "not_run": true,
+   "ms": 44651
+  },
+  "workday:Cleveland Clinic Abu Dhabi": {
+   "ok": false,
+   "fetched": 0,
+   "error": "myworkdayjobs.com answered 429 3 times in a row: left alone for the rest of this run",
+   "not_run": true,
+   "ms": 49112
   },
   "avature:Dubai Holding": {
    "ok": true,
-   "fetched": 147,
-   "ms": 90123,
+   "fetched": 146,
+   "ms": 92820,
    "meta": {
-    "total": 147
+    "total": 146
    }
-  },
-  "jibe:M42": {
-   "ok": false,
-   "fetched": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&limit=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.m42.ae', port=443) at 0x7f15183c2600>, 'Connection to careers.m42.",
-   "ms": 120508
   },
   "jibe:Schneider Electric": {
    "ok": false,
    "fetched": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&limit=100&country=United%20Arab%20Emirates (Caused by ConnectTimeoutError(<HTTPSConnection(host='se.jibeapply.com', port=443) at 0x7f151",
-   "ms": 120185
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&limit=100&country=United%20Arab%20Emirates (Caused by ConnectTimeoutError(<HTTPSConnection(host='se.jibeapply.com', port=443) at 0x7f02c",
+   "ms": 120166
+  },
+  "jibe:M42": {
+   "ok": false,
+   "fetched": 0,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&limit=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='careers.m42.ae', port=443) at 0x7f02cc406c60>, 'Connection to careers.m42.",
+   "ms": 120608
+  },
+  "jobspy:indeed": {
+   "ok": true,
+   "fetched": 751,
+   "meta": {
+    "queries": 20,
+    "queries_ok": 20,
+    "blocked": 0,
+    "skipped": 0,
+    "errors": [],
+    "by_query": {
+     "data analyst": {
+      "results": 6,
+      "fit": 3,
+      "kept": 2,
+      "new": 0
+     },
+     "data engineer": {
+      "results": 24,
+      "fit": 3,
+      "kept": 1,
+      "new": 0
+     },
+     "business intelligence": {
+      "results": 16,
+      "fit": 2,
+      "kept": 2,
+      "new": 0
+     },
+     "business analyst": {
+      "results": 7,
+      "fit": 3,
+      "kept": 2,
+      "new": 0
+     },
+     "software engineer": {
+      "results": 48,
+      "fit": 3,
+      "kept": 1,
+      "new": 0
+     },
+     "python developer": {
+      "results": 3,
+      "fit": 2,
+      "kept": 1,
+      "new": 0
+     },
+     "ai engineer": {
+      "results": 4,
+      "fit": 1,
+      "kept": 1,
+      "new": 0
+     },
+     "graduate": {
+      "results": 37,
+      "fit": 1,
+      "kept": 0,
+      "new": 0
+     },
+     "it support": {
+      "results": 100,
+      "fit": 16,
+      "kept": 10,
+      "new": 3
+     },
+     "technical support": {
+      "results": 100,
+      "fit": 14,
+      "kept": 7,
+      "new": 3
+     },
+     "junior": {
+      "results": 60,
+      "fit": 3,
+      "kept": 2,
+      "new": 2
+     },
+     "customer service": {
+      "results": 100,
+      "fit": 20,
+      "kept": 10,
+      "new": 5
+     },
+     "call center": {
+      "results": 16,
+      "fit": 6,
+      "kept": 4,
+      "new": 1
+     },
+     "collection": {
+      "results": 99,
+      "fit": 7,
+      "kept": 2,
+      "new": 1
+     },
+     "accounts assistant": {
+      "results": 13,
+      "fit": 5,
+      "kept": 2,
+      "new": 1
+     },
+     "admin assistant": {
+      "results": 12,
+      "fit": 6,
+      "kept": 5,
+      "new": 3
+     },
+     "data entry": {
+      "results": 25,
+      "fit": 5,
+      "kept": 3,
+      "new": 1
+     },
+     "operations executive": {
+      "results": 71,
+      "fit": 10,
+      "kept": 4,
+      "new": 4
+     },
+     "logistics coordinator": {
+      "results": 10,
+      "fit": 2,
+      "kept": 0,
+      "new": 0
+     }
+    }
+   },
+   "ms": 139685
+  },
+  "jobspy:linkedin": {
+   "ok": true,
+   "fetched": 150,
+   "meta": {
+    "queries": 6,
+    "queries_ok": 6,
+    "blocked": 0,
+    "skipped": 0,
+    "errors": [],
+    "by_query": {
+     "customer service": {
+      "results": 25,
+      "fit": 14,
+      "kept": 10,
+      "new": 8
+     },
+     "data analyst": {
+      "results": 25,
+      "fit": 11,
+      "kept": 4,
+      "new": 1
+     },
+     "machine learning engineer": {
+      "results": 25,
+      "fit": 8,
+      "kept": 3,
+      "new": 1
+     },
+     "data engineer": {
+      "results": 25,
+      "fit": 12,
+      "kept": 4,
+      "new": 1
+     },
+     "graduate": {
+      "results": 25,
+      "fit": 7,
+      "kept": 6,
+      "new": 4
+     },
+     "business analyst": {
+      "results": 25,
+      "fit": 7,
+      "kept": 3,
+      "new": 1
+     }
+    }
+   },
+   "ms": 205028
   },
   "_details": {
    "ok": true,
-   "fetched": 5,
+   "fetched": 0,
    "failed": 0,
    "empty": 0,
-   "skipped_cached": 176
+   "skipped_cached": 181
+  },
+  "_linkedin_pages": {
+   "ok": false,
+   "wanted": 19,
+   "tried": 13,
+   "fetched": 12,
+   "read": 12,
+   "empty": 0,
+   "failed": 0,
+   "blocked": 1,
+   "skipped": 6,
+   "over_limit": 0,
+   "error": "429 /jobs/view/4505025537",
+   "ms": 375839,
+   "dropped": {
+    "mid-career": 1,
+    "3+ years": 5
+   }
   },
   "pc:workday": {
    "ok": true,
