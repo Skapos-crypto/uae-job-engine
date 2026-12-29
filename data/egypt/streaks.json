@@ -670,9 +670,9 @@
   "ran": "2026-12-29"
  },
  "workday:DXC Technology": {
-  "fails": 9,
+  "fails": 10,
   "last_ok": null,
-  "ran": "2026-12-28",
+  "ran": "2026-12-29",
   "error": "SourceError: workday dxctechnology: HTTP 429, too many requests"
  },
  "manatal:taqa-arabia": {
@@ -901,7 +901,7 @@
   "ran": "2026-12-29"
  },
  "rabbit:Rabbit": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-28",
   "ran": "2026-12-29",
   "error": "SourceError: rabbit: HTTP 403"
@@ -938,24 +938,24 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-28",
-  "ran": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "ran": "2026-12-29"
  },
  "jobspy:linkedin": {
   "fails": 0,
-  "last_ok": "2026-12-28",
-  "ran": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "ran": "2026-12-29"
  },
  "wuzzuf": {
-  "fails": 4,
+  "fails": 5,
   "last_ok": null,
-  "ran": "2026-12-28",
+  "ran": "2026-12-29",
   "error": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
  },
  "egyincs": {
   "fails": 0,
-  "last_ok": "2026-12-28",
-  "ran": "2026-12-28"
+  "last_ok": "2026-12-29",
+  "ran": "2026-12-29"
  },
  "pc:workday": {
   "fails": 0,

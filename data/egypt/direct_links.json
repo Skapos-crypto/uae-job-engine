@@ -1,12 +1,12 @@
 {
  "jobs.smartrecruiters.com": {
-  "roles": 7,
+  "roles": 8,
   "employers": [
    "Fairmont",
    "Sutherland"
   ],
-  "last": "2026-12-27",
-  "sample": "https://jobs.smartrecruiters.com/AccorHotel/744000168895558-guest-relations-agent",
+  "last": "2026-12-29",
+  "sample": "https://jobs.smartrecruiters.com/Sutherland/744000169144078-english-customer-service",
   "jobs": {
    "5325d03d9cb4e860": [
     "2026-12-26",
@@ -35,6 +35,10 @@
    "7e98771212494856": [
     "2026-12-27",
     "Fairmont"
+   ],
+   "102cf6a727ffcd28": [
+    "2026-12-29",
+    "Sutherland"
    ]
   }
  },
@@ -72,6 +76,51 @@
    ]
   }
  },
+ "www.jobs.sutherlandglobal.com": {
+  "roles": 4,
+  "employers": [
+   "Sutherland"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://www.jobs.sutherlandglobal.com/job-details/call-center-expert-grads-in-corporate-jobs-1844427",
+  "jobs": {
+   "961a9450744a5360": [
+    "2026-12-25",
+    "Sutherland"
+   ],
+   "e5a176a700fff8fd": [
+    "2026-12-29",
+    "Sutherland"
+   ],
+   "a393ee5966bd37ac": [
+    "2026-12-29",
+    "Sutherland"
+   ],
+   "ff652b266c2a28ae": [
+    "2026-12-29",
+    "Sutherland"
+   ]
+  }
+ },
+ "apply.workable.com": {
+  "roles": 2,
+  "employers": [
+   "ARPU Telecommunication services",
+   "Smart Technology Solutions"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://apply.workable.com/j/B51A7F2AFB",
+  "jobs": {
+   "d02a01d62da5cee3": [
+    "2026-12-29",
+    "Smart Technology Solutions"
+   ],
+   "0c0a9ca74db4dfa2": [
+    "2026-12-29",
+    "ARPU Telecommunication services"
+   ]
+  }
+ },
  "henkel.csod.com": {
   "roles": 2,
   "employers": [
@@ -87,20 +136,6 @@
    "710fd1b3d95fa728": [
     "2026-12-27",
     "Henkel"
-   ]
-  }
- },
- "apply.workable.com": {
-  "roles": 1,
-  "employers": [
-   "Smart Technology Solutions"
-  ],
-  "last": "2026-12-28",
-  "sample": "https://apply.workable.com/j/B51A7F2AFB",
-  "jobs": {
-   "d02a01d62da5cee3": [
-    "2026-12-28",
-    "Smart Technology Solutions"
    ]
   }
  },
@@ -151,12 +186,40 @@
   "employers": [
    "IHG Hotels & Resorts"
   ],
-  "last": "2026-12-28",
+  "last": "2026-12-29",
   "sample": "https://careers.ihg.com/en/job-details/",
   "jobs": {
    "861c8a3b610f9af4": [
-    "2026-12-28",
+    "2026-12-29",
     "IHG Hotels & Resorts"
+   ]
+  }
+ },
+ "careers.marriott.com": {
+  "roles": 1,
+  "employers": [
+   "Marriott International"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://careers.marriott.com/reservations-agent/job/PDX_MI_1373FC06-3193-43C1-AE07-A4499CED8534_22336686",
+  "jobs": {
+   "ec33058386c2bc19": [
+    "2026-12-29",
+    "Marriott International"
+   ]
+  }
+ },
+ "careers.un.org": {
+  "roles": 1,
+  "employers": [
+   "United Nations"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://careers.un.org/jobSearchDescription/290950",
+  "jobs": {
+   "b375b5c90f330880": [
+    "2026-12-29",
+    "United Nations"
    ]
   }
  },
@@ -188,6 +251,34 @@
    ]
   }
  },
+ "grnh.se": {
+  "roles": 1,
+  "employers": [
+   "UniTriTeam"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://grnh.se/w6j3vfvy9us",
+  "jobs": {
+   "6275a2d95c9f0e68": [
+    "2026-12-29",
+    "UniTriTeam"
+   ]
+  }
+ },
+ "iacfgs.fa.ocs.oraclecloud.com:443": {
+  "roles": 1,
+  "employers": [
+   "Expleo Group"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3106",
+  "jobs": {
+   "65f9891db85fc913": [
+    "2026-12-29",
+    "Expleo Group"
+   ]
+  }
+ },
  "intelogix.wd108.myworkdayjobs.com": {
   "roles": 1,
   "employers": [
@@ -199,6 +290,20 @@
    "cb3fe36abadef369": [
     "2026-12-26",
     "InteLogix"
+   ]
+  }
+ },
+ "jobs.ebrd.com": {
+  "roles": 1,
+  "employers": [
+   "European Bank for Reconstruction and Development"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://jobs.ebrd.com/job/Cairo-Analyst/1469481733/",
+  "jobs": {
+   "b0efd3f00129692a": [
+    "2026-12-29",
+    "European Bank for Reconstruction and Development"
    ]
   }
  },
@@ -258,6 +363,20 @@
    ]
   }
  },
+ "powerprozesse.recruitee.com": {
+  "roles": 1,
+  "employers": [
+   "Powerprozesse"
+  ],
+  "last": "2026-12-29",
+  "sample": "https://powerprozesse.recruitee.com/o/fullstack-developer-100-remote-8",
+  "jobs": {
+   "42cdf14c30274c2a": [
+    "2026-12-29",
+    "Powerprozesse"
+   ]
+  }
+ },
  "visa.wd5.myworkdayjobs.com": {
   "roles": 1,
   "employers": [
@@ -269,20 +388,6 @@
    "02356d4db83dd3a7": [
     "2026-12-26",
     "Visa"
-   ]
-  }
- },
- "www.jobs.sutherlandglobal.com": {
-  "roles": 1,
-  "employers": [
-   "Sutherland"
-  ],
-  "last": "2026-12-25",
-  "sample": "https://www.jobs.sutherlandglobal.com/job-details/english-customer-service-representatives-in-corporate-jobs-1841487",
-  "jobs": {
-   "961a9450744a5360": [
-    "2026-12-25",
-    "Sutherland"
    ]
   }
  }

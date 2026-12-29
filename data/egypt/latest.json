@@ -1,50 +1,51 @@
 {
  "generated": {
-  "utc": "2026-12-28T21:13:49+00:00",
-  "dubai": "2026-12-29 01:13",
-  "full_run": false,
-  "last_full": "2026-12-28 16:38"
+  "utc": "2026-12-29T11:51:06+00:00",
+  "dubai": "2026-12-29 15:51",
+  "full_run": true,
+  "last_full": "2026-12-29 15:51"
  },
  "summary": {
-  "total": 492,
-  "new_today": 4,
-  "carried_over": 60,
-  "from_pc": 61,
-  "raw_postings": 13757,
+  "total": 501,
+  "new_today": 17,
+  "carried_over": 41,
+  "from_pc": 60,
+  "raw_postings": 13962,
   "by_family": {
-   "software": 93,
-   "customer": 145,
-   "admin": 24,
-   "ai_ml": 21,
-   "data_analyst": 25,
-   "it": 45,
+   "software": 94,
+   "customer": 146,
+   "data_analyst": 27,
+   "it": 43,
+   "business": 16,
+   "analyst": 19,
+   "graduate": 40,
+   "admin": 25,
+   "ai_ml": 20,
+   "bi": 9,
    "data_science": 5,
-   "graduate": 36,
    "operations": 40,
-   "analyst": 17,
    "collections": 10,
-   "bi": 8,
-   "business": 15,
-   "data_eng": 8
+   "data_eng": 7
   },
   "by_track": {
-   "core": 273,
-   "wide": 219
+   "core": 280,
+   "wide": 221
   },
   "by_source": {
    "luxoft": 2,
-   "shazamme": 48,
-   "phenom": 15,
-   "oracle": 32,
-   "jobspy": 42,
-   "workable": 69,
+   "amazon": 10,
+   "jobspy": 51,
    "ibm": 3,
-   "taleo": 25,
-   "egyincs": 15,
+   "phenom": 15,
+   "shazamme": 48,
    "successfactors": 14,
-   "recruitera": 10,
-   "manatal": 28,
+   "egyincs": 17,
+   "oracle": 32,
    "pinpoint": 1,
+   "workable": 69,
+   "taleo": 23,
+   "manatal": 27,
+   "recruitera": 10,
    "attrax": 5,
    "zohorecruit": 47,
    "ashby": 18,
@@ -53,7 +54,6 @@
    "avature": 9,
    "teamtailor": 11,
    "danone": 2,
-   "amazon": 9,
    "greenhouse": 4,
    "jazzhr": 1,
    "rabbit": 3,
@@ -65,29 +65,30 @@
    "sap": 1
   },
   "http_calls": 269,
-  "verdicts_shared": 3,
+  "verdicts_shared": 4,
   "rejected": {
-   "no-family": 2392,
-   "excluded-title": 1118,
-   "sales": 580,
+   "no-family": 2405,
+   "excluded-title": 1145,
+   "sales": 601,
+   "senior": 477,
+   "graduate-other-discipline": 24,
    "hr": 93,
-   "senior": 457,
-   "graduate-other-discipline": 18,
-   "gender-restricted": 1,
-   "other-language": 130,
+   "gender-restricted": 2,
+   "other-language": 138,
    "experienced-role": 8,
-   "3+ years": 145,
+   "3+ years": 150,
    "2+ years": 63,
-   "other-discipline": 7,
    "stale": 174,
-   "1+ years": 55
+   "other-discipline": 8,
+   "1+ years": 56
   },
   "status": {
-   "sources": 208,
-   "ok": 186,
+   "sources": 212,
+   "ok": 189,
    "failing": {
     "rabbit:Rabbit": "SourceError: rabbit: HTTP 403",
-    "workday:PwC graduates": "SourceError: workday pwc: HTTP 429, too many requests"
+    "workday:DXC Technology": "SourceError: workday dxctechnology: HTTP 429, too many requests",
+    "wuzzuf": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
    },
    "blocked": {},
    "not_run": [
@@ -95,7 +96,6 @@
     "workday:Air Liquide",
     "workday:Bupa",
     "workday:Coca-Cola",
-    "workday:DXC Technology",
     "workday:GE Vernova",
     "workday:InteLogix",
     "workday:Mastercard",
@@ -104,6 +104,7 @@
     "workday:NCR Atleos internships",
     "workday:Pfizer",
     "workday:PwC",
+    "workday:PwC graduates",
     "workday:Samsung Electronics",
     "workday:Solenis",
     "workday:TaskUs",
@@ -113,13 +114,27 @@
     "workday:Visa early careers"
    ],
    "failing_in_a_row": {
-    "workday:DXC Technology": 9,
-    "wuzzuf": 4,
+    "workday:DXC Technology": 10,
+    "wuzzuf": 5,
     "workday:PwC graduates": 4
    },
    "new_last_7_days": {
-    "jobspy": 64,
-    "employer": 447
+    "jobspy": 75,
+    "employer": 449
+   },
+   "linkedin_pages": {
+    "wanted": 8,
+    "tried": 8,
+    "read": 8,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "over_limit": 0,
+    "dropped": {
+     "3+ years": 3
+    },
+    "error": null
    },
    "workday_from_pc": "2026-12-28 22:49",
    "job_sites": [
@@ -164,32 +179,97 @@
    "named_employer": true
   },
   {
-   "key": "a393ee5966bd37ac",
-   "title": "Call Center Expert (Grads)",
-   "employer": "Sutherland",
-   "sector": "outsourcing",
-   "city": "Cairo",
-   "location": "Cairo, Cairo Governorate, Egypt",
+   "key": "2fe9f82a1dbb9846",
+   "title": "Seller Support Associate - English & Arabic, Seller Partner Support",
+   "employer": "Amazon (Souq.com for E-Commerce LLC)",
+   "sector": "big tech",
+   "city": "Egypt",
+   "location": "EGY",
    "family": "customer",
    "cv": "General",
    "seniority": "junior",
-   "url": "https://www.jobs.sutherlandglobal.com/job-details/call-center-expert-grads-in-corporate-jobs-1844427",
-   "source": "shazamme:Sutherland",
+   "url": "https://www.amazon.jobs/en/jobs/10638396/seller-support-associate-english-arabic-seller-partner-support",
+   "source": "amazon",
    "source_type": "employer",
    "seen_on": [
-    "shazamme:Sutherland"
+    "amazon"
    ],
-   "posted": "2026-12-28",
-   "age_days": 1,
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": 1,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 7.0,
+   "snippet": "Amazon.com strives to be Earth's most customer-centric company where people can find and discover virtually anything they want to buy online. By giving customers more of what they want - low prices, vast - 1+ years of customer service experience - 1+ years of driving process impr",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "aedcfa1685f838a9",
+   "title": "SAP Master Data Specialist",
+   "employer": "ElSalam for Contracting",
+   "sector": "",
+   "city": "Maadi",
+   "location": "Qesm El Maadi, Cairo, Egypt",
+   "family": "data_analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://www.linkedin.com/jobs/view/4507028305",
+   "source": "jobspy:linkedin",
+   "source_type": "linkedin",
+   "seen_on": [
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": 1,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 5.5,
+   "snippet": "El Salam for Contracting & General Supplying is looking to hire: -SAP Master Data Specialist -Job Purpose: Responsible for managing, creating, maintaining, and validating Material, Service, Equipment, Asset, Supplier, Subcontractor, and Customer Master Data across the organizatio",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 3,
+   "named_employer": false
+  },
+  {
+   "key": "a16f52ef6284be55",
+   "title": "SAP HANA Master Data Governance",
+   "employer": "IBM",
+   "sector": "big tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "data_analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://careers.ibm.com/careers/JobDetail?jobId=150036",
+   "source": "ibm",
+   "source_type": "employer",
+   "seen_on": [
+    "ibm",
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-29",
    "last_seen": "2026-12-29",
    "is_new": true,
-   "score": 6.0,
-   "snippet": "Company Description: . Job Description: 💼 Join Sutherland and enjoy: 💰 Earn up to 300,000 EGP annually 🏥 Medical insurance worth up to 200,000 EGP annually 🚌 Transportation provided 📚 Free access to hundreds of professional courses 📈 Internal career opportunities after 9 months 🌍",
+   "score": 5.1,
+   "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
    "apply_url": "",
-   "track": "wide",
+   "track": "core",
    "max_years": null,
    "named_employer": true
   },
@@ -209,8 +289,8 @@
    "seen_on": [
     "phenom:Orange"
    ],
-   "posted": "2026-12-28",
-   "age_days": 1,
+   "posted": "2026-12-29",
+   "age_days": 0,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -226,6 +306,320 @@
    "named_employer": true
   },
   {
+   "key": "a00daf77a5cb224e",
+   "title": "Customer Service Specialist",
+   "employer": "Sutherland",
+   "sector": "outsourcing",
+   "city": "Cairo",
+   "location": "Cairo, Cairo Governorate, Egypt",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://www.jobs.sutherlandglobal.com/job-details/customer-service-specialist-in-corporate-jobs-1845576",
+   "source": "shazamme:Sutherland",
+   "source_type": "employer",
+   "seen_on": [
+    "shazamme:Sutherland"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 4.8,
+   "snippet": "Company Description: Artificial Intelligence. Automation. Cloud Engineering. Advanced Analytics. For Enterprises, these are key factors of success. For us, they're our core expertise. We work with global iconic brands. We bring them a unique value proposition through market-leadi",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "e5a176a700fff8fd",
+   "title": "Customer support Specialist",
+   "employer": "Sutherland",
+   "sector": "outsourcing",
+   "city": "Cairo",
+   "location": "Cairo, Cairo Governorate, Egypt",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://www.jobs.sutherlandglobal.com/job-details/customer-support-specialist-in-corporate-jobs-1845577",
+   "source": "shazamme:Sutherland",
+   "source_type": "employer",
+   "seen_on": [
+    "jobspy:indeed",
+    "shazamme:Sutherland"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 4.8,
+   "snippet": "Company Description: Artificial Intelligence. Automation. Cloud Engineering. Advanced Analytics. For Enterprises, these are key factors of success. For us, they're our core expertise. We work with global iconic brands. We bring them a unique value proposition through market-leadi",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "8c9cf6f11c0e7f66",
+   "title": "Associate Service Desk Analyst",
+   "employer": "Capgemini",
+   "sector": "",
+   "city": "Cairo",
+   "location": "Cairo, EG",
+   "family": "it",
+   "cv": "IT",
+   "seniority": "junior",
+   "url": "https://careers.capgemini.com/job/Cairo-Associate-Service-Desk-Analyst/1461796133/",
+   "source": "successfactors:Capgemini",
+   "source_type": "employer",
+   "seen_on": [
+    "successfactors:Capgemini"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 4.1,
+   "snippet": "",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "42cdf14c30274c2a",
+   "title": "Fullstack-Developer (100% Remote)",
+   "employer": "Powerprozesse",
+   "sector": "",
+   "city": "Cairo",
+   "location": "القاهرة, C, Egypt",
+   "family": "software",
+   "cv": "Backend_Engineer",
+   "seniority": "unspecified",
+   "url": "https://eg.indeed.com/viewjob?jk=fbaba7a78a3d23fc",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 4.1,
+   "snippet": "We're looking for Junior and Senior Developers for our fully remote team who want to be responsible for a part of the product: talking to the property managers who use it, deciding what to build next and making sure it works for them.\n\n**About Us**\n\nHausverwalter.ai is an all-in-",
+   "apply_url": "https://powerprozesse.recruitee.com/o/fullstack-developer-100-remote-8?source=Indeed",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "65f9891db85fc913",
+   "title": "Business Analyst",
+   "employer": "Expleo Group",
+   "sector": "",
+   "city": "Cairo",
+   "location": "القاهرة, C, Egypt",
+   "family": "business",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://eg.indeed.com/viewjob?jk=30c58bc47ad2db7a",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": 2,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 3.8,
+   "snippet": "### **Key Responsibilities**\n\n* Collaborate with business stakeholders to understand business needs, objectives, and challenges.\n* Gather, analyze, and document business requirements through meetings, workshops, and interviews.\n* Translate business requirements into functional sp",
+   "apply_url": "https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3106",
+   "track": "core",
+   "max_years": 5,
+   "named_employer": false
+  },
+  {
+   "key": "b0efd3f00129692a",
+   "title": "Analyst",
+   "employer": "European Bank for Reconstruction and Development",
+   "sector": "",
+   "city": "Cairo",
+   "location": "القاهرة, C, Egypt",
+   "family": "analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://eg.indeed.com/viewjob?jk=ccb47c80752f98e9",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 3.5,
+   "snippet": "Requisition ID\n\n37281\n\n  \n\nOffice Country\n\nEgypt\n\n  \n\nOffice City\n\nCairo\n\n  \n\nDivision\n\nBanking Countries of Operations\n\n  \n\nContract Type\n\nShort Term\n\n  \n\nContract Length\n\n12 months\n\n  \n\nPosting End Date\n\n10/01/2027\n\n**Purpose of Job**\n\n  \n\nThe Analyst contributes to all phases ",
+   "apply_url": "https://jobs.ebrd.com/job/Cairo-Analyst/1469481733/",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "66ef5f508a6542aa",
+   "title": "Domestic Distribution Internship - Graduates",
+   "employer": "PROMETEON TYRE GROUP",
+   "sector": "",
+   "city": "Alexandria",
+   "location": "Alexandria, Alexandria, Egypt",
+   "family": "graduate",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://www.linkedin.com/jobs/view/4505590248",
+   "source": "jobspy:linkedin",
+   "source_type": "linkedin",
+   "seen_on": [
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [
+    "internship",
+    "entry_level"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 7.9,
+   "snippet": "Job Description About the Role We are looking for a motivated and detail-oriented Domestic Distribution Supply Chain Intern to join our Supply Chain team. This internship offers a valuable opportunity to gain hands-on experience in transportation operations, distribution planning",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "59dff83ca96f884b",
+   "title": "Prometeon Domestic Distribution Internship",
+   "employer": "Prometeon tyres group Egypt",
+   "sector": "",
+   "city": "Alexandria",
+   "location": "Alexandria, Amreya, Egypt",
+   "family": "graduate",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://egyincs.com/opportunities/prometeon-domestic-distribution-supply-chain-intern-graduates/",
+   "source": "egyincs",
+   "source_type": "egyincs",
+   "seen_on": [
+    "egyincs"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": 0,
+   "flags": [
+    "internship",
+    "entry_level"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 6.9,
+   "snippet": "",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 1,
+   "named_employer": false
+  },
+  {
+   "key": "a393ee5966bd37ac",
+   "title": "Call Center Expert (Grads)",
+   "employer": "Sutherland",
+   "sector": "outsourcing",
+   "city": "Cairo",
+   "location": "Cairo, Cairo Governorate, Egypt",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "junior",
+   "url": "https://www.jobs.sutherlandglobal.com/job-details/call-center-expert-grads-in-corporate-jobs-1844427",
+   "source": "shazamme:Sutherland",
+   "source_type": "employer",
+   "seen_on": [
+    "jobspy:indeed",
+    "shazamme:Sutherland"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 6.0,
+   "snippet": "Company Description: . Job Description: 💼 Join Sutherland and enjoy: 💰 Earn up to 300,000 EGP annually 🏥 Medical insurance worth up to 200,000 EGP annually 🚌 Transportation provided 📚 Free access to hundreds of professional courses 📈 Internal career opportunities after 9 months 🌍",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "dddb80a562efce41",
+   "title": "GIU Semester Internship 2027",
+   "employer": "Guardian Industries",
+   "sector": "",
+   "city": "10th of Ramadan",
+   "location": "10th of Ramadan, Sharkia, Egypt",
+   "family": "graduate",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://www.linkedin.com/jobs/view/4505800115",
+   "source": "jobspy:linkedin",
+   "source_type": "linkedin",
+   "seen_on": [
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [
+    "internship"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 5.9,
+   "snippet": "GIU Final-year university students who are available to complete semester internship as part of their academic or graduation requirements. Students from relevant majors, including: Supply Chain & Logistics: Supply Chain Management, Logistics, Operations Management, Business Admin",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
+  },
+  {
    "key": "ff652b266c2a28ae",
    "title": "Customer Service Representative",
    "employer": "Sutherland",
@@ -239,6 +633,7 @@
    "source": "shazamme:Sutherland",
    "source_type": "employer",
    "seen_on": [
+    "jobspy:indeed",
     "shazamme:Sutherland"
    ],
    "posted": "2026-12-28",
@@ -345,7 +740,7 @@
    "last_seen": "2026-12-29",
    "is_new": true,
    "score": 4.6,
-   "snippet": "As a Training Officer, you’re not just delivering exceptional training programmes – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest. Exceptional Hospitality Starts with You Picture yourself brightening so",
+   "snippet": "As a Training Officer, you’re not just delivering exceptional training programmes – you’re spreading the light and warmth of hospitality by delivering memorable experiences that make the stay for every guest.",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
@@ -374,14 +769,44 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.5,
-   "snippet": "Responsibilities Build AI agents and LLM-based applications that automate routine tasks for business units. Build retrieval-augmented generation (RAG) assistants on approved CHG content, policies and knowledge bases. Build solutions with approved model providers and platforms, in",
+   "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": 1,
    "named_employer": false
+  },
+  {
+   "key": "99f7aab049412c22",
+   "title": "MIS Analyst",
+   "employer": "etisalat Egypt",
+   "sector": "",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
+   "family": "bi",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://www.linkedin.com/jobs/view/4506816404",
+   "source": "jobspy:linkedin",
+   "source_type": "linkedin",
+   "seen_on": [
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 4.5,
+   "snippet": "Job Purpose To contribute to the development of customer care status toward its objectives by providing periodical & Adhoc reports related to the operational areas performance to increase operational efficiency and effectiveness. Prepare analysis report on customer service perfor",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
   },
   {
    "key": "6ef2d93a6ab24d83",
@@ -406,14 +831,80 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.5,
-   "snippet": "Job Purpose Responsible for managing and maintaining procurement-related master data within SAP, ensuring data accuracy, consistency, integrity, and compliance with internal policies to support efficient procurement operations and business decision-making. Key Responsibilities Cr",
+   "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": 4,
    "named_employer": false
+  },
+  {
+   "key": "b375b5c90f330880",
+   "title": "Intern - Communications and Multimedia",
+   "employer": "United Nations",
+   "sector": "",
+   "city": "Cairo",
+   "location": "القاهرة, C, Egypt",
+   "family": "graduate",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://eg.indeed.com/viewjob?jk=4054a880f2e1c262",
+   "source": "jobspy:indeed",
+   "source_type": "indeed",
+   "seen_on": [
+    "jobspy:indeed"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [
+    "internship",
+    "students_only"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 4.4,
+   "snippet": "Work Location\n\nIn-person, Islamabad, Pakistan\n\nExpected duration\n\n6 months\n\nDuties and Responsibilities\n\nOrg. Setting and Reporting The United Nations Human Settlements Programme (UN-Habitat) is mandated by the UN General Assembly to promote socially and environmentally sustainab",
+   "apply_url": "https://careers.un.org/jobSearchDescription/290950?language=en",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "0cf9c20606c0f625",
+   "title": "Customer Service Ambassador",
+   "employer": "Tabby",
+   "sector": "tech",
+   "city": "Egypt",
+   "location": "Egypt",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://tabby.pinpointhq.com/en/jobs/215121",
+   "source": "pinpoint:tabby",
+   "source_type": "ats",
+   "seen_on": [
+    "jobspy:indeed",
+    "pinpoint:tabby"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 4.2,
+   "snippet": "About Tabby Tabby is a GCC based fast-growing financial technology company. We help people shop and pay more easily using flexible payment options like Buy Now, Pay Later. We work with major brands and support millions of customers across the region. We’re also a financial compan",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
   },
   {
    "key": "08aad8c4d9e31ffd",
@@ -438,7 +929,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.2,
    "snippet": "For all Giza & 6th of october residents , Teleperformance is hiring Financial advisors\n\nJoin our English Customer support team - Earn 20,000K NET\n\nWhy join us ?\n\n-Competitive Pay: 20,000 EGP Net (Basic + KPIs In EUR)\n\n-Transportation provided\n\n-Social & Medical insurance\n\n-Premiu",
@@ -521,6 +1012,7 @@
    "source": "shazamme:Sutherland",
    "source_type": "employer",
    "seen_on": [
+    "jobspy:indeed",
     "shazamme:Sutherland"
    ],
    "posted": "2026-12-28",
@@ -581,6 +1073,7 @@
    "source": "oracle:Marriott International",
    "source_type": "employer",
    "seen_on": [
+    "jobspy:indeed",
     "oracle:Marriott International"
    ],
    "posted": "2026-12-28",
@@ -591,11 +1084,41 @@
    "last_seen": "2026-12-29",
    "is_new": false,
    "score": 3.8,
-   "snippet": "",
+   "snippet": "**Additional Information**  \n**Job Number**26167718  \n**Job Category**Reservations  \n**Location**Cairo International Airport, Terminal 3, Cairo, Egypt  \n**Schedule**Full Time  \n**Located Remotely?**N  \n**Position Type** Non-Management  \n\n**POSITION SUMMARY**\n\nProcess all reservat",
    "apply_url": "",
    "track": "wide",
    "max_years": null,
    "named_employer": true
+  },
+  {
+   "key": "9fc5857de6f20787",
+   "title": "Analyst",
+   "employer": "EBRD",
+   "sector": "",
+   "city": "Cairo",
+   "location": "Cairo, Cairo, Egypt",
+   "family": "analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://www.linkedin.com/jobs/view/4506833205",
+   "source": "jobspy:linkedin",
+   "source_type": "linkedin",
+   "seen_on": [
+    "jobspy:linkedin"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 3.5,
+   "snippet": "Requisition ID 37281 Office Country Egypt Office City Cairo Division Banking Countries of Operations Contract Type Short Term Contract Length 12 months Posting End Date 10/01/2027 Purpose of Job The Analyst contributes to all phases of the project cycle, including project origina",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": false
   },
   {
    "key": "0c0a9ca74db4dfa2",
@@ -611,6 +1134,7 @@
    "source": "workable:arpu-telecommunication-services",
    "source_type": "ats",
    "seen_on": [
+    "jobspy:indeed",
     "workable:arpu-telecommunication-services"
    ],
    "posted": "2026-12-28",
@@ -678,7 +1202,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 3.1,
    "snippet": "**On behalf of our international client, we are looking to hire;**\n\n**QA Engineer**\n\n**Key Responsibilities**\n\n- Define the test approach for each feature: risk areas, scope, test types, coverage priority and exit criteria.\n\n- Run time-boxed exploratory testing sessions using cha",
@@ -707,14 +1231,14 @@
    "age_days": 1,
    "min_years": null,
    "flags": [
-    "mid_senior",
-    "agency"
+    "agency",
+    "mid_senior"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 2.0,
-   "snippet": "Role Title: Competitive Data Scientist Role Type: Contractor Location: Global, Fully Remote Time Commitment: Approximately 15 hours per week Schedule: Flexible, including weekends We are seeking Data Scientists, Machine Learning Practitioners, and Applied Mathematics experts with",
+   "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -740,14 +1264,14 @@
    "age_days": 1,
    "min_years": null,
    "flags": [
-    "mid_senior",
-    "agency"
+    "agency",
+    "mid_senior"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 2.0,
-   "snippet": "Job Description: Junior Machine Learning Engineer Location: Global, Fully Remote Job Type: Contractor Time Commitment: Approximately 15 hours per week Schedule: Flexible choose your preferred working days and hours, including weekends. About The Role We are seeking skilled Machin",
+   "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -777,7 +1301,7 @@
     "unverified"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 1.5,
    "snippet": "",
@@ -817,6 +1341,38 @@
    "apply_url": "",
    "track": "core",
    "max_years": null,
+   "named_employer": false
+  },
+  {
+   "key": "f018221b37037d05",
+   "title": "DSU Back Office Officer",
+   "employer": "Abu Dhabi Islamic Bank ADIB Egypt",
+   "sector": "",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
+   "family": "admin",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://egyincs.com/opportunities/adib-egypt-dsu-back-office-officer/",
+   "source": "egyincs",
+   "source_type": "egyincs",
+   "seen_on": [
+    "egyincs"
+   ],
+   "posted": "2026-12-28",
+   "age_days": 1,
+   "min_years": 0,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "is_new": true,
+   "score": 4.0,
+   "snippet": "",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": 3,
    "named_employer": false
   },
   {
@@ -874,7 +1430,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 6.9,
    "snippet": "**About the Role**\n------------------\n\nAs an IT Service Management Trainee at SMART Technology Solutions, you will gain hands-on experience in IT service management (ITSM), ERP systems, data analysis and service performance monitoring.\n\nYou will work alongside our IT Service Mana",
@@ -897,18 +1453,20 @@
    "source": "ibm",
    "source_type": "employer",
    "seen_on": [
+    "egyincs",
     "ibm"
    ],
    "posted": "2026-12-27",
    "age_days": 2,
    "min_years": null,
    "flags": [
-    "internship"
+    "internship",
+    "entry_level"
    ],
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-29",
    "is_new": false,
-   "score": 5.5,
+   "score": 6.5,
    "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
    "apply_url": "",
    "track": "core",
@@ -996,7 +1554,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 3.2,
    "snippet": "Exciting Opportunity\n\nWe’re Hiring For Technical Support CS Agent — with clear paths for fast promotions for top performers.\n\nBenefits:\n\n20K Net Salary  \n50$ Bonus Monthly  \n195Euros quarter Bonus\n\nTransportation: Provided both ways\n\nExtra Perks: Social and Medical insurance.\n\nRe",
@@ -1124,7 +1682,7 @@
     "unverified"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 1.6,
    "snippet": "",
@@ -1157,7 +1715,7 @@
     "unverified"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 1.1,
    "snippet": "",
@@ -1222,7 +1780,7 @@
     "unverified"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 0.5,
    "snippet": "",
@@ -1254,7 +1812,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 3.2,
    "snippet": "",
@@ -1284,7 +1842,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 2.2,
    "snippet": "At InterContinental Hotels & Resorts our role is to put the glamour into international travel. That is where you come in. When you are part of the InterContinental Hotels & Resorts brand you are more than just a job title.\n\nAt InterContinental Hotels & Resorts we look for people ",
@@ -1320,39 +1878,6 @@
    "is_new": false,
    "score": 5.1,
    "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "aad5ad82292076b5",
-   "title": "Performance Analyst Intern",
-   "employer": "Cartona",
-   "sector": "tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "junior",
-   "url": "https://app.recruitera.ai/careers/cartona/performance-analyst-intern",
-   "source": "recruitera:Cartona",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Cartona"
-   ],
-   "posted": "2026-12-25",
-   "age_days": 4,
-   "min_years": null,
-   "flags": [
-    "internship",
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 6.3,
-   "snippet": "We’re hiring a fresh graduate as a Performance Analyst Intern to track daily KPIs, maintain dashboards, and help teams with data requests and accurate reporting... Internship",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -1669,38 +2194,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "9fc637c4700da914",
-   "title": "SERVICE DESK TECHNICAL ANALYST",
-   "employer": "CIB",
-   "sector": "banking",
-   "city": "Smart Village",
-   "location": "Egypt-Giza-SMART VILLAGE BLDG. 1",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=260001KK&lang=en",
-   "source": "taleo:CIB",
-   "source_type": "employer",
-   "seen_on": [
-    "taleo:CIB"
-   ],
-   "posted": null,
-   "age_days": null,
-   "min_years": 0,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.4,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "max_years": 2,
-   "named_employer": true
   },
   {
    "key": "8c72bfcccc6f13de",
@@ -2130,36 +2623,6 @@
    "named_employer": true
   },
   {
-   "key": "0cf9c20606c0f625",
-   "title": "Customer Service Ambassador",
-   "employer": "Tabby",
-   "sector": "tech",
-   "city": "Egypt",
-   "location": "Egypt",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://tabby.pinpointhq.com/en/jobs/215121",
-   "source": "pinpoint:tabby",
-   "source_type": "ats",
-   "seen_on": [
-    "pinpoint:tabby"
-   ],
-   "posted": null,
-   "age_days": null,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 2.7,
-   "snippet": "About Tabby Tabby is a GCC based fast-growing financial technology company. We help people shop and pay more easily using flexible payment options like Buy Now, Pay Later. We work with major brands and support millions of customers across the region. We’re also a financial compan",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "164be8556ade6a26",
    "title": "Insurance Business Support Specialist",
    "employer": "TAQA Arabia",
@@ -2220,36 +2683,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "fb6a8b7bc76a7570",
-   "title": "Data Center Engineer (Outsource)",
-   "employer": "CIB",
-   "sector": "banking",
-   "city": "Smart Village",
-   "location": "Egypt-Giza-SMART VILLAGE BLDG. 1",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=26000241&lang=en",
-   "source": "taleo:CIB",
-   "source_type": "employer",
-   "seen_on": [
-    "taleo:CIB"
-   ],
-   "posted": null,
-   "age_days": null,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 2.4,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
   },
   {
    "key": "628e44cf3e955f3e",
@@ -2664,13 +3097,46 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 6.9,
    "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": 1,
+   "named_employer": true
+  },
+  {
+   "key": "aad5ad82292076b5",
+   "title": "Performance Analyst Intern",
+   "employer": "Cartona",
+   "sector": "tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "data_analyst",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://app.recruitera.ai/careers/cartona/performance-analyst-intern",
+   "source": "recruitera:Cartona",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Cartona"
+   ],
+   "posted": "2026-12-24",
+   "age_days": 5,
+   "min_years": null,
+   "flags": [
+    "internship",
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 6.3,
+   "snippet": "We’re hiring a fresh graduate as a Performance Analyst Intern to track daily KPIs, maintain dashboards, and help teams with data requests and accurate reporting... Internship",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
    "named_employer": true
   },
   {
@@ -2697,7 +3163,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 5.9,
    "snippet": "",
@@ -2825,7 +3291,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.2,
    "snippet": "",
@@ -2889,7 +3355,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.2,
    "snippet": "",
@@ -2925,36 +3391,6 @@
    "snippet": "",
    "apply_url": "",
    "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "fa94abc53fdfe54c",
-   "title": "Database Administrator (DBA)",
-   "employer": "Spinneys Egypt",
-   "sector": "retail",
-   "city": "Cairo",
-   "location": "Cairo, Egypt",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/spinneys/database-administrator-dba-spinneys-cairo-egypt-0500",
-   "source": "recruitera:Spinneys Egypt",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Spinneys Egypt"
-   ],
-   "posted": "2026-12-24",
-   "age_days": 5,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.7,
-   "snippet": "The Database Administrator (DBA) will be responsible for the performance, integrity, and security of the company’s databases in the Food & Beverages industry. T... Full-time",
-   "apply_url": "",
-   "track": "core",
    "max_years": null,
    "named_employer": true
   },
@@ -3013,7 +3449,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 3.3,
    "snippet": "",
@@ -3752,8 +4188,8 @@
    "title": "Real Time Analyst - WFM",
    "employer": "InteLogix",
    "sector": "",
-   "city": "New Cairo",
-   "location": "New Cairo, Cairo, Egypt",
+   "city": "Heliopolis",
+   "location": "New Heliopolis, Cairo, Egypt",
    "family": "analyst",
    "cv": "Data_Analyst",
    "seniority": "unspecified",
@@ -3761,6 +4197,7 @@
    "source": "workday:InteLogix",
    "source_type": "employer",
    "seen_on": [
+    "jobspy:linkedin",
     "workday:InteLogix"
    ],
    "posted": "2026-12-23",
@@ -3770,7 +4207,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-25",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "is_new": false,
    "score": 4.1,
    "snippet": "",
@@ -3836,6 +4273,36 @@
    "snippet": "Company Description: Sutherland Global Services is a leading global provider of business process and technology management services , specializing in AI‑driven business transformation for major enterprises Core Business and Mission Founded in 1986 and headquartered in the United ",
    "apply_url": "",
    "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "fa94abc53fdfe54c",
+   "title": "Database Administrator (DBA)",
+   "employer": "Spinneys Egypt",
+   "sector": "retail",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
+   "family": "software",
+   "cv": "Backend_Engineer",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/spinneys/database-administrator-dba-spinneys-cairo-egypt-0500",
+   "source": "recruitera:Spinneys Egypt",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Spinneys Egypt"
+   ],
+   "posted": "2026-12-23",
+   "age_days": 6,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.7,
+   "snippet": "The Database Administrator (DBA) will be responsible for the performance, integrity, and security of the company’s databases in the Food & Beverages industry. T... Full-time",
+   "apply_url": "",
+   "track": "core",
    "max_years": null,
    "named_employer": true
   },
@@ -4326,6 +4793,39 @@
    "named_employer": true
   },
   {
+   "key": "817f5942de666c83",
+   "title": "Accounts Payables Advisor",
+   "employer": "Vodafone",
+   "sector": "telecom",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "collections",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://jobs.vodafone.com/careers/job/563018698686049",
+   "source": "eightfold:Vodafone",
+   "source_type": "employer",
+   "seen_on": [
+    "egyincs",
+    "eightfold:Vodafone"
+   ],
+   "posted": "2026-12-22",
+   "age_days": 7,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 4.8,
+   "snippet": "",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
    "key": "84be54c51b969654",
    "title": "CRM & Complaints Specialist",
    "employer": "GB Corp",
@@ -4387,36 +4887,6 @@
    "apply_url": "",
    "track": "core",
    "max_years": 3,
-   "named_employer": true
-  },
-  {
-   "key": "817f5942de666c83",
-   "title": "Accounts Payables Advisor",
-   "employer": "Vodafone",
-   "sector": "telecom",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "collections",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://jobs.vodafone.com/careers/job/563018698686049",
-   "source": "eightfold:Vodafone",
-   "source_type": "employer",
-   "seen_on": [
-    "eightfold:Vodafone"
-   ],
-   "posted": "2026-12-22",
-   "age_days": 7,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.8,
-   "snippet": "",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
    "named_employer": true
   },
   {
@@ -5405,7 +5875,8 @@
    "source": "eightfold:Microsoft",
    "source_type": "employer",
    "seen_on": [
-    "eightfold:Microsoft"
+    "eightfold:Microsoft",
+    "jobspy:linkedin"
    ],
    "posted": "2026-12-18",
    "age_days": 11,
@@ -6552,36 +7023,6 @@
    "named_employer": true
   },
   {
-   "key": "0518010de5090715",
-   "title": "Data Engineer-Data Integration",
-   "employer": "IBM",
-   "sector": "big tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "data_eng",
-   "cv": "Data_Engineer",
-   "seniority": "unspecified",
-   "url": "https://careers.ibm.com/careers/JobDetail?jobId=147999",
-   "source": "ibm",
-   "source_type": "employer",
-   "seen_on": [
-    "ibm"
-   ],
-   "posted": "2026-12-14",
-   "age_days": 15,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.6,
-   "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "95a589479b61887f",
    "title": "Planning and Performance Monitoring Demand Planning Analyst",
    "employer": "GB Corp",
@@ -7042,39 +7483,6 @@
    "named_employer": true
   },
   {
-   "key": "83534ab2549dd43f",
-   "title": "Domestic Distribution Internship - Graduates",
-   "employer": "Prometeon",
-   "sector": "industry",
-   "city": "Alexandria",
-   "location": "Alexandria, Egypt",
-   "family": "graduate",
-   "cv": "Data_Analyst",
-   "seniority": "junior",
-   "url": "https://app.recruitera.ai/careers/prometeon/domestic-distribution-internship-graduates",
-   "source": "recruitera:Prometeon",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Prometeon"
-   ],
-   "posted": "2026-12-10",
-   "age_days": 19,
-   "min_years": null,
-   "flags": [
-    "internship",
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 7.0,
-   "snippet": "About the Role We are looking for a motivated and detail-oriented Domestic Distribution Supply Chain Intern to join our Supply Chain team. This internship offer... Internship",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "cc097a5c3f336f09",
    "title": "Digital Transformation Associate - AI Lab",
    "employer": "Orascom Development Egypt",
@@ -7355,6 +7763,39 @@
    "named_employer": true
   },
   {
+   "key": "83534ab2549dd43f",
+   "title": "Domestic Distribution Internship - Graduates",
+   "employer": "Prometeon",
+   "sector": "industry",
+   "city": "Alexandria",
+   "location": "Alexandria, Egypt",
+   "family": "graduate",
+   "cv": "Data_Analyst",
+   "seniority": "junior",
+   "url": "https://app.recruitera.ai/careers/prometeon/domestic-distribution-internship-graduates",
+   "source": "recruitera:Prometeon",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Prometeon"
+   ],
+   "posted": "2026-12-09",
+   "age_days": 20,
+   "min_years": null,
+   "flags": [
+    "internship",
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 7.0,
+   "snippet": "About the Role We are looking for a motivated and detail-oriented Domestic Distribution Supply Chain Intern to join our Supply Chain team. This internship offer... Internship",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
    "key": "6e838ff1540c1d08",
    "title": "Explore Winter Internship – Product Management",
    "employer": "Raya Holding",
@@ -7575,38 +8016,6 @@
    "named_employer": true
   },
   {
-   "key": "79dd453d2e2bdec1",
-   "title": "IT Help Desk",
-   "employer": "Cartona",
-   "sector": "tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/cartona/it-help-desk",
-   "source": "recruitera:Cartona",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Cartona"
-   ],
-   "posted": "2026-12-08",
-   "age_days": 21,
-   "min_years": 1,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.4,
-   "snippet": "We are looking for an IT Help Desk to manage day-to-day IT operations, provide technical support to employees, and ensure the reliability and security of the co... Full-time",
-   "apply_url": "",
-   "track": "core",
-   "max_years": 3,
-   "named_employer": true
-  },
-  {
    "key": "230be64ac1eb5d5a",
    "title": "Software Technical Support Engineer",
    "employer": "Instabug",
@@ -7667,38 +8076,6 @@
    "track": "core",
    "max_years": null,
    "named_employer": true
-  },
-  {
-   "key": "cef8d1f082f60ea1",
-   "title": "AI Engineer — Deep Tech AI Security",
-   "employer": "Nexttec Technology Outsourcing",
-   "sector": "tech",
-   "city": "Cairo",
-   "location": "Cairo, Egypt",
-   "family": "ai_ml",
-   "cv": "AI_Engineer",
-   "seniority": "unspecified",
-   "url": "https://www.careers-page.com/nexttec-technology-outsourcing-2/job/W39YWX49",
-   "source": "manatal:nexttec-technology-outsourcing-2",
-   "source_type": "ats",
-   "seen_on": [
-    "manatal:nexttec-technology-outsourcing-2"
-   ],
-   "posted": "2026-12-08",
-   "age_days": 21,
-   "min_years": null,
-   "flags": [
-    "agency"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 2.5,
-   "snippet": "Job type: full time. We are seeking a skilled AI Engineer with a strong focus on deep tech and AI security to join our innovative client team. We're looking for a versatile AI Engineer to join our team building next-generation AI-enabled security and defense technologies. This ro",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": false
   },
   {
    "key": "05368edea8cb9669",
@@ -7831,6 +8208,38 @@
    "named_employer": true
   },
   {
+   "key": "79dd453d2e2bdec1",
+   "title": "IT Help Desk",
+   "employer": "Cartona",
+   "sector": "tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "it",
+   "cv": "IT",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/cartona/it-help-desk",
+   "source": "recruitera:Cartona",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Cartona"
+   ],
+   "posted": "2026-12-07",
+   "age_days": 22,
+   "min_years": 1,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.4,
+   "snippet": "We are looking for an IT Help Desk to manage day-to-day IT operations, provide technical support to employees, and ensure the reliability and security of the co... Full-time",
+   "apply_url": "",
+   "track": "core",
+   "max_years": 3,
+   "named_employer": true
+  },
+  {
    "key": "e6c283f4e666a86b",
    "title": "Customer Service Executive, GULF",
    "employer": "Danone",
@@ -7920,38 +8329,6 @@
    "apply_url": "",
    "track": "wide",
    "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "e5a176a700fff8fd",
-   "title": "Customer support specialist",
-   "employer": "Sutherland",
-   "sector": "outsourcing",
-   "city": "Cairo",
-   "location": "Cairo, Cairo Governorate, Egypt",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.jobs.sutherlandglobal.com/job-details/customer-support-specialist-in-corporate-jobs-1824089",
-   "source": "shazamme:Sutherland",
-   "source_type": "employer",
-   "seen_on": [
-    "shazamme:Sutherland"
-   ],
-   "posted": "2026-12-06",
-   "age_days": 23,
-   "min_years": 1,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 4.3,
-   "snippet": "Company Description: Company Description Sutherland is an AI-led digital transformation company focused on delivering measurable business outcomes for its clients. The organization designs, runs, and automates the operations it transforms, ensuring that AI solutions move from con",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": 2,
    "named_employer": true
   },
   {
@@ -8667,36 +9044,6 @@
    "track": "wide",
    "max_years": null,
    "named_employer": false
-  },
-  {
-   "key": "8c9cf6f11c0e7f66",
-   "title": "Associate Service Desk Analyst",
-   "employer": "Capgemini",
-   "sector": "",
-   "city": "Cairo",
-   "location": "Cairo, EG",
-   "family": "it",
-   "cv": "IT",
-   "seniority": "junior",
-   "url": "https://careers.capgemini.com/job/Cairo-Associate-Service-Desk-Analyst/1461796133/",
-   "source": "successfactors:Capgemini",
-   "source_type": "employer",
-   "seen_on": [
-    "successfactors:Capgemini"
-   ],
-   "posted": "2026-11-30",
-   "age_days": 29,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.6,
-   "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
   },
   {
    "key": "375bcf4429655f4e",
@@ -10377,38 +10724,6 @@
    "named_employer": true
   },
   {
-   "key": "9483935cb885c453",
-   "title": "Administration Assistant",
-   "employer": "Eden Facility Management",
-   "sector": "facility management",
-   "city": "Cairo",
-   "location": "Cairo, Egypt",
-   "family": "admin",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/edenfacilitymanagement/administration-assistant",
-   "source": "recruitera:Eden Facility Management",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Eden Facility Management"
-   ],
-   "posted": "2026-11-26",
-   "age_days": 33,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.1,
-   "snippet": "We are seeking a detail-oriented Administration Assistant to join our team at a leading construction company with over 500 employees. This role is integral to e... Full-time",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "d495a6a5091ab4fc",
    "title": "Brand & Procurement Operations Associate",
    "employer": "mumzworld",
@@ -10530,6 +10845,38 @@
    "apply_url": "",
    "track": "wide",
    "max_years": 2,
+   "named_employer": true
+  },
+  {
+   "key": "9483935cb885c453",
+   "title": "Administration Assistant",
+   "employer": "Eden Facility Management",
+   "sector": "facility management",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
+   "family": "admin",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/edenfacilitymanagement/administration-assistant",
+   "source": "recruitera:Eden Facility Management",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Eden Facility Management"
+   ],
+   "posted": "2026-11-25",
+   "age_days": 34,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.1,
+   "snippet": "We are seeking a detail-oriented Administration Assistant to join our team at a leading construction company with over 500 employees. This role is integral to e... Full-time",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
    "named_employer": true
   },
   {
@@ -12193,12 +12540,12 @@
    "title": "IT Project Coordinator",
    "employer": "MigrationIT",
    "sector": "tech",
-   "city": "New Cairo",
-   "location": "New Cairo, Cairo, Egypt",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
    "family": "business",
    "cv": "Data_Analyst",
    "seniority": "unspecified",
-   "url": "https://migrationit.zohorecruit.com/jobs/Careers/586058000030710294",
+   "url": "https://migrationit.zohorecruit.com/jobs/Careers/586058000013928171",
    "source": "zohorecruit:migrationit",
    "source_type": "ats",
    "seen_on": [
@@ -12214,7 +12561,7 @@
    "last_seen": "2026-12-29",
    "is_new": false,
    "score": 0.8,
-   "snippet": "Work experience: 1-3 years. Job type: Outsourcing. Facilitate communication as appropriate to all involved and maintain contact with the owner's stakeholders to determine project requirements and/or level of satisfaction with progress and performance. Ensure appropriate user comm",
+   "snippet": "Work experience: 1-3 years. Job type: Permanent. Working closely with project managers to ensure project needs, resources and timelines are fulfilled. Ensure successful projects execution according to established objectives, timelines, and costs. Collaborate with the project mana",
    "apply_url": "",
    "track": "core",
    "max_years": 3,
@@ -13307,38 +13654,6 @@
    "named_employer": false
   },
   {
-   "key": "b33121e3bc70b9e2",
-   "title": "Contact Center Representative - Voice",
-   "employer": "Seoudi Supermarket",
-   "sector": "retail",
-   "city": "Cairo",
-   "location": "Cairo, Egypt",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/seoudisupermarket/customer-support-representative-voice-seoudi-supermarket-cairo-egypt-4800",
-   "source": "recruitera:Seoudi Supermarket",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Seoudi Supermarket"
-   ],
-   "posted": "2026-10-20",
-   "age_days": 70,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.3,
-   "snippet": "Handle customer orders, inquiries, and complaints positively and effectively, ensuring SEOUDI Super Market’s branding and corporate image are maintained accordi... Full-time",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "6c5529a7a8866d26",
    "title": "Client Implementation & Operations Analyst",
    "employer": "Hire Hangar",
@@ -13369,6 +13684,38 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
+  },
+  {
+   "key": "b33121e3bc70b9e2",
+   "title": "Contact Center Representative - Voice",
+   "employer": "Seoudi Supermarket",
+   "sector": "retail",
+   "city": "Cairo",
+   "location": "Cairo, Egypt",
+   "family": "customer",
+   "cv": "General",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/seoudisupermarket/customer-support-representative-voice-seoudi-supermarket-cairo-egypt-4800",
+   "source": "recruitera:Seoudi Supermarket",
+   "source_type": "employer",
+   "seen_on": [
+    "recruitera:Seoudi Supermarket"
+   ],
+   "posted": "2026-10-19",
+   "age_days": 71,
+   "min_years": null,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.3,
+   "snippet": "Handle customer orders, inquiries, and complaints positively and effectively, ensuring SEOUDI Super Market’s branding and corporate image are maintained accordi... Full-time",
+   "apply_url": "",
+   "track": "wide",
+   "max_years": null,
+   "named_employer": true
   },
   {
    "key": "162c133f1f7df3ac",
@@ -13436,70 +13783,6 @@
    "named_employer": false
   },
   {
-   "key": "2a8cb5e5fe468ad5",
-   "title": "Growth Data Analyst",
-   "employer": "Cartona",
-   "sector": "tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/cartona/growth-data-analyst",
-   "source": "recruitera:Cartona",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Cartona"
-   ],
-   "posted": "2026-10-16",
-   "age_days": 74,
-   "min_years": 2,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.6,
-   "snippet": "The Growth Data Analyst will be responsible for driving user acquisition, retention, and revenue growth for our Fintech platform. The role involves developing a... Full-time",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "b09512095d0d80bc",
-   "title": "Risk Data Analyst",
-   "employer": "Cartona",
-   "sector": "tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "data_analyst",
-   "cv": "Data_Analyst",
-   "seniority": "unspecified",
-   "url": "https://app.recruitera.ai/careers/cartona/risk-data-analyst",
-   "source": "recruitera:Cartona",
-   "source_type": "employer",
-   "seen_on": [
-    "recruitera:Cartona"
-   ],
-   "posted": "2026-10-16",
-   "age_days": 74,
-   "min_years": 2,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.6,
-   "snippet": "About Cartona: We are a B2B marketplace. We empower retailers by connecting them to hundreds of wholesalers, suppliers, and producing companies. Our aim is to e... Full-time",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
    "key": "9b3b2ddf8c00933d",
    "title": "LLM Infrastructure Engineer",
    "employer": "Hire Hangar",
@@ -13530,6 +13813,72 @@
    "track": "core",
    "max_years": null,
    "named_employer": false
+  },
+  {
+   "key": "2a8cb5e5fe468ad5",
+   "title": "Growth Data Analyst",
+   "employer": "Cartona",
+   "sector": "tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "data_analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/cartona/growth-data-analyst",
+   "source": "recruitera:Cartona",
+   "source_type": "employer",
+   "seen_on": [
+    "jobspy:linkedin",
+    "recruitera:Cartona"
+   ],
+   "posted": "2026-10-15",
+   "age_days": 75,
+   "min_years": 2,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.6,
+   "snippet": "The Growth Data Analyst will be responsible for driving user acquisition, retention, and revenue growth for our Fintech platform. The role involves developing a... Full-time",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "b09512095d0d80bc",
+   "title": "Risk Data Analyst",
+   "employer": "Cartona",
+   "sector": "tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "data_analyst",
+   "cv": "Data_Analyst",
+   "seniority": "unspecified",
+   "url": "https://app.recruitera.ai/careers/cartona/risk-data-analyst",
+   "source": "recruitera:Cartona",
+   "source_type": "employer",
+   "seen_on": [
+    "jobspy:linkedin",
+    "recruitera:Cartona"
+   ],
+   "posted": "2026-10-15",
+   "age_days": 75,
+   "min_years": 2,
+   "flags": [
+    "entry_level"
+   ],
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-29",
+   "is_new": false,
+   "score": 3.6,
+   "snippet": "About Cartona: We are a B2B marketplace. We empower retailers by connecting them to hundreds of wholesalers, suppliers, and producing companies. Our aim is to e... Full-time",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
+   "named_employer": true
   },
   {
    "key": "39c8282c045ec8c9",
@@ -14047,8 +14396,8 @@
    "seen_on": [
     "recruitera:Fort Capital Group"
    ],
-   "posted": "2026-10-05",
-   "age_days": 85,
+   "posted": "2026-10-04",
+   "age_days": 86,
    "min_years": 1,
    "flags": [],
    "first_seen": "2026-12-25",
@@ -14396,8 +14745,8 @@
    "seen_on": [
     "recruitera:Seoudi Supermarket"
    ],
-   "posted": "2026-09-18",
-   "age_days": 102,
+   "posted": "2026-09-17",
+   "age_days": 103,
    "min_years": null,
    "flags": [
     "entry_level"
@@ -15162,38 +15511,6 @@
    "apply_url": "",
    "track": "core",
    "max_years": 3,
-   "named_employer": true
-  },
-  {
-   "key": "a00daf77a5cb224e",
-   "title": "Customer Service Specialist",
-   "employer": "Sutherland",
-   "sector": "outsourcing",
-   "city": "Cairo",
-   "location": "Cairo, Cairo Governorate, Egypt",
-   "family": "customer",
-   "cv": "General",
-   "seniority": "unspecified",
-   "url": "https://www.jobs.sutherlandglobal.com/job-details/customer-service-specialist-in-corporate-jobs-1706364",
-   "source": "shazamme:Sutherland",
-   "source_type": "employer",
-   "seen_on": [
-    "shazamme:Sutherland"
-   ],
-   "posted": "2026-09-01",
-   "age_days": 119,
-   "min_years": null,
-   "flags": [
-    "entry_level"
-   ],
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-29",
-   "is_new": false,
-   "score": 3.3,
-   "snippet": "Company Description: Artificial Intelligence. Automation. Cloud Engineering. Advanced Analytics. For Enterprises, these are key factors of success. For us, they're our core expertise. We work with global iconic brands. We bring them a unique value proposition through market-leadi",
-   "apply_url": "",
-   "track": "wide",
-   "max_years": null,
    "named_employer": true
   },
   {
