@@ -901,10 +901,9 @@
   "ran": "2026-12-30"
  },
  "rabbit:Rabbit": {
-  "fails": 3,
-  "last_ok": "2026-12-28",
-  "ran": "2026-12-30",
-  "error": "SourceError: rabbit: HTTP 403"
+  "fails": 0,
+  "last_ok": "2026-12-30",
+  "ran": "2026-12-30"
  },
  "greenhouse:utt": {
   "fails": 0,
@@ -938,24 +937,25 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-29",
-  "ran": "2026-12-29"
+  "last_ok": "2026-12-30",
+  "ran": "2026-12-30"
  },
  "jobspy:linkedin": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-29",
-  "ran": "2026-12-29"
+  "ran": "2026-12-30",
+  "error": "blocked"
  },
  "wuzzuf": {
-  "fails": 5,
+  "fails": 6,
   "last_ok": null,
-  "ran": "2026-12-29",
+  "ran": "2026-12-30",
   "error": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
  },
  "egyincs": {
   "fails": 0,
-  "last_ok": "2026-12-29",
-  "ran": "2026-12-29"
+  "last_ok": "2026-12-30",
+  "ran": "2026-12-30"
  },
  "pc:workday": {
   "fails": 0,
@@ -966,6 +966,12 @@
   "fails": 4,
   "last_ok": null,
   "ran": "2026-12-29",
+  "error": "SourceError: workday pwc: HTTP 429, too many requests"
+ },
+ "workday:PwC": {
+  "fails": 1,
+  "last_ok": null,
+  "ran": "2026-12-30",
   "error": "SourceError: workday pwc: HTTP 429, too many requests"
  }
 }
