@@ -10,9 +10,9 @@
   "ran": "2026-12-31"
  },
  "workday:HP": {
-  "fails": 67,
+  "fails": 68,
   "last_ok": "2026-11-16",
-  "ran": "2026-12-21",
+  "ran": "2026-12-31",
   "error": "SourceError: workday hp: HTTP 429, too many requests"
  },
  "oracle:Oracle": {
@@ -84,7 +84,7 @@
   "error": "SourceError: workday rollsroyce: HTTP 429, too many requests"
  },
  "jibe:M42": {
-  "fails": 31,
+  "fails": 32,
   "last_ok": "2026-12-17",
   "ran": "2026-12-31",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='careers.m42.ae', port=443): Max retries exceeded with url: /api/jobs?page=1&li"
@@ -190,7 +190,7 @@
   "ran": "2026-12-31"
  },
  "ashby:mexdigital": {
-  "fails": 42,
+  "fails": 43,
   "last_ok": "2026-12-13",
   "ran": "2026-12-31",
   "error": "ashby mexdigital: 404"
@@ -343,16 +343,16 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2026-12-30",
-  "ran": "2026-12-30"
+  "last_ok": "2026-12-31",
+  "ran": "2026-12-31"
  },
  "jobspy:linkedin": {
   "fails": 0,
-  "last_ok": "2026-12-30",
-  "ran": "2026-12-30"
+  "last_ok": "2026-12-31",
+  "ran": "2026-12-31"
  },
  "jibe:Schneider Electric": {
-  "fails": 31,
+  "fails": 32,
   "last_ok": "2026-12-17",
   "ran": "2026-12-31",
   "error": "ConnectTimeout: HTTPSConnectionPool(host='se.jibeapply.com', port=443): Max retries exceeded with url: /api/jobs?page=1&"
