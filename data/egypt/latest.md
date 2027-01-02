@@ -2,15 +2,17 @@
 
 **Another list:** [UAE](../latest.md)
 
-Updated 02 Jan 2027 05:45 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
+Updated 02 Jan 2027 14:57 Dubai time. Two lists, each sorted by date, newest first, and by fit within a day (a posting without a date counts from the day it was first seen, shown as "seen"): data and tech roles (data, BI, data science, AI/ML, data engineering, product, business analysis, software/backend, IT, graduate programmes, internships), then a wider net (customer service and call centre, operations and logistics, admin, collections and accounts). Sales and HR roles, senior and second-level titles, roles that need a language other than English or Arabic, and frontend/mobile roles are filtered out, and so are roles asking for 3+ years; in the wider net, roles asking for any years at all (more than one at a named employer) or labelled mid-career by the site, and ads that sell under a service title. Within a day, the wider net lists named employers first. Roles read from a PC (Workday, Bayt) are in the lists too. A role stays for 7 days after it was last seen.
 
 ## Status
 
-- **Sources:** 186 of 208 answered (career systems only; Indeed, LinkedIn, Egyincs and Wuzzuf are searched once a day)
-- **Failing this run:** recruitera:Seoudi Supermarket (SourceError: recruitera Seoudi Supermarket: no list of openings in the answer); workday:DXC Technology (SourceError: workday dxctechnology: HTTP 429, too many requests)
+- **Sources:** 187 of 212 answered
+- **Failing this run:** rabbit:Rabbit (SourceError: rabbit: HTTP 403); recruitera:Seoudi Supermarket (SourceError: recruitera Seoudi Supermarket: no list of openings in the answer); workday:Visa (SourceError: workday visa: HTTP 429, too many requests); wuzzuf (SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403)
 - **Not asked this run:** 20 sources whose host had refused three times in a row (workday)
 - **Workday:** it refuses the servers this run is on, so its roles are read from a PC into [latest_workday.md](latest_workday.md), last on 2027-01-01 14:19
-- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (13), workday:PwC graduates (5), wuzzuf (8)
+- **Blocked:** jobspy:linkedin, 1 of 1 queries blocked
+- **⚠️ Failing 3 or more runs in a row:** workday:DXC Technology (13), workday:PwC graduates (5), wuzzuf (9)
+- **LinkedIn pages:** none to read
 - **New roles in the last 7 days:** 59 from Indeed, LinkedIn, Egyincs and Wuzzuf; 26 from employer sites and boards
 
 ## Data, AI, software, IT and graduate programmes, internships included (283, 0 new today)
@@ -18,152 +20,152 @@ Updated 02 Jan 2027 05:45 Dubai time. Two lists, each sorted by date, newest fir
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 |  | [Junior Validation Test engineer](https://career.luxoft.com/jobs/junior-validation-test-engineer-27605) | DXC Luxoft | Cairo | Software / backend | 2027-02-01 | luxoft | asks 1 yr |
-| 2 |  | [Artificial Intelligence (AI) for Immigration & Border Management Consultant](https://eg.indeed.com/viewjob?jk=0d687970b5b52c8b) | INTERNATIONAL ORGANIZATION FOR MIGRATION | Cairo | AI / ML | 2026-12-31 | indeed | [employer site](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions/preview/24828) |
-| 3 |  | [Deloitte Innovation Hub / Procurement Technology Analyst, Cairo, Egypt](https://eg.indeed.com/viewjob?jk=db3916e0954ba45c) | Deloitte | Egypt | Analyst (other) | 2026-12-31 | indeed | asks 1 yr; [employer site](https://middleeastjobs.deloitte.com/careersME/PipelineDetail/Deloitte-Innovation-Hub-Procurement-Technology-Analyst-Cairo-Egypt/259294) |
-| 4 |  | [Quality Assurance Engineer](https://eg.indeed.com/viewjob?jk=00c8b4dd6d19e7e5) | INFORMATION SYSTEMS ASSOCIATES | Cairo | Software / backend | 2026-12-31 | indeed | [employer site](https://www.airarabiagroupcareers.com/gb/en/job/18028/Quality-Assurance-Engineer) |
-| 5 |  | [Machine Learning Engineer](https://www.linkedin.com/jobs/view/4507576831) | TP | Maadi | AI / ML | 2026-12-31 | linkedin | description not read; last seen 2 days ago |
-| 6 |  | [CBE Evolve Graduate Program](https://egyincs.com/opportunities/cbe-evolve-internship/) | Central Bank of Egypt | Cairo | Graduate programme / internship | 2026-12-30 | egyincs | asks 0 yrs |
-| 7 |  | [Data Protection Officer](https://egyincs.com/opportunities/hd-bank-data-protection-officer/) | Housing & Development HD Bank | Cairo | Data analyst | 2026-12-30 | egyincs | asks 1 yr |
-| 8 |  | [Engineering Internship](https://egyincs.com/opportunities/hitachi-energy-engineering-internship/) | Hitachi Energy | 10th of Ramadan | Graduate programme / internship | 2026-12-30 | egyincs | internship; for current students; asks 0 yrs |
-| 9 |  | [UN Women International Consultant: Programme Analyst, WPSHA - Cairo, Egypt](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/38826) | UN Women | Cairo | Analyst (other) | 2026-12-30 | oracle | asks 1 yr |
-| 10 |  | [Software Engineer @Siemens Mobility Egypt](https://jobs.siemens.com/en_US/externaljobs/JobDetail/534301) | Siemens | Cairo | Software / backend | 2026-12-30 | avature |  |
-| 11 |  | [Data Scientist](https://alahlymomkn.zohorecruit.com/jobs/Careers/762530000023160001) | Al Ahly Momkn | Cairo | Data science | 2026-12-30 | zohorecruit | asks 1 yr |
-| 12 |  | [AI Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000030469269) | MigrationIT | Cairo | AI / ML | 2026-12-30 | zohorecruit | agency or unnamed employer |
-| 13 |  | [Junior Quantitative Python Engineer](https://www.linkedin.com/jobs/view/4507507018) | Stochastic | Cairo | Software / backend | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
-| 14 |  | [UN Women International Consultant: Programme Analyst, WPSHA - Cairo, Egypt](https://eg.indeed.com/viewjob?jk=ccbc3e2f4e305e57) | United Nations Development Programme | Cairo | Analyst (other) | 2026-12-30 | indeed | [employer site](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_xx/requisitions/preview/38826) |
-| 15 |  | [AI/ML Engineer (SaaS)](https://www.linkedin.com/jobs/view/4506542616) | Nexus Analytica | Cairo | AI / ML | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
-| 16 |  | [Data Analyst I](https://www.linkedin.com/jobs/view/4507367766) | Breadfast | Cairo | Data analyst | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
-| 17 |  | [Data Scientist I - QuantumBlack](https://www.linkedin.com/jobs/view/4500042118) | QuantumBlack, AI by McKinsey | Cairo | Data science | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
-| 18 |  | [Pricing Analyst](https://www.linkedin.com/jobs/view/4507521130) | Planet Tours & Travel | Cairo | Data analyst | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
-| 19 |  | [SAP Master Data Specialist](https://www.linkedin.com/jobs/view/4507028305) | ElSalam for Contracting | Maadi | Data analyst | 2026-12-29 | linkedin | asks 1 yr; last seen 4 days ago |
-| 20 |  | [Associate Service Desk Analyst](https://careers.capgemini.com/job/Cairo-Associate-Service-Desk-Analyst/1461796133/) | Capgemini | Cairo | IT | 2026-12-29 | successfactors |  |
-| 21 |  | [Data Engineer-Data Platforms-Databricks Internships](https://careers.ibm.com/careers/JobDetail?jobId=151428) | IBM | Giza | Data engineering | 2026-12-29 | ibm | internship |
-| 22 |  | [E-Retail & FSA Developer](https://eg.indeed.com/viewjob?jk=79d3935fc791cf1b) | Coca-Cola HBC | Cairo | Software / backend | 2026-12-29 | indeed | asks 1 yr; [employer site](https://careers.coca-colahellenic.com/en_US/careers/ProjectDetail/E-Retail-FSA-Developer/28605) |
-| 23 |  | [SAP HANA Master Data Governance](https://careers.ibm.com/careers/JobDetail?jobId=150036) | IBM | Giza | Data analyst | 2026-12-29 | ibm |  |
-| 24 |  | [Database Administrator](https://eg.indeed.com/viewjob?jk=78813035c2147839) | Expleo Group | Cairo | Software / backend | 2026-12-29 | indeed | asks 2 yrs; [employer site](https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3108) |
-| 25 |  | [Fullstack-Developer (100% Remote)](https://eg.indeed.com/viewjob?jk=fbaba7a78a3d23fc) | Powerprozesse | Cairo | Software / backend | 2026-12-29 | indeed | [employer site](https://powerprozesse.recruitee.com/o/fullstack-developer-100-remote-8?source=Indeed); last seen 2 days ago |
-| 26 |  | [Planning & MI Analyst](https://bupa.wd3.myworkdayjobs.com/en-US/EXT_CAREER/job/Egypt---Cairo/Planning---MI-Analyst_R1504304) | Bupa | Cairo | Analyst (other) | 2026-12-29 | workday |  |
-| 27 |  | [Business Analyst](https://eg.indeed.com/viewjob?jk=30c58bc47ad2db7a) | Expleo Group | Cairo | Business analysis | 2026-12-29 | indeed | asks 2 yrs; [employer site](https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3106); last seen 2 days ago |
-| 28 |  | [Analyst](https://eg.indeed.com/viewjob?jk=ccb47c80752f98e9) | European Bank for Reconstruction and Development | Cairo | Analyst (other) | 2026-12-29 | indeed | [employer site](https://jobs.ebrd.com/job/Cairo-Analyst/1469481733/); last seen 2 days ago |
-| 29 |  | [Data Analyst](https://www.linkedin.com/jobs/view/4507044114) | Gathern / جاذر إن | Egypt | Data analyst | 2026-12-29 | linkedin | description not read; last seen 2 days ago |
-| 30 |  | [Data Scientist](https://www.linkedin.com/jobs/view/4507043505) | Coca-Cola HBC | Cairo | Data science | 2026-12-29 | linkedin | description not read; last seen 2 days ago |
-| 31 |  | [Domestic Distribution Internship - Graduates](https://www.linkedin.com/jobs/view/4505590248) | PROMETEON TYRE GROUP | Alexandria | Graduate programme / internship | 2026-12-28 | linkedin | internship; entry level; last seen 4 days ago |
-| 32 |  | [Prometeon Domestic Distribution Internship](https://egyincs.com/opportunities/prometeon-domestic-distribution-supply-chain-intern-graduates/) | Prometeon tyres group Egypt | Alexandria | Graduate programme / internship | 2026-12-28 | egyincs | internship; asks 0 yrs |
-| 33 |  | [GIU Semester Internship 2027](https://www.linkedin.com/jobs/view/4505800115) | Guardian Industries | 10th of Ramadan | Graduate programme / internship | 2026-12-28 | linkedin | internship; last seen 4 days ago |
-| 34 |  | [AI Engineer](https://www.linkedin.com/jobs/view/4506814093) | Cleopatra Hospitals Group | Cairo | AI / ML | 2026-12-28 | linkedin | asks 0 yrs; last seen 4 days ago |
-| 35 |  | [Procurement Master Data Specialist](https://www.linkedin.com/jobs/view/4506688502) | MK Enterprise | Cairo | Data analyst | 2026-12-28 | linkedin | asks 2 yrs; entry level; last seen 4 days ago |
-| 36 |  | [MIS Analyst](https://www.linkedin.com/jobs/view/4506816404) | etisalat Egypt | Cairo | BI / reporting | 2026-12-28 | linkedin | last seen 4 days ago |
-| 37 |  | [Intern - Communications and Multimedia](https://eg.indeed.com/viewjob?jk=4054a880f2e1c262) | United Nations | Cairo | Graduate programme / internship | 2026-12-28 | indeed | internship; for current students; [employer site](https://careers.un.org/jobSearchDescription/290950?language=en); last seen 2 days ago |
-| 38 |  | [QA Engineer](https://apply.workable.com/j/4C85E271C4) | invygo | New Cairo | Software / backend | 2026-12-28 | workable | asks 2 yrs |
-| 39 |  | [QA Engineer](https://eg.indeed.com/viewjob?jk=80e619bb6466c9eb) | Riseup Group | Cairo | Software / backend | 2026-12-28 | indeed | last seen 3 days ago |
-| 40 |  | [Analyst](https://www.linkedin.com/jobs/view/4506833205) | EBRD | Cairo | Analyst (other) | 2026-12-28 | linkedin | last seen 4 days ago |
-| 41 |  | [Technical Support Engineer](https://apply.workable.com/j/A5A0FC1B0C) | Arpu Telecommunication Services | Cairo | IT | 2026-12-28 | workable | asks 2 yrs |
-| 42 |  | [Data Scientist - Remote](https://www.linkedin.com/jobs/view/4493815342) | YO HR Consultancy | Egypt | Data science | 2026-12-28 | linkedin | agency or unnamed employer; LinkedIn says mid-senior; last seen 4 days ago |
-| 43 |  | [Machine Learning Engineer - Remote](https://www.linkedin.com/jobs/view/4493812513) | YO HR Consultancy | Egypt | AI / ML | 2026-12-28 | linkedin | agency or unnamed employer; LinkedIn says mid-senior; last seen 4 days ago |
-| 44 |  | [Data Annotator - Remote](https://www.linkedin.com/jobs/view/4493421585) | YO HR Consultancy | Egypt | Data analyst | 2026-12-28 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
-| 45 |  | [Software Developer Backend - Remote](https://www.linkedin.com/jobs/view/4493866801) | YO HR Consultancy | Egypt | Software / backend | 2026-12-28 | linkedin | agency or unnamed employer; description not read; last seen 5 days ago |
-| 46 |  | [IT Service Management Trainee](https://eg.indeed.com/viewjob?jk=80cd9d4f70e7358f) | Smart Technology Solutions | Damietta | Graduate programme / internship | 2026-12-27 | indeed | entry level; [employer site](https://apply.workable.com/j/B51A7F2AFB); last seen 3 days ago |
-| 47 |  | [Package Consultant-SAP HANA SCM SD Internship](https://careers.ibm.com/careers/JobDetail?jobId=151080) | IBM | Giza | Graduate programme / internship | 2026-12-27 | ibm | internship |
-| 48 |  | [AI & Automation Analyst](https://www.linkedin.com/jobs/view/4506631610) | TP | Cairo | AI / ML | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
-| 49 |  | [AI/ML Developer](https://www.linkedin.com/jobs/view/4506630628) | TP | Cairo | AI / ML | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
-| 50 |  | [Robotics Data Collector (Egypt)](https://www.linkedin.com/jobs/view/4505507302) | CNTXT AI | Egypt | Data analyst | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
-| 51 |  | [Software Engineer (Full Stack)](https://www.linkedin.com/jobs/view/4506634097) | DigiTAAM | Cairo | Software / backend | 2026-12-27 | linkedin | description not read; last seen 4 days ago |
-| 52 |  | [Technical Solutions Engineer](https://www.linkedin.com/jobs/view/4506652427) | Tawzef for Recruitment & HR Consultancy | Cairo | Software / backend | 2026-12-27 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
-| 53 |  | [Software System Administrator](https://www.linkedin.com/jobs/view/4506635673) | Interact Technology Solutions | Cairo | IT | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
-| 54 |  | [Strategic Market Analyst & International Expansion](https://www.linkedin.com/jobs/view/4506636863) | Tawzef for Recruitment & HR Consultancy | Cairo | Analyst (other) | 2026-12-27 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
-| 55 |  | [AI & Automation Engineer](https://careers.capgemini.com/job/Cairo-AI-&-Automation-Engineer/1452501133/) | Capgemini | Cairo | AI / ML | 2026-12-26 | successfactors | asks 1 yr |
-| 56 |  | [CIB Career Opportunities – Information Technology, Security, & Data Analytics](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=250002AH&lang=en) | CIB | Smart Village | Data analyst | seen 2026-12-25 | taleo | entry level |
-| 57 |  | [Data Scientist](https://careers.capgemini.com/job/Cairo-Data-Scientist/1460944033/) | Capgemini | Cairo | Data science | 2026-12-25 | successfactors |  |
-| 58 |  | [Junior Oracle Developer](https://www.careers-page.com/nokhc/job/V67X993R) | NOKHC | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer; asks 2 yrs |
-| 59 |  | [Odoo Implementer](https://www.careers-page.com/nokhc/job/6385YRVR) | NOKHC | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
-| 60 |  | [Business Analyst– Market Research, Data & AI](https://eg.indeed.com/viewjob?jk=8d08b7aeed100ba9) | GRMC Hongkong Limited - Dubai Branch | Cairo | AI / ML | 2026-12-25 | indeed | last seen 6 days ago |
-| 61 |  | [Technical Support #D015](https://www.careers-page.com/tamem/job/RYWW8W46) | Tamem | Cairo | IT | seen 2026-12-25 | manatal | asks 1 yr |
-| 62 |  | [Supply Chain Analyst](https://www.careers-page.com/nokhc/job/8XR33543) | NOKHC | Cairo | Data analyst | seen 2026-12-25 | manatal | agency or unnamed employer; asks 2 yrs |
-| 63 |  | [Technical Support Engineer](https://www.careers-page.com/nokhc/job/3W73V78V) | NOKHC | Cairo | IT | seen 2026-12-25 | manatal | agency or unnamed employer; asks 1 yr |
-| 64 |  | [RPA Engineer](https://www.careers-page.com/premier-service-recruitment/job/3W73856V) | Premier Service Recruitment | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 65 |  | [Software Engineer](https://www.careers-page.com/premier-service-recruitment/job/3W7W84WW) | Premier Service Recruitment | New Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer |
-| 66 |  | [AMECA Future Track Graduate Programs](https://egyincs.com/opportunities/alstom-ameca-future-track-graduate-programs/) | Alstom Egypt | Cairo | Graduate programme / internship | 2026-12-24 | egyincs | asks 0 yrs; last seen 2 days ago |
-| 67 |  | [Performance Analyst Intern](https://app.recruitera.ai/careers/cartona/performance-analyst-intern) | Cartona | Giza | Data analyst | 2026-12-24 | recruitera | internship; entry level |
-| 68 |  | [E-commerce Winter Internship](https://egyincs.com/opportunities/loreal-e-commerce-winter-internship/) | L’Oréal Egypt | Cairo | Graduate programme / internship | 2026-12-24 | egyincs | internship; asks 0 yrs; last seen 2 days ago |
-| 69 |  | [IT Help Desk](https://egyincs.com/opportunities/breadfast-it-help-desk-job/) | Breadfast | Cairo | IT | 2026-12-24 | egyincs | asks 0 yrs; last seen 2 days ago |
-| 70 |  | [Odoo Specialist](https://eg.indeed.com/viewjob?jk=3b7e0d14d2b60d0e) | Nexfit | Alexandria | Software / backend | 2026-12-24 | indeed | last seen 7 days ago |
-| 71 |  | [Zoho Developer](https://eg.indeed.com/viewjob?jk=0b965875b0382ed5) | GAAB Parts | New Cairo | Software / backend | 2026-12-24 | indeed | asks 2 yrs; last seen 7 days ago |
-| 72 |  | [Technical Delivery Project Coordinator - VOIS](https://jobs.vodafone.com/careers/job/563018698688023) | Vodafone | Giza | Business analysis | 2026-12-23 | eightfold | asks 0 yrs |
-| 73 |  | [Real Time Analyst - WFM](https://intelogix.wd108.myworkdayjobs.com/en-US/External/job/New-Cairo-Cairo-Egypt/Real-Time-Analyst---WFM_JR101938) | InteLogix | New Cairo | Analyst (other) | 2026-12-23 | workday | asks 1 yr |
-| 74 |  | [Specialist, Omnichannel Insights & Analytics](https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/Egypt---Cairo/Specialist--Omnichannel-Insights---Analytics_4969758) | Pfizer | Cairo | BI / reporting | 2026-12-23 | workday |  |
-| 75 |  | [Database Administrator (DBA)](https://app.recruitera.ai/careers/spinneys/database-administrator-dba-spinneys-cairo-egypt-0500) | Spinneys Egypt | Cairo | Software / backend | 2026-12-23 | recruitera |  |
-| 76 |  | [Assistant Analyst](https://eg.indeed.com/viewjob?jk=89da0acfd82d7fb4) | EGBank | Cairo | Analyst (other) | 2026-12-23 | indeed | [employer site](https://career2.successfactors.eu/career?career%5fns=job%5flisting&company=egyptiangu&navBarLevel=JOB%5fSEARCH&rcm%5fsite%5flocale=en%5fGB&career_job_req_id=4623&selected_lang=en_GB&jobAlertController_jobAlertId=&jobAlertController_jobAlertName=&browserTimeZone=America/Chicago&_s.crb=a4ufzBNuF9qs3%2bnpUQo3ydkT17ILGOC9eeqLV2Aq0VE%3d); last seen 7 days ago |
-| 77 |  | [IDS Technical Support Consultant. Band level A](https://eg.indeed.com/viewjob?jk=ce483f532b4de591) | World Health Organization | Cairo | IT | 2026-12-23 | indeed | [employer site](https://careers.who.int/careersection/ex/jobdetail.ftl?job=2605653&tz=GMT-06%3A00&tzname=America%2FChicago); last seen 7 days ago |
-| 78 |  | [AMECA Future Track - Operations Control Center Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Operations-Control-Center-Engineering-Graduate/1468832433/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
-| 79 |  | [AMECA Future Track - PMO Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-PMO-Engineering-Graduate/1468833033/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
-| 80 |  | [AMECA Future Track - Quality Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Quality-Engineering-Graduate/1468832833/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
-| 81 |  | [AMECA Future Track - Software Verification & Validation Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Software-Verification-&-Validation-Engineering-Graduate/1468833233/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
-| 82 |  | [AMECA Future Track - Test & Commissioning Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Test-&-Commissioning-Engineering-Graduate/1468832733/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
-| 83 |  | [AMECA Future Track - Full Stack Software Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Full-Stack-Software-Engineering-Graduate/1468832933/) | Alstom | Cairo | Software / backend | 2026-12-22 | successfactors |  |
-| 84 |  | [QA Test Engineer (PERC)](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533382) | Siemens | Cairo | Software / backend | 2026-12-22 | avature | asks 0 yrs |
-| 85 |  | [Technical Support Engineer](https://naqla.zohorecruit.com/jobs/Careers/706650000014253205) | Naqla | Cairo | IT | 2026-12-22 | zohorecruit | entry level |
-| 86 |  | [UN Women: Programme Coordination Analyst, Women’s Economic Empowerment - Local post for Nationals of Egypt - Cairo, Egypt - NPSA9](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/38665) | UN Women | Cairo | Analyst (other) | 2026-12-22 | oracle | asks 2 yrs |
-| 87 |  | [3D Data Annotation Specialist](https://apply.workable.com/j/FD2552C04E) | Talent 360 | Egypt | Data analyst | 2026-12-22 | workable | agency or unnamed employer |
-| 88 |  | [Node JS Developer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013818067) | MigrationIT | New Cairo | Software / backend | 2026-12-22 | zohorecruit | agency or unnamed employer; asks 2 yrs |
-| 89 |  | [Test Automation Specialist](https://migrationit.zohorecruit.com/jobs/Careers/586058000013820178) | MigrationIT | Cairo | Software / backend | 2026-12-22 | zohorecruit | agency or unnamed employer; asks 1 yr |
-| 90 |  | [IT Specialist (BPO)](https://jobs.jadeer.ai/jobs/8936891-it-specialist-bpo) | Jadeer | Cairo | IT | 2026-12-22 | teamtailor | asks 1 yr |
-| 91 |  | [IT Specialist - BPO Industry](https://www.careers-page.com/f-g/job/5W7X8365) | F&G | Cairo | IT | 2026-12-22 | manatal | asks 1 yr |
-| 92 |  | [Junior Data Analyst](https://tawzef.zohorecruit.com/jobs/Careers/439553000099945380) | Tawzef for Recruitment | Cairo | Data analyst | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 0 yrs |
-| 93 |  | [Junior Data Scientist](https://tawzef.zohorecruit.com/jobs/Careers/439553000099940306) | Tawzef for Recruitment | Cairo | Data science | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
-| 94 |  | [Technical Solutions Engineer](https://tawzef.zohorecruit.com/jobs/Careers/439553000099892983) | Tawzef for Recruitment | Cairo | Software / backend | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
-| 95 |  | [Analyst](https://fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/202643) | Beltone Holding | Egypt | Analyst (other) | 2026-12-21 | oracle |  |
-| 96 |  | [IT Specialist](https://apply.workable.com/j/FE708A2937) | Arpu Telecommunication Services | Cairo | IT | 2026-12-21 | workable | asks 0 yrs |
-| 97 |  | [SAS Application Support Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013870643) | MigrationIT | Cairo | IT | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
-| 98 |  | [Winter Internship](https://egyincs.com/opportunities/elmarakby-steel-winter-internship/) | Elmarakby Steel | 6th of October | Graduate programme / internship | 2026-12-20 | egyincs | internship; for current students; asks 0 yrs; last seen 6 days ago |
-| 99 |  | [Application Developer SAP ABAP HANA](https://careers.ibm.com/careers/JobDetail?jobId=147338) | IBM | Giza | Software / backend | 2026-12-20 | ibm |  |
-| 100 |  | [Software Engineer: Internship Opportunities - Ignite Program for People with Disabilities](https://apply.careers.microsoft.com/careers/job/1970393557073162) | Microsoft | Cairo | Software / backend | 2026-12-18 | eightfold | internship; for people with disabilities; asks 1 yr |
-| 101 |  | [Consultant, Business Operations & Marketing Coordinator-- Candidates with Disabilities Encouraged to Apply](https://coke.wd1.myworkdayjobs.com/en-US/coca-cola-careers/job/Egypt---Cairo/Consultant--Business-Operations---Marketing-Coordinator---Candidates-with-Disabilities-Encouraged-to-Apply_R-146702) | Coca-Cola | Cairo | Business analysis | 2026-12-18 | workday | for people with disabilities; asks 1 yr |
-| 102 |  | [Technical Support Engineer Intern for People with Disabilities (Ignite Program)](https://apply.careers.microsoft.com/careers/job/1970393557073164) | Microsoft | Cairo | IT | 2026-12-18 | eightfold | internship; for people with disabilities; for current students |
-| 103 |  | [2027 Software Dev Engineer Intern - Cairo, Egypt](https://www.amazon.jobs/en/jobs/10631742/2027-software-dev-engineer-intern-cairo-egypt) | Amazon (Payfort Egypt LLC) | Cairo | Graduate programme / internship | 2026-12-17 | amazon | internship; for current students |
-| 104 |  | [5G Core DevOps & Platform Reliability Engineer](https://orange.jobs/gb/en/job/ICM-589453) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
-| 105 |  | [End-to-End Test and Integration Engineer – 4G/5G Mobile Core](https://orange.jobs/gb/en/job/ICM-589452) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
-| 106 |  | [QA/Test Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533003) | Siemens | Cairo | Software / backend | 2026-12-17 | avature |  |
-| 107 |  | [Test Automation Engineer](https://orange.jobs/gb/en/job/ICM-589689) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
-| 108 |  | [Pro Practice & Bus Sup Analyst](https://orange.jobs/gb/en/job/ICM-589776) | Orange | Heliopolis | Analyst (other) | 2026-12-17 | phenom |  |
-| 109 |  | [CRM Application Support Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000027175010) | MigrationIT | Cairo | IT | 2026-12-17 | zohorecruit | agency or unnamed employer; asks 1 yr |
-| 110 |  | [ETIC, Python Developer- Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--Python-Developer--Associate_734201WD) | PwC | Cairo | Software / backend | 2026-12-16 | workday | asks 1 yr |
-| 111 |  | [Trans Planning Data Analyst, Supply Chain Transportation Planning](https://www.amazon.jobs/en/jobs/10615138/trans-planning-data-analyst-supply-chain-transportation-planning) | Amazon (Souq.com for E-Commerce LLC) | Cairo | Data analyst | 2026-12-16 | amazon | asks 1 yr |
-| 112 |  | [Analyst HR Operational Excellence (SubCon)](https://careers.capgemini.com/job/Cairo-Analyst-HR-Operational-Excellence-%28SubCon%29/1457724433/) | Capgemini | Cairo | Analyst (other) | 2026-12-15 | successfactors | asks 1 yr |
-| 113 |  | [Circuit Simulation QA Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533052) | Siemens | Cairo | Software / backend | 2026-12-15 | avature |  |
-| 114 |  | [SW QA Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533021) | Siemens | New Cairo | Software / backend | 2026-12-15 | avature | asks 2 yrs |
-| 115 |  | [Data Platform & Database engineer " Microsoft Fabric - ISO 27001"](https://www.careers-page.com/rayacx/job/RYWX44VR) | Raya CX | Egypt | Data engineering | 2026-12-15 | manatal |  |
-| 116 |  | [Full Stack Software Engineer, Finergi](https://apply.workable.com/j/D0FB864E22) | Optasia | Cairo | Software / backend | 2026-12-15 | workable | asks 2 yrs |
-| 117 |  | [Procurement Analyst](https://jobs.kerry.com/gb/en/job/68196) | Kerry | Giza | Analyst (other) | 2026-12-15 | phenom | asks 1 yr |
-| 118 |  | [Automation Engineer (QA & Software)](https://jobs.ashbyhq.com/Scale%20Army%20Careers/1fbd4ff6-7a97-4956-ab8a-f2c34f359df4) | Scale Army | Cairo | Software / backend | 2026-12-15 | ashby | agency or unnamed employer; asks 2 yrs |
-| 119 |  | [Junior Odoo System Admin /Consultant](https://apply.workable.com/j/16690417D4) | Talent 360 | Nasr City | Software / backend | 2026-12-14 | workable | agency or unnamed employer; asks 1 yr |
-| 120 |  | [Planning and Performance Monitoring Demand Planning Analyst](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002NT&lang=en) | GB Corp | Giza | Data analyst | 2026-12-14 | taleo | asks 1 yr |
-| 121 |  | [Information Technology Technical Support Engineer](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002HS&lang=en) | GB Corp | Giza | IT | 2026-12-14 | taleo | asks 0 yrs |
-| 122 |  | [Oracle APEX Engineer](https://fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/202640) | Beltone Holding | Egypt | Software / backend | 2026-12-14 | oracle |  |
-| 123 |  | [ETIC, SAP CPI - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--SAP-CPI---Associate_713685WD-1) | PwC | Cairo | Software / backend | 2026-12-13 | workday | asks 1 yr |
-| 124 |  | [Demand Planner](https://www.rabbitmart.com/careers/e607b8f8-demand-planner/) | Rabbit | Cairo | Data analyst | 2026-12-13 | rabbit | asks 1 yr |
-| 125 |  | [Oracle Apex Developer](https://apply.workable.com/j/E750851733) | Talent 360 | Maadi | Software / backend | 2026-12-13 | workable | agency or unnamed employer; asks 1 yr |
-| 126 |  | [IT Coordinator](https://careers.accor.com/global/en/job/it-coordinator-in-swissotel-resort-el-quseir-el-qusier-egypt-jid-120212) | Accor | Egypt | IT | 2026-12-11 | attrax | asks 1 yr |
-| 127 |  | [Data Engineer, Fintech](https://apply.workable.com/j/D4D03572D2) | Optasia | Cairo | Data engineering | 2026-12-11 | workable | asks 2 yrs |
-| 128 |  | [Client Consulting Analyst; Client Consulting](https://visa.wd5.myworkdayjobs.com/en-US/Visa/job/EG---Cairo-Egypt/Client-Consulting-Analyst--Client-Consulting_REF091666W) | Visa | Cairo | Business analysis | 2026-12-11 | workday | asks 2 yrs |
-| 129 |  | [Quality Assurance Engineer, Finergi](https://apply.workable.com/j/2A6E49FC95) | Optasia | Cairo | Software / backend | 2026-12-11 | workable | asks 2 yrs |
-| 130 |  | [Digital Transformation Associate - AI Lab](https://apply.workable.com/j/829E52B848) | Orascom Development Egypt | Hurghada | AI / ML | 2026-12-10 | workable | asks 1 yr |
-| 131 |  | [IT and Data](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=24000177&lang=en) | GB Corp | Giza | Data analyst | 2026-12-10 | taleo |  |
-| 132 |  | [Software Tester QA Engineer](https://apply.workable.com/j/04C80A5108) | Arpu Telecommunication Services | Cairo | Software / backend | 2026-12-10 | workable | asks 1 yr |
-| 133 |  | [LiDAR Data Labeling Specialist](https://apply.workable.com/j/BFD48DF5B2) | Talent 360 | Egypt | Data analyst | 2026-12-10 | workable | agency or unnamed employer |
-| 134 |  | [Java Developer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013812017) | MigrationIT | Cairo | Software / backend | 2026-12-10 | zohorecruit | agency or unnamed employer; asks 2 yrs |
-| 135 |  | [Performance & Profitability Analyst](https://careers.mumzworld.com/jobs/8865955-performance-profitability-analyst) | mumzworld | Cairo | Analyst (other) | 2026-12-10 | teamtailor | asks 2 yrs |
-| 136 |  | [Domestic Distribution Internship - Graduates](https://app.recruitera.ai/careers/prometeon/domestic-distribution-internship-graduates) | Prometeon | Alexandria | Graduate programme / internship | 2026-12-09 | recruitera | internship; entry level |
-| 137 |  | [Explore Winter Internship – Product Management](https://fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/189) | Raya Holding | Egypt | Graduate programme / internship | 2026-12-09 | oracle | internship; entry level |
-| 138 |  | [Logistics Intern (Graduate Internship)](https://apply.workable.com/j/3982C6FE29) | Linah Group | Dokki | Graduate programme / internship | 2026-12-08 | workable | internship; entry level |
-| 139 |  | [ETIC, SAP - ABAP Consultant - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--SAP---ABAP-Consultant---Associate_762238WD) | PwC | Cairo | Software / backend | 2026-12-08 | workday |  |
-| 140 |  | [PwC, ETIC - SAP FICO  - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/PwC--ETIC---SAP-FICO----Associate_770161WD) | PwC | Cairo | Software / backend | 2026-12-08 | workday |  |
-| 141 |  | [Software Technical Support Engineer](https://instabug.bamboohr.com/careers/125) | Instabug | Cairo | IT | 2026-12-08 | bamboohr | asks 0 yrs |
-| 142 |  | [QA & Testing Automation Specialist](https://apply.workable.com/j/E2F019DCC7) | Advansys | 6th of October | Software / backend | 2026-12-08 | workable | asks 2 yrs |
-| 143 |  | [Billing Systems Analyst](https://jobs.ashbyhq.com/Scale%20Army%20Careers/0801385a-4a55-4525-bb93-bc062393d785) | Scale Army | Cairo | IT | 2026-12-08 | ashby | agency or unnamed employer; asks 2 yrs |
-| 144 |  | [IT Help Desk](https://app.recruitera.ai/careers/cartona/it-help-desk) | Cartona | Giza | IT | 2026-12-07 | recruitera | asks 1 yr |
-| 145 |  | [AI Loop Engineer](https://jobs.ashbyhq.com/SearchApi/49bcea08-b6b0-46c4-87c2-57f896cce7dd) | SearchApi | Egypt | AI / ML | 2026-12-05 | ashby |  |
-| 146 |  | [AI Search Engineer](https://jobs.ashbyhq.com/SearchApi/e1c8024a-30a8-4ed2-aec5-9439aaa8b1e3) | SearchApi | Egypt | AI / ML | 2026-12-05 | ashby |  |
-| 147 |  | [Salesforce Developer](https://careers.capgemini.com/job/Cairo-Salesforce-Developer/1384570333/) | Capgemini | Cairo | Software / backend | 2026-12-04 | successfactors |  |
+| 2 |  | [Salesforce Developer](https://careers.capgemini.com/job/Cairo-Salesforce-Developer/1384570333/) | Capgemini | Cairo | Software / backend | 2027-01-02 | successfactors |  |
+| 3 |  | [Artificial Intelligence (AI) for Immigration & Border Management Consultant](https://eg.indeed.com/viewjob?jk=f31c1cc964586576) | INTERNATIONAL ORGANIZATION FOR MIGRATION | Cairo | AI / ML | 2026-12-31 | indeed | [employer site](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions/preview/24828) |
+| 4 |  | [Deloitte Innovation Hub / Procurement Technology Analyst, Cairo, Egypt](https://eg.indeed.com/viewjob?jk=db3916e0954ba45c) | Deloitte | Egypt | Analyst (other) | 2026-12-31 | indeed | asks 1 yr; [employer site](https://middleeastjobs.deloitte.com/careersME/PipelineDetail/Deloitte-Innovation-Hub-Procurement-Technology-Analyst-Cairo-Egypt/259294) |
+| 5 |  | [Quality Assurance Engineer](https://eg.indeed.com/viewjob?jk=00c8b4dd6d19e7e5) | INFORMATION SYSTEMS ASSOCIATES | Cairo | Software / backend | 2026-12-31 | indeed | [employer site](https://www.airarabiagroupcareers.com/gb/en/job/18028/Quality-Assurance-Engineer) |
+| 6 |  | [Machine Learning Engineer](https://www.linkedin.com/jobs/view/4507576831) | TP | Maadi | AI / ML | 2026-12-31 | linkedin | description not read; last seen 2 days ago |
+| 7 |  | [CBE Evolve Graduate Program](https://egyincs.com/opportunities/cbe-evolve-internship/) | Central Bank of Egypt | Cairo | Graduate programme / internship | 2026-12-30 | egyincs | asks 0 yrs |
+| 8 |  | [Data Protection Officer](https://egyincs.com/opportunities/hd-bank-data-protection-officer/) | Housing & Development HD Bank | Cairo | Data analyst | 2026-12-30 | egyincs | asks 1 yr |
+| 9 |  | [Engineering Internship](https://egyincs.com/opportunities/hitachi-energy-engineering-internship/) | Hitachi Energy | 10th of Ramadan | Graduate programme / internship | 2026-12-30 | egyincs | internship; for current students; asks 0 yrs |
+| 10 |  | [UN Women International Consultant: Programme Analyst, WPSHA - Cairo, Egypt](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/38826) | UN Women | Cairo | Analyst (other) | 2026-12-30 | oracle | asks 1 yr |
+| 11 |  | [Software Engineer @Siemens Mobility Egypt](https://jobs.siemens.com/en_US/externaljobs/JobDetail/534301) | Siemens | Cairo | Software / backend | 2026-12-30 | avature + indeed |  |
+| 12 |  | [Data Scientist](https://alahlymomkn.zohorecruit.com/jobs/Careers/762530000023160001) | Al Ahly Momkn | Cairo | Data science | 2026-12-30 | zohorecruit | asks 1 yr |
+| 13 |  | [AI Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000030469269) | MigrationIT | Cairo | AI / ML | 2026-12-30 | zohorecruit | agency or unnamed employer |
+| 14 |  | [Junior Quantitative Python Engineer](https://www.linkedin.com/jobs/view/4507507018) | Stochastic | Cairo | Software / backend | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
+| 15 |  | [UN Women International Consultant: Programme Analyst, WPSHA - Cairo, Egypt](https://eg.indeed.com/viewjob?jk=ccbc3e2f4e305e57) | United Nations Development Programme | Cairo | Analyst (other) | 2026-12-30 | indeed | [employer site](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_xx/requisitions/preview/38826) |
+| 16 |  | [AI/ML Engineer (SaaS)](https://www.linkedin.com/jobs/view/4506542616) | Nexus Analytica | Cairo | AI / ML | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
+| 17 |  | [Data Analyst I](https://www.linkedin.com/jobs/view/4507367766) | Breadfast | Cairo | Data analyst | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
+| 18 |  | [Data Scientist I - QuantumBlack](https://www.linkedin.com/jobs/view/4500042118) | QuantumBlack, AI by McKinsey | Cairo | Data science | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
+| 19 |  | [Pricing Analyst](https://www.linkedin.com/jobs/view/4507521130) | Planet Tours & Travel | Cairo | Data analyst | 2026-12-30 | linkedin | description not read; last seen 2 days ago |
+| 20 |  | [Data Engineer-Data Platforms-Databricks Internships](https://careers.ibm.com/careers/JobDetail?jobId=151428) | IBM | Giza | Data engineering | 2026-12-29 | ibm + egyincs | internship; entry level |
+| 21 |  | [SAP Master Data Specialist](https://www.linkedin.com/jobs/view/4507028305) | ElSalam for Contracting | Maadi | Data analyst | 2026-12-29 | linkedin | asks 1 yr; last seen 4 days ago |
+| 22 |  | [Associate Service Desk Analyst](https://careers.capgemini.com/job/Cairo-Associate-Service-Desk-Analyst/1461796133/) | Capgemini | Cairo | IT | 2026-12-29 | successfactors |  |
+| 23 |  | [E-Retail & FSA Developer](https://eg.indeed.com/viewjob?jk=79d3935fc791cf1b) | Coca-Cola HBC | Cairo | Software / backend | 2026-12-29 | indeed | asks 1 yr; [employer site](https://careers.coca-colahellenic.com/en_US/careers/ProjectDetail/E-Retail-FSA-Developer/28605) |
+| 24 |  | [SAP HANA Master Data Governance](https://careers.ibm.com/careers/JobDetail?jobId=150036) | IBM | Giza | Data analyst | 2026-12-29 | ibm |  |
+| 25 |  | [Database Administrator](https://eg.indeed.com/viewjob?jk=78813035c2147839) | Expleo Group | Cairo | Software / backend | 2026-12-29 | indeed | asks 2 yrs; [employer site](https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3108) |
+| 26 |  | [Fullstack-Developer (100% Remote)](https://eg.indeed.com/viewjob?jk=fbaba7a78a3d23fc) | Powerprozesse | Cairo | Software / backend | 2026-12-29 | indeed | [employer site](https://powerprozesse.recruitee.com/o/fullstack-developer-100-remote-8?source=Indeed); last seen 2 days ago |
+| 27 |  | [Planning & MI Analyst](https://bupa.wd3.myworkdayjobs.com/en-US/EXT_CAREER/job/Egypt---Cairo/Planning---MI-Analyst_R1504304) | Bupa | Cairo | Analyst (other) | 2026-12-29 | workday |  |
+| 28 |  | [Business Analyst](https://eg.indeed.com/viewjob?jk=30c58bc47ad2db7a) | Expleo Group | Cairo | Business analysis | 2026-12-29 | indeed | asks 2 yrs; [employer site](https://iacfgs.fa.ocs.oraclecloud.com:443/hcmUI/CandidateExperience/en/job/3106); last seen 2 days ago |
+| 29 |  | [Analyst](https://eg.indeed.com/viewjob?jk=ccb47c80752f98e9) | European Bank for Reconstruction and Development | Cairo | Analyst (other) | 2026-12-29 | indeed | [employer site](https://jobs.ebrd.com/job/Cairo-Analyst/1469481733/); last seen 2 days ago |
+| 30 |  | [Data Analyst](https://www.linkedin.com/jobs/view/4507044114) | Gathern / جاذر إن | Egypt | Data analyst | 2026-12-29 | linkedin | description not read; last seen 2 days ago |
+| 31 |  | [Data Scientist](https://www.linkedin.com/jobs/view/4507043505) | Coca-Cola HBC | Cairo | Data science | 2026-12-29 | linkedin | description not read; last seen 2 days ago |
+| 32 |  | [Domestic Distribution Internship - Graduates](https://www.linkedin.com/jobs/view/4505590248) | PROMETEON TYRE GROUP | Alexandria | Graduate programme / internship | 2026-12-28 | linkedin | internship; entry level; last seen 4 days ago |
+| 33 |  | [Prometeon Domestic Distribution Internship](https://egyincs.com/opportunities/prometeon-domestic-distribution-supply-chain-intern-graduates/) | Prometeon tyres group Egypt | Alexandria | Graduate programme / internship | 2026-12-28 | egyincs | internship; asks 0 yrs |
+| 34 |  | [GIU Semester Internship 2027](https://www.linkedin.com/jobs/view/4505800115) | Guardian Industries | 10th of Ramadan | Graduate programme / internship | 2026-12-28 | linkedin | internship; last seen 4 days ago |
+| 35 |  | [AI Engineer](https://www.linkedin.com/jobs/view/4506814093) | Cleopatra Hospitals Group | Cairo | AI / ML | 2026-12-28 | linkedin | asks 0 yrs; last seen 4 days ago |
+| 36 |  | [Procurement Master Data Specialist](https://www.linkedin.com/jobs/view/4506688502) | MK Enterprise | Cairo | Data analyst | 2026-12-28 | linkedin | asks 2 yrs; entry level; last seen 4 days ago |
+| 37 |  | [MIS Analyst](https://www.linkedin.com/jobs/view/4506816404) | etisalat Egypt | Cairo | BI / reporting | 2026-12-28 | linkedin | last seen 4 days ago |
+| 38 |  | [Intern - Communications and Multimedia](https://eg.indeed.com/viewjob?jk=4054a880f2e1c262) | United Nations | Cairo | Graduate programme / internship | 2026-12-28 | indeed | internship; for current students; [employer site](https://careers.un.org/jobSearchDescription/290950?language=en); last seen 2 days ago |
+| 39 |  | [QA Engineer](https://apply.workable.com/j/4C85E271C4) | invygo | New Cairo | Software / backend | 2026-12-28 | workable | asks 2 yrs |
+| 40 |  | [QA Engineer](https://eg.indeed.com/viewjob?jk=80e619bb6466c9eb) | Riseup Group | Cairo | Software / backend | 2026-12-28 | indeed | last seen 3 days ago |
+| 41 |  | [Analyst](https://www.linkedin.com/jobs/view/4506833205) | EBRD | Cairo | Analyst (other) | 2026-12-28 | linkedin | last seen 4 days ago |
+| 42 |  | [Technical Support Engineer](https://apply.workable.com/j/A5A0FC1B0C) | Arpu Telecommunication Services | Cairo | IT | 2026-12-28 | workable | asks 2 yrs |
+| 43 |  | [Data Scientist - Remote](https://www.linkedin.com/jobs/view/4493815342) | YO HR Consultancy | Egypt | Data science | 2026-12-28 | linkedin | agency or unnamed employer; LinkedIn says mid-senior; last seen 4 days ago |
+| 44 |  | [Machine Learning Engineer - Remote](https://www.linkedin.com/jobs/view/4493812513) | YO HR Consultancy | Egypt | AI / ML | 2026-12-28 | linkedin | agency or unnamed employer; LinkedIn says mid-senior; last seen 4 days ago |
+| 45 |  | [Data Annotator - Remote](https://www.linkedin.com/jobs/view/4493421585) | YO HR Consultancy | Egypt | Data analyst | 2026-12-28 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
+| 46 |  | [Software Developer Backend - Remote](https://www.linkedin.com/jobs/view/4493866801) | YO HR Consultancy | Egypt | Software / backend | 2026-12-28 | linkedin | agency or unnamed employer; description not read; last seen 5 days ago |
+| 47 |  | [IT Service Management Trainee](https://eg.indeed.com/viewjob?jk=80cd9d4f70e7358f) | Smart Technology Solutions | Damietta | Graduate programme / internship | 2026-12-27 | indeed | entry level; [employer site](https://apply.workable.com/j/B51A7F2AFB); last seen 3 days ago |
+| 48 |  | [Package Consultant-SAP HANA SCM SD Internship](https://careers.ibm.com/careers/JobDetail?jobId=151080) | IBM | Giza | Graduate programme / internship | 2026-12-27 | ibm + egyincs | internship; entry level |
+| 49 |  | [AI & Automation Analyst](https://www.linkedin.com/jobs/view/4506631610) | TP | Cairo | AI / ML | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
+| 50 |  | [AI/ML Developer](https://www.linkedin.com/jobs/view/4506630628) | TP | Cairo | AI / ML | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
+| 51 |  | [Robotics Data Collector (Egypt)](https://www.linkedin.com/jobs/view/4505507302) | CNTXT AI | Egypt | Data analyst | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
+| 52 |  | [Software Engineer (Full Stack)](https://www.linkedin.com/jobs/view/4506634097) | DigiTAAM | Cairo | Software / backend | 2026-12-27 | linkedin | description not read; last seen 4 days ago |
+| 53 |  | [Technical Solutions Engineer](https://www.linkedin.com/jobs/view/4506652427) | Tawzef for Recruitment & HR Consultancy | Cairo | Software / backend | 2026-12-27 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
+| 54 |  | [Software System Administrator](https://www.linkedin.com/jobs/view/4506635673) | Interact Technology Solutions | Cairo | IT | 2026-12-27 | linkedin | description not read; last seen 5 days ago |
+| 55 |  | [Strategic Market Analyst & International Expansion](https://www.linkedin.com/jobs/view/4506636863) | Tawzef for Recruitment & HR Consultancy | Cairo | Analyst (other) | 2026-12-27 | linkedin | agency or unnamed employer; description not read; last seen 4 days ago |
+| 56 |  | [AI & Automation Engineer](https://careers.capgemini.com/job/Cairo-AI-&-Automation-Engineer/1452501133/) | Capgemini | Cairo | AI / ML | 2026-12-26 | successfactors | asks 1 yr |
+| 57 |  | [CIB Career Opportunities – Information Technology, Security, & Data Analytics](https://cibeg.taleo.net/careersection/cib_ex/jobdetail.ftl?job=250002AH&lang=en) | CIB | Smart Village | Data analyst | seen 2026-12-25 | taleo | entry level |
+| 58 |  | [Data Scientist](https://careers.capgemini.com/job/Cairo-Data-Scientist/1460944033/) | Capgemini | Cairo | Data science | 2026-12-25 | successfactors |  |
+| 59 |  | [Junior Oracle Developer](https://www.careers-page.com/nokhc/job/V67X993R) | NOKHC | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer; asks 2 yrs |
+| 60 |  | [Odoo Implementer](https://www.careers-page.com/nokhc/job/6385YRVR) | NOKHC | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer; asks 0 yrs |
+| 61 |  | [Business Analyst– Market Research, Data & AI](https://eg.indeed.com/viewjob?jk=8d08b7aeed100ba9) | GRMC Hongkong Limited - Dubai Branch | Cairo | AI / ML | 2026-12-25 | indeed | last seen 6 days ago |
+| 62 |  | [Technical Support #D015](https://www.careers-page.com/tamem/job/RYWW8W46) | Tamem | Cairo | IT | seen 2026-12-25 | manatal | asks 1 yr |
+| 63 |  | [Supply Chain Analyst](https://www.careers-page.com/nokhc/job/8XR33543) | NOKHC | Cairo | Data analyst | seen 2026-12-25 | manatal | agency or unnamed employer; asks 2 yrs |
+| 64 |  | [Technical Support Engineer](https://www.careers-page.com/nokhc/job/3W73V78V) | NOKHC | Cairo | IT | seen 2026-12-25 | manatal | agency or unnamed employer; asks 1 yr |
+| 65 |  | [RPA Engineer](https://www.careers-page.com/premier-service-recruitment/job/3W73856V) | Premier Service Recruitment | Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 66 |  | [Software Engineer](https://www.careers-page.com/premier-service-recruitment/job/3W7W84WW) | Premier Service Recruitment | New Cairo | Software / backend | seen 2026-12-25 | manatal | agency or unnamed employer |
+| 67 |  | [AMECA Future Track Graduate Programs](https://egyincs.com/opportunities/alstom-ameca-future-track-graduate-programs/) | Alstom Egypt | Cairo | Graduate programme / internship | 2026-12-24 | egyincs | asks 0 yrs; last seen 2 days ago |
+| 68 |  | [Performance Analyst Intern](https://app.recruitera.ai/careers/cartona/performance-analyst-intern) | Cartona | Giza | Data analyst | 2026-12-24 | recruitera | internship; entry level |
+| 69 |  | [E-commerce Winter Internship](https://egyincs.com/opportunities/loreal-e-commerce-winter-internship/) | L’Oréal Egypt | Cairo | Graduate programme / internship | 2026-12-24 | egyincs | internship; asks 0 yrs; last seen 2 days ago |
+| 70 |  | [IT Help Desk](https://egyincs.com/opportunities/breadfast-it-help-desk-job/) | Breadfast | Cairo | IT | 2026-12-24 | egyincs | asks 0 yrs; last seen 2 days ago |
+| 71 |  | [Odoo Specialist](https://eg.indeed.com/viewjob?jk=3b7e0d14d2b60d0e) | Nexfit | Alexandria | Software / backend | 2026-12-24 | indeed | last seen 7 days ago |
+| 72 |  | [Zoho Developer](https://eg.indeed.com/viewjob?jk=0b965875b0382ed5) | GAAB Parts | New Cairo | Software / backend | 2026-12-24 | indeed | asks 2 yrs; last seen 7 days ago |
+| 73 |  | [Technical Delivery Project Coordinator - VOIS](https://jobs.vodafone.com/careers/job/563018698688023) | Vodafone | Giza | Business analysis | 2026-12-23 | eightfold | asks 0 yrs |
+| 74 |  | [Real Time Analyst - WFM](https://intelogix.wd108.myworkdayjobs.com/en-US/External/job/New-Cairo-Cairo-Egypt/Real-Time-Analyst---WFM_JR101938) | InteLogix | New Cairo | Analyst (other) | 2026-12-23 | workday | asks 1 yr |
+| 75 |  | [Specialist, Omnichannel Insights & Analytics](https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers/job/Egypt---Cairo/Specialist--Omnichannel-Insights---Analytics_4969758) | Pfizer | Cairo | BI / reporting | 2026-12-23 | workday |  |
+| 76 |  | [Database Administrator (DBA)](https://app.recruitera.ai/careers/spinneys/database-administrator-dba-spinneys-cairo-egypt-0500) | Spinneys Egypt | Cairo | Software / backend | 2026-12-23 | recruitera |  |
+| 77 |  | [Assistant Analyst](https://eg.indeed.com/viewjob?jk=89da0acfd82d7fb4) | EGBank | Cairo | Analyst (other) | 2026-12-23 | indeed | [employer site](https://career2.successfactors.eu/career?career%5fns=job%5flisting&company=egyptiangu&navBarLevel=JOB%5fSEARCH&rcm%5fsite%5flocale=en%5fGB&career_job_req_id=4623&selected_lang=en_GB&jobAlertController_jobAlertId=&jobAlertController_jobAlertName=&browserTimeZone=America/Chicago&_s.crb=a4ufzBNuF9qs3%2bnpUQo3ydkT17ILGOC9eeqLV2Aq0VE%3d); last seen 7 days ago |
+| 78 |  | [IDS Technical Support Consultant. Band level A](https://eg.indeed.com/viewjob?jk=ce483f532b4de591) | World Health Organization | Cairo | IT | 2026-12-23 | indeed | [employer site](https://careers.who.int/careersection/ex/jobdetail.ftl?job=2605653&tz=GMT-06%3A00&tzname=America%2FChicago); last seen 7 days ago |
+| 79 |  | [AMECA Future Track - Operations Control Center Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Operations-Control-Center-Engineering-Graduate/1468832433/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
+| 80 |  | [AMECA Future Track - PMO Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-PMO-Engineering-Graduate/1468833033/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
+| 81 |  | [AMECA Future Track - Quality Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Quality-Engineering-Graduate/1468832833/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
+| 82 |  | [AMECA Future Track - Software Verification & Validation Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Software-Verification-&-Validation-Engineering-Graduate/1468833233/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
+| 83 |  | [AMECA Future Track - Test & Commissioning Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Test-&-Commissioning-Engineering-Graduate/1468832733/) | Alstom | Cairo | Graduate programme / internship | 2026-12-22 | successfactors |  |
+| 84 |  | [AMECA Future Track - Full Stack Software Engineering Graduate](https://jobsearch.alstom.com/job/Cairo-AMECA-Future-Track-Full-Stack-Software-Engineering-Graduate/1468832933/) | Alstom | Cairo | Software / backend | 2026-12-22 | successfactors |  |
+| 85 |  | [QA Test Engineer (PERC)](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533382) | Siemens | Cairo | Software / backend | 2026-12-22 | avature | asks 0 yrs |
+| 86 |  | [Technical Support Engineer](https://naqla.zohorecruit.com/jobs/Careers/706650000014253205) | Naqla | Cairo | IT | 2026-12-22 | zohorecruit | entry level |
+| 87 |  | [UN Women: Programme Coordination Analyst, Women’s Economic Empowerment - Local post for Nationals of Egypt - Cairo, Egypt - NPSA9](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/38665) | UN Women | Cairo | Analyst (other) | 2026-12-22 | oracle | asks 2 yrs |
+| 88 |  | [3D Data Annotation Specialist](https://apply.workable.com/j/FD2552C04E) | Talent 360 | Egypt | Data analyst | 2026-12-22 | workable | agency or unnamed employer |
+| 89 |  | [Node JS Developer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013818067) | MigrationIT | New Cairo | Software / backend | 2026-12-22 | zohorecruit | agency or unnamed employer; asks 2 yrs |
+| 90 |  | [Test Automation Specialist](https://migrationit.zohorecruit.com/jobs/Careers/586058000013820178) | MigrationIT | Cairo | Software / backend | 2026-12-22 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 91 |  | [IT Specialist (BPO)](https://jobs.jadeer.ai/jobs/8936891-it-specialist-bpo) | Jadeer | Cairo | IT | 2026-12-22 | teamtailor | asks 1 yr |
+| 92 |  | [IT Specialist - BPO Industry](https://www.careers-page.com/f-g/job/5W7X8365) | F&G | Cairo | IT | 2026-12-22 | manatal | asks 1 yr |
+| 93 |  | [Junior Data Analyst](https://tawzef.zohorecruit.com/jobs/Careers/439553000099945380) | Tawzef for Recruitment | Cairo | Data analyst | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 0 yrs |
+| 94 |  | [Junior Data Scientist](https://tawzef.zohorecruit.com/jobs/Careers/439553000099940306) | Tawzef for Recruitment | Cairo | Data science | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 95 |  | [Technical Solutions Engineer](https://tawzef.zohorecruit.com/jobs/Careers/439553000099892983) | Tawzef for Recruitment | Cairo | Software / backend | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 96 |  | [Analyst](https://fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/202643) | Beltone Holding | Egypt | Analyst (other) | 2026-12-21 | oracle |  |
+| 97 |  | [IT Specialist](https://apply.workable.com/j/FE708A2937) | Arpu Telecommunication Services | Cairo | IT | 2026-12-21 | workable | asks 0 yrs |
+| 98 |  | [SAS Application Support Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013870643) | MigrationIT | Cairo | IT | 2026-12-21 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 99 |  | [Winter Internship](https://egyincs.com/opportunities/elmarakby-steel-winter-internship/) | Elmarakby Steel | 6th of October | Graduate programme / internship | 2026-12-20 | egyincs | internship; for current students; asks 0 yrs; last seen 6 days ago |
+| 100 |  | [Application Developer SAP ABAP HANA](https://careers.ibm.com/careers/JobDetail?jobId=147338) | IBM | Giza | Software / backend | 2026-12-20 | ibm |  |
+| 101 |  | [Software Engineer: Internship Opportunities - Ignite Program for People with Disabilities](https://apply.careers.microsoft.com/careers/job/1970393557073162) | Microsoft | Cairo | Software / backend | 2026-12-18 | eightfold | internship; for people with disabilities; asks 1 yr |
+| 102 |  | [Consultant, Business Operations & Marketing Coordinator-- Candidates with Disabilities Encouraged to Apply](https://coke.wd1.myworkdayjobs.com/en-US/coca-cola-careers/job/Egypt---Cairo/Consultant--Business-Operations---Marketing-Coordinator---Candidates-with-Disabilities-Encouraged-to-Apply_R-146702) | Coca-Cola | Cairo | Business analysis | 2026-12-18 | workday | for people with disabilities; asks 1 yr |
+| 103 |  | [Technical Support Engineer Intern for People with Disabilities (Ignite Program)](https://apply.careers.microsoft.com/careers/job/1970393557073164) | Microsoft | Cairo | IT | 2026-12-18 | eightfold | internship; for people with disabilities; for current students |
+| 104 |  | [2027 Software Dev Engineer Intern - Cairo, Egypt](https://www.amazon.jobs/en/jobs/10631742/2027-software-dev-engineer-intern-cairo-egypt) | Amazon (Payfort Egypt LLC) | Cairo | Graduate programme / internship | 2026-12-17 | amazon | internship; for current students |
+| 105 |  | [5G Core DevOps & Platform Reliability Engineer](https://orange.jobs/gb/en/job/ICM-589453) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
+| 106 |  | [End-to-End Test and Integration Engineer – 4G/5G Mobile Core](https://orange.jobs/gb/en/job/ICM-589452) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
+| 107 |  | [QA/Test Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533003) | Siemens | Cairo | Software / backend | 2026-12-17 | avature |  |
+| 108 |  | [Test Automation Engineer](https://orange.jobs/gb/en/job/ICM-589689) | Orange | Heliopolis | Software / backend | 2026-12-17 | phenom |  |
+| 109 |  | [Pro Practice & Bus Sup Analyst](https://orange.jobs/gb/en/job/ICM-589776) | Orange | Heliopolis | Analyst (other) | 2026-12-17 | phenom |  |
+| 110 |  | [CRM Application Support Engineer](https://migrationit.zohorecruit.com/jobs/Careers/586058000027175010) | MigrationIT | Cairo | IT | 2026-12-17 | zohorecruit | agency or unnamed employer; asks 1 yr |
+| 111 |  | [ETIC, Python Developer- Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--Python-Developer--Associate_734201WD) | PwC | Cairo | Software / backend | 2026-12-16 | workday | asks 1 yr |
+| 112 |  | [Trans Planning Data Analyst, Supply Chain Transportation Planning](https://www.amazon.jobs/en/jobs/10615138/trans-planning-data-analyst-supply-chain-transportation-planning) | Amazon (Souq.com for E-Commerce LLC) | Cairo | Data analyst | 2026-12-16 | amazon | asks 1 yr |
+| 113 |  | [Analyst HR Operational Excellence (SubCon)](https://careers.capgemini.com/job/Cairo-Analyst-HR-Operational-Excellence-%28SubCon%29/1457724433/) | Capgemini | Cairo | Analyst (other) | 2026-12-15 | successfactors | asks 1 yr |
+| 114 |  | [Circuit Simulation QA Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533052) | Siemens | Cairo | Software / backend | 2026-12-15 | avature |  |
+| 115 |  | [SW QA Engineer](https://jobs.siemens.com/en_US/externaljobs/JobDetail/533021) | Siemens | New Cairo | Software / backend | 2026-12-15 | avature | asks 2 yrs |
+| 116 |  | [Data Platform & Database engineer " Microsoft Fabric - ISO 27001"](https://www.careers-page.com/rayacx/job/RYWX44VR) | Raya CX | Egypt | Data engineering | 2026-12-15 | manatal |  |
+| 117 |  | [Full Stack Software Engineer, Finergi](https://apply.workable.com/j/D0FB864E22) | Optasia | Cairo | Software / backend | 2026-12-15 | workable | asks 2 yrs |
+| 118 |  | [Procurement Analyst](https://jobs.kerry.com/gb/en/job/68196) | Kerry | Giza | Analyst (other) | 2026-12-15 | phenom | asks 1 yr |
+| 119 |  | [Automation Engineer (QA & Software)](https://jobs.ashbyhq.com/Scale%20Army%20Careers/1fbd4ff6-7a97-4956-ab8a-f2c34f359df4) | Scale Army | Cairo | Software / backend | 2026-12-15 | ashby | agency or unnamed employer; asks 2 yrs |
+| 120 |  | [Junior Odoo System Admin /Consultant](https://apply.workable.com/j/16690417D4) | Talent 360 | Nasr City | Software / backend | 2026-12-14 | workable | agency or unnamed employer; asks 1 yr |
+| 121 |  | [Planning and Performance Monitoring Demand Planning Analyst](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002NT&lang=en) | GB Corp | Giza | Data analyst | 2026-12-14 | taleo | asks 1 yr |
+| 122 |  | [Information Technology Technical Support Engineer](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=260002HS&lang=en) | GB Corp | Giza | IT | 2026-12-14 | taleo | asks 0 yrs |
+| 123 |  | [Oracle APEX Engineer](https://fa-epwu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/202640) | Beltone Holding | Egypt | Software / backend | 2026-12-14 | oracle |  |
+| 124 |  | [ETIC, SAP CPI - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--SAP-CPI---Associate_713685WD-1) | PwC | Cairo | Software / backend | 2026-12-13 | workday | asks 1 yr |
+| 125 |  | [Demand Planner](https://www.rabbitmart.com/careers/e607b8f8-demand-planner/) | Rabbit | Cairo | Data analyst | 2026-12-13 | rabbit | asks 1 yr |
+| 126 |  | [Oracle Apex Developer](https://apply.workable.com/j/E750851733) | Talent 360 | Maadi | Software / backend | 2026-12-13 | workable | agency or unnamed employer; asks 1 yr |
+| 127 |  | [IT Coordinator](https://careers.accor.com/global/en/job/it-coordinator-in-swissotel-resort-el-quseir-el-qusier-egypt-jid-120212) | Accor | Egypt | IT | 2026-12-11 | attrax | asks 1 yr |
+| 128 |  | [Data Engineer, Fintech](https://apply.workable.com/j/D4D03572D2) | Optasia | Cairo | Data engineering | 2026-12-11 | workable | asks 2 yrs |
+| 129 |  | [Client Consulting Analyst; Client Consulting](https://visa.wd5.myworkdayjobs.com/en-US/Visa/job/EG---Cairo-Egypt/Client-Consulting-Analyst--Client-Consulting_REF091666W) | Visa | Cairo | Business analysis | 2026-12-11 | workday | asks 2 yrs |
+| 130 |  | [Quality Assurance Engineer, Finergi](https://apply.workable.com/j/2A6E49FC95) | Optasia | Cairo | Software / backend | 2026-12-11 | workable | asks 2 yrs |
+| 131 |  | [Digital Transformation Associate - AI Lab](https://apply.workable.com/j/829E52B848) | Orascom Development Egypt | Hurghada | AI / ML | 2026-12-10 | workable | asks 1 yr |
+| 132 |  | [IT and Data](https://ghabbour.taleo.net/careersection/white_collar_external/jobdetail.ftl?job=24000177&lang=en) | GB Corp | Giza | Data analyst | 2026-12-10 | taleo |  |
+| 133 |  | [Software Tester QA Engineer](https://apply.workable.com/j/04C80A5108) | Arpu Telecommunication Services | Cairo | Software / backend | 2026-12-10 | workable | asks 1 yr |
+| 134 |  | [LiDAR Data Labeling Specialist](https://apply.workable.com/j/BFD48DF5B2) | Talent 360 | Egypt | Data analyst | 2026-12-10 | workable | agency or unnamed employer |
+| 135 |  | [Java Developer](https://migrationit.zohorecruit.com/jobs/Careers/586058000013812017) | MigrationIT | Cairo | Software / backend | 2026-12-10 | zohorecruit | agency or unnamed employer; asks 2 yrs |
+| 136 |  | [Performance & Profitability Analyst](https://careers.mumzworld.com/jobs/8865955-performance-profitability-analyst) | mumzworld | Cairo | Analyst (other) | 2026-12-10 | teamtailor | asks 2 yrs |
+| 137 |  | [Domestic Distribution Internship - Graduates](https://app.recruitera.ai/careers/prometeon/domestic-distribution-internship-graduates) | Prometeon | Alexandria | Graduate programme / internship | 2026-12-09 | recruitera | internship; entry level |
+| 138 |  | [Explore Winter Internship – Product Management](https://fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/189) | Raya Holding | Egypt | Graduate programme / internship | 2026-12-09 | oracle | internship; entry level |
+| 139 |  | [Logistics Intern (Graduate Internship)](https://apply.workable.com/j/3982C6FE29) | Linah Group | Dokki | Graduate programme / internship | 2026-12-08 | workable | internship; entry level |
+| 140 |  | [ETIC, SAP - ABAP Consultant - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/ETIC--SAP---ABAP-Consultant---Associate_762238WD) | PwC | Cairo | Software / backend | 2026-12-08 | workday |  |
+| 141 |  | [PwC, ETIC - SAP FICO  - Associate](https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Cairo---ETIC/PwC--ETIC---SAP-FICO----Associate_770161WD) | PwC | Cairo | Software / backend | 2026-12-08 | workday |  |
+| 142 |  | [Software Technical Support Engineer](https://instabug.bamboohr.com/careers/125) | Instabug | Cairo | IT | 2026-12-08 | bamboohr | asks 0 yrs |
+| 143 |  | [QA & Testing Automation Specialist](https://apply.workable.com/j/E2F019DCC7) | Advansys | 6th of October | Software / backend | 2026-12-08 | workable | asks 2 yrs |
+| 144 |  | [Billing Systems Analyst](https://jobs.ashbyhq.com/Scale%20Army%20Careers/0801385a-4a55-4525-bb93-bc062393d785) | Scale Army | Cairo | IT | 2026-12-08 | ashby | agency or unnamed employer; asks 2 yrs |
+| 145 |  | [IT Help Desk](https://app.recruitera.ai/careers/cartona/it-help-desk) | Cartona | Giza | IT | 2026-12-07 | recruitera | asks 1 yr |
+| 146 |  | [AI Loop Engineer](https://jobs.ashbyhq.com/SearchApi/49bcea08-b6b0-46c4-87c2-57f896cce7dd) | SearchApi | Egypt | AI / ML | 2026-12-05 | ashby |  |
+| 147 |  | [AI Search Engineer](https://jobs.ashbyhq.com/SearchApi/e1c8024a-30a8-4ed2-aec5-9439aaa8b1e3) | SearchApi | Egypt | AI / ML | 2026-12-05 | ashby |  |
 | 148 |  | [Technical Support Engineer](https://airliquidehr.wd3.myworkdayjobs.com/en-US/AirLiquideExternalCareer/job/Egypt-Cairo/Technical-Support-Engineer_R10104683-1) | Air Liquide | Cairo | IT | 2026-12-03 | workday | asks 1 yr |
 | 149 |  | [Data Platform & Database Engineer](https://www.careers-page.com/rayacx/job/5W739835) | Raya CX | Egypt | Data engineering | 2026-12-03 | manatal |  |
 | 150 |  | [PostgreSQL Database Administrator](https://alahlymomkn.zohorecruit.com/jobs/Careers/762530000021700325) | Al Ahly Momkn | Cairo | Software / backend | 2026-12-03 | zohorecruit | asks 1 yr |
@@ -277,7 +279,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 4 more a
 
 | # | New | Role | Employer | City | Lane | Posted | Found on | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 1 |  | [Call Center Representative - Assiut](https://orange.jobs/gb/en/job/MNT-W339V75W) | Orange | Assiut | Customer service / call centre | 2027-01-01 | phenom | asks 0 yrs |
+| 1 |  | [Call Center Representative - Assiut](https://orange.jobs/gb/en/job/MNT-W339V75W) | Orange | Assiut | Customer service / call centre | 2027-01-02 | phenom | asks 0 yrs |
 | 2 |  | [Back Office Agent](https://eg.indeed.com/viewjob?jk=1a52cc490339d3bf) | Concentrix | 6th of October | Admin / coordination | 2027-01-01 | indeed |  |
 | 3 |  | [Data Entry Q4 2026 - Cairo](https://www.careers-page.com/nokhc/job/8XR4377V) | NOKHC | Cairo | Admin / coordination | seen 2027-01-01 | manatal | agency or unnamed employer; entry level |
 | 4 |  | [Call Center Customer Service Representative](https://www.jobs.sutherlandglobal.com/job-details/call-center-customer-service-representative-in-corporate-jobs-1847728) | Sutherland | Cairo | Customer service / call centre | 2026-12-31 | shazamme | entry level |
@@ -285,7 +287,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 4 more a
 | 6 |  | [Customer Support Representative](https://www.jobs.sutherlandglobal.com/job-details/customer-support-representative-in-corporate-jobs-1847727) | Sutherland | Cairo | Customer service / call centre | 2026-12-31 | shazamme | entry level |
 | 7 |  | [Onboarding Specialist](https://app.recruitera.ai/careers/cartona/onboarding-specialist) | Cartona | Giza | Operations / logistics | 2026-12-31 | recruitera | asks 0 yrs |
 | 8 |  | [Customer Service Representative](https://eg.indeed.com/viewjob?jk=4ba997b64fcd35ba) | eClerx | Cairo | Customer service / call centre | 2026-12-31 | indeed | entry level; last seen 2 days ago |
-| 9 |  | [Customer Service Agent - English Speakers](https://www.jobs.sutherlandglobal.com/job-details/customer-service-agent-english-speakers-in-corporate-jobs-1847679) | Sutherland | Cairo | Customer service / call centre | 2026-12-31 | shazamme |  |
+| 9 |  | [Customer Service Agent - English Speakers](https://www.jobs.sutherlandglobal.com/job-details/customer-service-agent-english-speakers-in-corporate-jobs-1847679) | Sutherland | Cairo | Customer service / call centre | 2026-12-31 | shazamme + indeed |  |
 | 10 |  | [Customer Service Representative - English](https://www.jobs.sutherlandglobal.com/job-details/customer-service-representative-english-in-corporate-jobs-1847680) | Sutherland | Cairo | Customer service / call centre | 2026-12-31 | shazamme |  |
 | 11 |  | [English Customer Service B2/C1 (Night Shift)](https://eg.indeed.com/viewjob?jk=520830c250dfc138) | TP | Cairo | Customer service / call centre | 2026-12-31 | indeed |  |
 | 12 |  | [Private Brands E-commerce Specialist](https://careers.mumzworld.com/jobs/8957687-private-brands-e-commerce-specialist) | mumzworld | Cairo | Operations / logistics | 2026-12-31 | teamtailor | asks 1 yr |
@@ -448,6 +450,8 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 
 | Source | Status | Jobs fetched |
 |---|---|---|
+| jobspy:linkedin | failed, 1 of 1 queries blocked | 0 |
+| rabbit:Rabbit | failed | 0 |
 | recruitera:Seoudi Supermarket | failed | 0 |
 | workday:Accenture | failed | 0 |
 | workday:Air Liquide | failed | 0 |
@@ -470,7 +474,9 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | workday:Valeo | failed | 0 |
 | workday:Visa | failed | 0 |
 | workday:Visa early careers | failed | 0 |
+| wuzzuf | failed | 0 |
 | _details | ok | 0 |
+| _linkedin_pages | ok | 0 |
 | amazon | ok | 73 |
 | ashby:SearchApi | ok | 16 |
 | ashby:chatbase | ok | 15 |
@@ -490,6 +496,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | breezy:takwene | ok | 11 |
 | concentrix:Concentrix | ok | 42 |
 | danone:Danone | ok | 12 |
+| egyincs | ok | 29 |
 | eightfold:Eaton | ok | 6 |
 | eightfold:Ericsson | ok | 9 |
 | eightfold:HSBC | ok | 6 |
@@ -502,6 +509,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | ibm | ok | 22 |
 | jazzhr:nagwa | ok | 4 |
 | jazzhr:paxerahealth | ok | 26 |
+| jobspy:indeed | ok | 66 |
 | lever:Bosta | ok | 70 |
 | lever:Yassir | ok | 107 |
 | lever:farfetch | ok | 49 |
@@ -525,7 +533,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | oracle:Emaar Misr | ok | 1 |
 | oracle:Emerson | ok | 0 |
 | oracle:Fortinet | ok | 3 |
-| oracle:Hilton | ok | 39 |
+| oracle:Hilton | ok | 38 |
 | oracle:Honeywell | ok | 6 |
 | oracle:IHG | ok | 23 |
 | oracle:Marriott International | ok | 128 |
@@ -539,7 +547,7 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | oracle:Raya Holding | ok | 99 |
 | oracle:Save the Children | ok | 11 |
 | oracle:Travelport | ok | 3 |
-| oracle:UN Women | ok | 8 |
+| oracle:UN Women | ok | 5 |
 | oracle:UNDP | ok | 1 |
 | oracle:Weatherford | ok | 6 |
 | oracle:eClerx | ok | 18 |
@@ -557,13 +565,12 @@ Not shown, to keep the table readable (all of them are in latest.json): 41 more 
 | phenom:Kerry | ok | 3 |
 | phenom:Kuehne+Nagel | ok | 5 |
 | phenom:Majid Al Futtaim | ok | 73 |
-| phenom:Mars | ok | 10 |
+| phenom:Mars | ok | 9 |
 | phenom:Orange | ok | 76 |
 | phenom:Procter & Gamble | ok | 14 |
 | phenom:Siemens Healthineers | ok | 2 |
 | phenom:Signify | ok | 4 |
 | pinpoint:tabby | ok | 20 |
-| rabbit:Rabbit | ok | 5 |
 | recruitee:allshoretalent | ok | 15 |
 | recruitee:sahl | ok | 6 |
 | recruitee:siwaresystems | ok | 1 |

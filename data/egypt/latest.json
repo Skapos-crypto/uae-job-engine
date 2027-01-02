@@ -1,16 +1,16 @@
 {
  "generated": {
-  "utc": "2027-01-02T01:45:45+00:00",
-  "dubai": "2027-01-02 05:45",
-  "full_run": false,
-  "last_full": "2027-01-01 15:56"
+  "utc": "2027-01-02T10:57:17+00:00",
+  "dubai": "2027-01-02 14:57",
+  "full_run": true,
+  "last_full": "2027-01-02 14:57"
  },
  "summary": {
   "total": 500,
   "new_today": 0,
-  "carried_over": 85,
+  "carried_over": 71,
   "from_pc": 59,
-  "raw_postings": 13626,
+  "raw_postings": 13711,
   "by_family": {
    "software": 94,
    "customer": 143,
@@ -21,8 +21,8 @@
    "graduate": 38,
    "data_analyst": 30,
    "data_science": 8,
-   "it": 40,
    "data_eng": 8,
+   "it": 40,
    "business": 16,
    "bi": 7,
    "collections": 10
@@ -34,6 +34,7 @@
   "by_source": {
    "luxoft": 2,
    "phenom": 13,
+   "successfactors": 13,
    "jobspy": 62,
    "manatal": 28,
    "shazamme": 46,
@@ -45,7 +46,6 @@
    "avature": 11,
    "zohorecruit": 47,
    "amazon": 10,
-   "successfactors": 13,
    "ibm": 4,
    "workday": 59,
    "taleo": 23,
@@ -64,36 +64,41 @@
    "lever": 2,
    "sap": 1
   },
-  "http_calls": 261,
+  "http_calls": 267,
   "verdicts_shared": 3,
   "rejected": {
-   "senior": 453,
-   "no-family": 2326,
-   "excluded-title": 1093,
-   "sales": 576,
-   "graduate-other-discipline": 17,
+   "no-family": 2344,
+   "excluded-title": 1113,
+   "sales": 592,
+   "senior": 458,
+   "graduate-other-discipline": 18,
    "hr": 90,
-   "other-language": 129,
+   "other-language": 130,
    "experienced-role": 8,
-   "3+ years": 139,
-   "2+ years": 60,
+   "3+ years": 141,
    "stale": 190,
+   "2+ years": 60,
    "other-discipline": 7,
-   "1+ years": 58
+   "1+ years": 60
   },
   "status": {
-   "sources": 208,
-   "ok": 186,
+   "sources": 212,
+   "ok": 187,
    "failing": {
     "recruitera:Seoudi Supermarket": "SourceError: recruitera Seoudi Supermarket: no list of openings in the answer",
-    "workday:DXC Technology": "SourceError: workday dxctechnology: HTTP 429, too many requests"
+    "rabbit:Rabbit": "SourceError: rabbit: HTTP 403",
+    "wuzzuf": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403",
+    "workday:Visa": "SourceError: workday visa: HTTP 429, too many requests"
    },
-   "blocked": {},
+   "blocked": {
+    "jobspy:linkedin": "1 of 1 queries blocked"
+   },
    "not_run": [
     "workday:Accenture",
     "workday:Air Liquide",
     "workday:Bupa",
     "workday:Coca-Cola",
+    "workday:DXC Technology",
     "workday:GE Vernova",
     "workday:InteLogix",
     "workday:Mastercard",
@@ -108,17 +113,28 @@
     "workday:TaskUs",
     "workday:Unilever early careers",
     "workday:Valeo",
-    "workday:Visa",
     "workday:Visa early careers"
    ],
    "failing_in_a_row": {
     "workday:DXC Technology": 13,
-    "wuzzuf": 8,
+    "wuzzuf": 9,
     "workday:PwC graduates": 5
    },
    "new_last_7_days": {
     "jobspy": 59,
     "employer": 26
+   },
+   "linkedin_pages": {
+    "wanted": 0,
+    "tried": 0,
+    "read": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "over_limit": 0,
+    "dropped": {},
+    "error": null
    },
    "workday_from_pc": "2027-01-01 14:19",
    "job_sites": [
@@ -178,8 +194,8 @@
    "seen_on": [
     "phenom:Orange"
    ],
-   "posted": "2027-01-01",
-   "age_days": 1,
+   "posted": "2027-01-02",
+   "age_days": 0,
    "min_years": 0,
    "flags": [
     "entry_level"
@@ -192,6 +208,36 @@
    "apply_url": "",
    "track": "wide",
    "max_years": 2,
+   "named_employer": true
+  },
+  {
+   "key": "a406db8930fe2d5a",
+   "title": "Salesforce Developer",
+   "employer": "Capgemini",
+   "sector": "",
+   "city": "Cairo",
+   "location": "Cairo, EG",
+   "family": "software",
+   "cv": "Backend_Engineer",
+   "seniority": "unspecified",
+   "url": "https://careers.capgemini.com/job/Cairo-Salesforce-Developer/1384570333/",
+   "source": "successfactors:Capgemini",
+   "source_type": "employer",
+   "seen_on": [
+    "successfactors:Capgemini"
+   ],
+   "posted": "2027-01-02",
+   "age_days": 0,
+   "min_years": null,
+   "flags": [],
+   "first_seen": "2026-12-25",
+   "last_seen": "2027-01-02",
+   "is_new": false,
+   "score": 3.7,
+   "snippet": "",
+   "apply_url": "",
+   "track": "core",
+   "max_years": null,
    "named_employer": true
   },
   {
@@ -215,7 +261,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2027-01-01",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.0,
    "snippet": "Concentrix is hiring!  \nOffer:  \nBasic Salary 17100 EGP Gross  \nKPIs 3250 EGP  \nNight shift allowance 1200 EGP  \nAll amounts are gross and are subject to deductions (10-22%)  \nPaid training  \nFree transportation  \nSocial and medical insurance\n\n***Requirements:***  \n***Graduates/D",
@@ -431,6 +477,7 @@
    "source": "shazamme:Sutherland",
    "source_type": "employer",
    "seen_on": [
+    "jobspy:indeed",
     "shazamme:Sutherland"
    ],
    "posted": "2026-12-31",
@@ -487,7 +534,7 @@
    "family": "ai_ml",
    "cv": "AI_Engineer",
    "seniority": "unspecified",
-   "url": "https://eg.indeed.com/viewjob?jk=0d687970b5b52c8b",
+   "url": "https://eg.indeed.com/viewjob?jk=f31c1cc964586576",
    "source": "jobspy:indeed",
    "source_type": "indeed",
    "seen_on": [
@@ -498,7 +545,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2027-01-01",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.5,
    "snippet": "**Introduction**\n\nEstablished in 1951, IOM is a Related Organization of the United Nations and the leading UN agency in the field of migration. Working closely with governmental, intergovernmental and non-governmental partners, IOM promotes humane and orderly migration for the be",
@@ -530,7 +577,7 @@
     "entry_level"
    ],
    "first_seen": "2027-01-01",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.5,
    "snippet": "Location\n\nEgypt Delivery Center\n\n**Deloitte Innovation Hub | Procurement Technology Analyst, Cairo, Egypt**\n\n**Connect to your career at Deloitte**\n\nDeloitte drives progress. Using our vast range of expertise, that covers audit, risk advisory, and consulting services across tax, ",
@@ -560,7 +607,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.2,
    "snippet": "**Teleperformance is hiring English customer service agents B2/C1**\n\nCompetitive Salary\n\npaid training\n\nOn site / New Cairo\n\nPay: E£13,500.00 - E£20,000.00 per month\n\nWork Location: In person",
@@ -620,7 +667,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2027-01-01",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.1,
    "snippet": "**Job Purpose:**\n\nAir Arabia Egypt is seeking a qualified and motivated Quality Assurance Engineer to support the effectiveness of the airline’s Quality Assurance and Compliance Monitoring System.\n\n  \n\n**Key Competency**\n\nThe successful candidate should be able to transform audit",
@@ -682,7 +729,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2027-01-01",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 2.2,
    "snippet": "**Job Summary**\n\nPetroleo Solutions is a US-based supplier of industrial equipment and spare parts. We are looking for an organized, proactive person to manage RFQs, supplier follow-ups, quotations, orders, and shipment coordination.\n\n**Responsibilities**\n\n* Review customer RFQs ",
@@ -778,7 +825,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-30",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 6.9,
    "snippet": "",
@@ -810,7 +857,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 5.4,
    "snippet": "",
@@ -872,7 +919,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 4.5,
    "snippet": "",
@@ -906,7 +953,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 4.4,
    "snippet": "",
@@ -961,7 +1008,8 @@
    "source": "avature:Siemens",
    "source_type": "employer",
    "seen_on": [
-    "avature:Siemens"
+    "avature:Siemens",
+    "jobspy:indeed"
    ],
    "posted": "2026-12-30",
    "age_days": 3,
@@ -971,7 +1019,7 @@
    "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.7,
-   "snippet": "",
+   "snippet": "Siemens Mobility (SMO) is the world’s leading provider of mobility solutions that enable the efficient, safe, and environmentally friendly transport of people and goods—helping to improve the quality of everyday life for millions worldwide.\n\nMotivated by innovation, we develop in",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -1092,7 +1140,7 @@
    "min_years": null,
    "flags": [],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 2.5,
    "snippet": "**Background:**\n\nUN Women exists to advance women’s rights, gender equality and the empowerment of all women and girls.\n\nAs the lead United Nations entity on gender equality and secretariat of the UN Commission on the Status of Women, we shift laws, institutions, social norms and",
@@ -1252,7 +1300,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.2,
    "snippet": "**Job Overview:**\n\nTo support the Contact Center section across the entire network by handling customers’ inbound calls and providing information on the various products and services; processing flight and holidays reservations, modifications and cancellations; promoting other an",
@@ -1284,7 +1332,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.2,
    "snippet": "",
@@ -1316,7 +1364,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-31",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.2,
    "snippet": "",
@@ -1416,6 +1464,40 @@
    "snippet": "Amazon.com strives to be Earth's most customer-centric company where people can find and discover virtually anything they want to buy online. By giving customers more of what they want - low prices, vast - 1+ years of customer service experience - 1+ years of driving process impr",
    "apply_url": "",
    "track": "wide",
+   "max_years": null,
+   "named_employer": true
+  },
+  {
+   "key": "d34d77f66e33d3e7",
+   "title": "Data Engineer-Data Platforms-Databricks Internships",
+   "employer": "IBM",
+   "sector": "big tech",
+   "city": "Giza",
+   "location": "Giza, Egypt",
+   "family": "data_eng",
+   "cv": "Data_Engineer",
+   "seniority": "unspecified",
+   "url": "https://careers.ibm.com/careers/JobDetail?jobId=151428",
+   "source": "ibm",
+   "source_type": "employer",
+   "seen_on": [
+    "egyincs",
+    "ibm"
+   ],
+   "posted": "2026-12-29",
+   "age_days": 4,
+   "min_years": null,
+   "flags": [
+    "internship",
+    "entry_level"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2027-01-02",
+   "is_new": false,
+   "score": 5.1,
+   "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
+   "apply_url": "",
+   "track": "core",
    "max_years": null,
    "named_employer": true
   },
@@ -1540,38 +1622,6 @@
    "is_new": false,
    "score": 4.1,
    "snippet": "",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "d34d77f66e33d3e7",
-   "title": "Data Engineer-Data Platforms-Databricks Internships",
-   "employer": "IBM",
-   "sector": "big tech",
-   "city": "Giza",
-   "location": "Giza, Egypt",
-   "family": "data_eng",
-   "cv": "Data_Engineer",
-   "seniority": "unspecified",
-   "url": "https://careers.ibm.com/careers/JobDetail?jobId=151428",
-   "source": "ibm",
-   "source_type": "employer",
-   "seen_on": [
-    "ibm"
-   ],
-   "posted": "2026-12-29",
-   "age_days": 4,
-   "min_years": null,
-   "flags": [
-    "internship"
-   ],
-   "first_seen": "2026-12-30",
-   "last_seen": "2027-01-02",
-   "is_new": false,
-   "score": 4.1,
-   "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
    "apply_url": "",
    "track": "core",
    "max_years": null,
@@ -2000,7 +2050,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-29",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 5.9,
    "snippet": "",
@@ -2719,7 +2769,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-29",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.0,
    "snippet": "",
@@ -2806,18 +2856,20 @@
    "source": "ibm",
    "source_type": "employer",
    "seen_on": [
+    "egyincs",
     "ibm"
    ],
    "posted": "2026-12-27",
    "age_days": 6,
    "min_years": null,
    "flags": [
-    "internship"
+    "internship",
+    "entry_level"
    ],
    "first_seen": "2026-12-28",
    "last_seen": "2027-01-02",
    "is_new": false,
-   "score": 5.5,
+   "score": 6.5,
    "snippet": "A career in IBM Consulting is built on long-term client relationships and close collaboration worldwide. You'll work with leading companies across industries, helping them shape their hybrid cloud and AI journeys. With support from our strategic partners, robust IBM technology, a",
    "apply_url": "",
    "track": "core",
@@ -3163,7 +3215,7 @@
     "entry_level"
    ],
    "first_seen": "2026-12-28",
-   "last_seen": "2027-01-01",
+   "last_seen": "2027-01-02",
    "is_new": false,
    "score": 3.2,
    "snippet": "",
@@ -9191,36 +9243,6 @@
    "is_new": false,
    "score": 3.0,
    "snippet": "AI SEARCH ENGINEER\n\nWe are looking for an engineer to build our own web index: our own crawl, index, retrieval, and ranking, designed for AI agents. Bing retired its public Search API in 2025, and agents need a search layer they can depend on. You'll build ours with a bootstrappe",
-   "apply_url": "",
-   "track": "core",
-   "max_years": null,
-   "named_employer": true
-  },
-  {
-   "key": "a406db8930fe2d5a",
-   "title": "Salesforce Developer",
-   "employer": "Capgemini",
-   "sector": "",
-   "city": "Cairo",
-   "location": "Cairo, EG",
-   "family": "software",
-   "cv": "Backend_Engineer",
-   "seniority": "unspecified",
-   "url": "https://careers.capgemini.com/job/Cairo-Salesforce-Developer/1384570333/",
-   "source": "successfactors:Capgemini",
-   "source_type": "employer",
-   "seen_on": [
-    "successfactors:Capgemini"
-   ],
-   "posted": "2026-12-04",
-   "age_days": 29,
-   "min_years": null,
-   "flags": [],
-   "first_seen": "2026-12-25",
-   "last_seen": "2027-01-02",
-   "is_new": false,
-   "score": 3.2,
-   "snippet": "",
    "apply_url": "",
    "track": "core",
    "max_years": null,

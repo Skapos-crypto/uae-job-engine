@@ -315,7 +315,7 @@
   "ran": "2027-01-02"
  },
  "recruitera:Seoudi Supermarket": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2027-01-01",
   "ran": "2027-01-02",
   "error": "SourceError: recruitera Seoudi Supermarket: no list of openings in the answer"
@@ -902,9 +902,10 @@
   "ran": "2027-01-02"
  },
  "rabbit:Rabbit": {
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2027-01-02",
-  "ran": "2027-01-02"
+  "ran": "2027-01-02",
+  "error": "SourceError: rabbit: HTTP 403"
  },
  "greenhouse:utt": {
   "fails": 0,
@@ -938,25 +939,25 @@
  },
  "jobspy:indeed": {
   "fails": 0,
-  "last_ok": "2027-01-01",
-  "ran": "2027-01-01"
+  "last_ok": "2027-01-02",
+  "ran": "2027-01-02"
  },
  "jobspy:linkedin": {
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-31",
-  "ran": "2027-01-01",
+  "ran": "2027-01-02",
   "error": "blocked"
  },
  "wuzzuf": {
-  "fails": 8,
+  "fails": 9,
   "last_ok": null,
-  "ran": "2027-01-01",
+  "ran": "2027-01-02",
   "error": "SourceError: wuzzuf jobs-in-egypt page 0: HTTP 403"
  },
  "egyincs": {
   "fails": 0,
-  "last_ok": "2027-01-01",
-  "ran": "2027-01-01"
+  "last_ok": "2027-01-02",
+  "ran": "2027-01-02"
  },
  "pc:workday": {
   "fails": 0,
@@ -985,5 +986,11 @@
   "last_ok": null,
   "ran": "2027-01-01",
   "error": "SourceError: workday ncratleos: HTTP 429, too many requests"
+ },
+ "workday:Visa": {
+  "fails": 1,
+  "last_ok": null,
+  "ran": "2027-01-02",
+  "error": "SourceError: workday visa: HTTP 429, too many requests"
  }
 }
